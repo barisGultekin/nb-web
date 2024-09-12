@@ -1,15 +1,15 @@
 import React from "react";
 import "./Navbar.scss";
 
-import { NavLink, useNavigate } from "react-router-dom";
-
+import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-// TODO: Update language for content
-// TODO: Create toolbar with components
+import LanguageSwitcher from "../ui/LanguageSwitcher/LanguageSwitcher";
+
+// TODO: Add login and user options to toolbar
 
 const Navbar = () => {
-
+  // Language methods
   const { t } = useTranslation();
 
   return (
@@ -61,7 +61,9 @@ const Navbar = () => {
         </li>
       </ul>
 
-      <div className="toolbar">toolbar</div>
+      <div className="toolbar">
+        <LanguageSwitcher />
+      </div>
     </div>
   );
 };
