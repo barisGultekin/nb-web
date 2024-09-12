@@ -1,0 +1,57 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.language-switcher {
+  @include flex-center;
+
+  background-color: $accent-bg;
+  color: $accent;
+  font-weight: 500;
+
+  @include border-radius($radius: $radius-small);
+  padding: .8em;
+
+  z-index: 20;
+  position: relative;
+
+  .language-display {
+    @include horizontal-stack($gap: .2em);
+  }
+  
+  .language-dropdown {
+    position: absolute;
+    display: none;
+    top: 0;
+    right: 0;
+    padding-top: 3.5em;
+
+    .content {
+      @include vertical-stack;
+
+      gap: 1em;
+      padding: 0.8em 1.2em;
+
+      @include border-radius($radius: $radius-small);
+      background-color: #fff;
+      box-shadow: $shadow;
+      
+      a {
+        &:hover {
+          color: $accent-highlight;
+          cursor: pointer;
+        }
+
+        &.active-language {
+          color: $accent;
+        }
+      }
+    }
+  }
+}
+
+.language-switcher:hover {
+    cursor: pointer;
+  .language-dropdown {
+    display: block;
+  }
+}
