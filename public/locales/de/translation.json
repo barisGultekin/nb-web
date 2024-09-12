@@ -1,0 +1,19 @@
+{
+  "ui": {
+    "login": "Anmelden",
+    "signup": "Registrieren"
+  },
+  "navbar": {
+    "home": "Startseite",
+    "courses": "Kurse",
+    "teachers": "Lehrer",
+    "contact": "Kontakt",
+    "about": "Über uns"
+  },
+  "home": {
+    "intro": {
+      "title": "Willkommen bei NB",
+      "description": "Dies ist der Intro-Abschnitt der Startseite."
+    }
+  }
+}

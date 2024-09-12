@@ -1,0 +1,19 @@
+{
+  "ui": {
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "navbar": {
+    "home": "Home",
+    "courses": "Courses",
+    "teachers": "Teachers",
+    "contact": "Contact",
+    "about": "About"
+  },
+  "home": {
+    "intro": {
+      "title": "Welcome to NB",
+      "description": "This is the intro section of the Home page."
+    }
+  }
+}
