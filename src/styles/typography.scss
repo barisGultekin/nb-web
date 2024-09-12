@@ -1,0 +1,43 @@
+@import 'src/styles/variables.scss';
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: $text-dark;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: $text-dark;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 400;
+    color: $text-dark;
+}
+
+h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: $text-light;
+}
+
+p {
+    font-size: 16px;
+    font-weight: normal;
+    color: $text-light;
+}
+
+a {
+    text-decoration: none;
+    color: $primary;
+}
+
+li {
+    text-decoration: none;
+    list-style: none;
+    color: $text-light;
+}
+
