@@ -29,11 +29,11 @@
         text-decoration: none;
 
         &:hover {
-          color: $text-light;
+          color: $primary-highlight;
         }
 
         &.active {
-          color: red;
+          color: $primary;
         }
       }
     }

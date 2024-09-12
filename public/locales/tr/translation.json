@@ -1,0 +1,19 @@
+{
+    "ui": {
+        "login": "Giriş Yap",
+        "signup": "Kayıt ol"
+    },
+    "navbar": {
+        "home": "Ana Sayfa",
+        "courses": "Dersler",
+        "teachers": "Ekibimiz",
+        "contact": "İletişim",
+        "about": "Hakkımızda"
+    },
+    "home": {
+        "intro": {
+            "title": "NB'ye hoş geldin",
+            "description": "This is the intro section of the Home page."
+        }
+    }
+}
