@@ -1,0 +1,48 @@
+// Colors
+$primary: #FF6347;
+$primary-bg: rgba(255, 99, 71, .2);
+
+$accent: #1491D5;
+$accent-bg: rgba(20, 145, 213, .2);
+
+$text-light: #516264;
+$text-dark: #3C3C3C;
+$text-inactive: #B1B1B1;
+
+$gray: #6F6F6F;
+$gray-bg: #F6F6F6;
+
+$stroke: #B1B1B1;
+
+// TODO: Add colors for each course category. (math, biology, etc.)
+
+// Shadow
+$shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+
+// Spacing
+$space-half: 8px;
+$space: 16px;
+$space-2: 32px;
+$space-3: 48px;
+$space-section: 4em;
+
+// Radius
+$radius: 12px;
+$radius-small: 8px;
+
+// Typography
+$font-base: 1em;
+$font-small: 0.9em;
+
+// Icon Sizes
+$icon-base: 2em;
+$icon-small: 1.2em;
+
+// Breakpoints
+$breakpoint-sm: 485px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// Other
+$max-width: 1200px;
