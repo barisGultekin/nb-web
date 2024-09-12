@@ -1,0 +1,30 @@
+@import "src/styles/variables.scss";
+
+// TODO: Add colors for each course category. (math, biology, etc.)
+$course-colors: (
+  "math": $math,
+  "biology": $biology,
+  "physics": $physics,
+  "chemistry": $chemistry,
+);
+
+$status-colors: (
+  "waiting": $waiting,
+  "approved": $approved,
+  "denied": $denied,
+);
+
+@function get-color-bg($map, $key) {
+  @if map-has-key($map, $key) {
+    $color: map-get($map, $key);
+    @return rgba($color, 0.2); // 20% opacity background
+  }
+  @return $gray-bg; // fallback bg
+}
+
+@function get-color-text($map, $key) {
+  @if map-has-key($map, $key) {
+    @return map-get($map, $key);
+  }
+  @return $gray; // fallback color
+}

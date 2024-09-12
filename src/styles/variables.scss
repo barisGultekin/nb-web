@@ -23,13 +23,9 @@ $biology: teal;
 $physics: blue;
 $chemistry: purple;
 
-// TODO: Add colors for each course category. (math, biology, etc.)
-$course-colors: (
-  "math": $math,
-  "biology": $biology,
-  "physics": $physics,
-  "chemistry": $chemistry
-);
+$approved: green;
+$waiting: yellow;
+$denied: red;
 
 // Shadow
 $shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;

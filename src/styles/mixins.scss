@@ -34,21 +34,6 @@
   user-select: none;
 }
 
-@function get-course-bg($course) {
-  @if map-has-key($course-colors, $course) {
-    $color: map-get($course-colors, $course);
-    @return rgba($color, 0.2);
-  }
-  @return $gray-bg; // fallback bg
-}
-
-@function get-course-text($course) {
-  @if map-has-key($course-colors, $course) {
-    @return map-get($course-colors, $course);
-  }
-  @return $gray; // fallback color
-}
-
 @mixin border-radius($radius: $radius, $corners: all) {
   @if $corners == all {
     -webkit-border-radius: $radius;

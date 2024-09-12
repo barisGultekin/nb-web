@@ -1,0 +1,32 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+.label {
+  display: inline-block;
+  padding: .8em 1.6em;
+
+    @include border-radius($radius-small);
+
+  font-weight: 500;
+  white-space: nowrap;
+
+  @include prevent-select;
+  cursor: default;
+
+  // Define the status tag styles
+  &.approved {
+    background-color: get-color-bg($status-colors, "approved");
+    color: get-color-text($status-colors, "approved");
+  }
+
+  &.waiting {
+    background-color: get-color-bg($status-colors, "waiting");
+    color: get-color-text($status-colors, "waiting");
+  }
+
+  &.denied {
+    background-color: get-color-bg($status-colors, "denied");
+    color: get-color-text($status-colors, "denied");
+  }
+}
