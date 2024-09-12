@@ -1,0 +1,40 @@
+.teachers-page {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr;
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+
+  gap: 1em;
+}
+
+.filter-panel {
+  grid-area: 1 / 1 / 2 / 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  ul {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+}
+
+.teachers-list {
+  grid-area: 1 / 2 / 2 / 5;
+
+  padding-top: 1em;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 10px;
+  grid-auto-rows: minmax(100px, auto);
+}
+
+.teacher-pic {
+  width: 3em;
+}
