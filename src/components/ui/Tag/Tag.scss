@@ -1,0 +1,35 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.tag {
+  display: inline-block;
+  padding: $space-half $space;
+
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  @include prevent-select;
+  cursor: default;
+
+  // Dynamically set background and text color based on course
+  &.math {
+    background-color: get-course-bg("math");
+    color: get-course-text("math");
+  }
+
+  &.biology {
+    background-color: get-course-bg("biology");
+    color: get-course-text("biology");
+  }
+
+  &.physics {
+    background-color: get-course-bg("physics");
+    color: get-course-text("physics");
+  }
+
+  &.chemistry {
+    background-color: get-course-bg("chemistry");
+    color: get-course-text("chemistry");
+  }
+}
