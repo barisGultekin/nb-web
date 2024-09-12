@@ -34,7 +34,7 @@
   user-select: none;
 }
 
-@mixin border-radius($radius, $corners: all) {
+@mixin border-radius($radius: $radius, $corners: all) {
   @if $corners == all {
     -webkit-border-radius: $radius;
     -moz-border-radius: $radius;
