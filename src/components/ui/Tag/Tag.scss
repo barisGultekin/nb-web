@@ -1,0 +1,51 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+.tag {
+  display: inline-block;
+  padding: .6em 1.2em;
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  @include prevent-select;
+  cursor: default;
+
+  // Define the course tag styles
+  &.math {
+    background-color: get-color-bg($course-colors, "math");
+    color: get-color-text($course-colors, "math");
+  }
+
+  &.biology {
+    background-color: get-color-bg($course-colors, "biology");
+    color: get-color-text($course-colors, "biology");
+  }
+
+  &.physics {
+    background-color: get-color-bg($course-colors, "physics");
+    color: get-color-text($course-colors, "physics");
+  }
+
+  &.chemistry {
+    background-color: get-color-bg($course-colors, "chemistry");
+    color: get-color-text($course-colors, "chemistry");
+  }
+
+  // Define the status tag styles
+  &.requested {
+    background-color: get-color-bg($status-colors, "requested");
+    color: get-color-text($status-colors, "requested");
+  }
+
+  &.approved {
+    background-color: get-color-bg($status-colors, "approved");
+    color: get-color-text($status-colors, "approved");
+  }
+
+  &.denied {
+    background-color: get-color-bg($status-colors, "denied");
+    color: get-color-text($status-colors, "denied");
+  }
+}
