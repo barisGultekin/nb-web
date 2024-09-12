@@ -16,7 +16,20 @@ $gray-bg: #F6F6F6;
 
 $stroke: #B1B1B1;
 
+// Not sure if this is neccesary. 
+// If we only use the $course-colors => color: map-get($course-colors, "math");
+$math: red;
+$biology: teal;
+$physics: blue;
+$chemistry: purple;
+
 // TODO: Add colors for each course category. (math, biology, etc.)
+$course-colors: (
+  "math": $math,
+  "biology": $biology,
+  "physics": $physics,
+  "chemistry": $chemistry
+);
 
 // Shadow
 $shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
