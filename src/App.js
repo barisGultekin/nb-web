@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import './i18n';
+
 import './styles/App.scss';
 
 import Home from "./pages/Home/Home";
