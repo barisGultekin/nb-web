@@ -1,9 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@import 'src/styles/variables.scss';
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 
-    font-family: Outfit, Arial, Helvetica, sans-serif;
+  font-family: Outfit, Arial, Helvetica, sans-serif;
+}
+
+body {
+  padding-left: 12em;
+  padding-right: 12em;
+
+  @media (max-width: $breakpoint-lg) {
+    padding-left: 4em;
+    padding-right: 4em;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding-left: 1em;
+    padding-right: 1em;
+  }
 }
