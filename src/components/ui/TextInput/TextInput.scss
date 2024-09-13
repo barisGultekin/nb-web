@@ -1,0 +1,55 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+$side-padding: 0.8em;
+
+.text-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &.has-icon {
+    .text-input {
+      padding-left: calc(2 * $side-padding + $icon-base);
+    }
+  }
+
+  .text-input-icon {
+    position: absolute;
+    left: $side-padding;
+
+    @include flex-center;
+
+    pointer-events: none;
+
+    font-size: $icon-base;
+    color: $text-inactive;
+  }
+}
+
+.text-input {
+    // resets
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  margin: 0;
+  background: none;
+  box-sizing: border-box;
+
+  font: inherit;
+  outline: none;
+
+  // styles
+  border: $border;
+  border-radius: 8px;
+  padding: 0.8em;
+  padding-left: $side-padding; // Default left padding
+  color: $text-light;
+
+  width: 100%;
+
+  &::placeholder {
+    color: $text-inactive;
+  }
+}

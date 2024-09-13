@@ -15,6 +15,7 @@ $gray: #6F6F6F;
 $gray-bg: #F6F6F6;
 
 $stroke: #B1B1B1;
+$border: 1px solid $stroke;
 
 // Not sure if this is neccesary. 
 // If we only use the $course-colors => color: map-get($course-colors, "math");
@@ -46,8 +47,8 @@ $font-base: 1em;
 $font-small: 0.9em;
 
 // Icon Sizes
-$icon-base: 2em;
-$icon-small: 1.2em;
+$icon-base: 1em;
+$icon-large: 1.4em;
 
 // Breakpoints
 $breakpoint-sm: 485px;
