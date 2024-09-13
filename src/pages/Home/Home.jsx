@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Tag from '../../components/ui/Tag/Tag';
-import Label from '../../components/ui/Label/Label';
+import Label from '../../components/ui/StatusTag/StatusTag';
 
 function Home() {
   return (
