@@ -1,9 +1,11 @@
 import React from 'react';
 import './TimeTag.scss';
 
-const TimeTag = () => {
+const TimeTag = ({ text }) => {
   return (
-    <div>TimeTag</div>
+    <div className="time-tag">
+      {text}
+    </div>
   )
 }
 
