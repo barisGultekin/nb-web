@@ -1,7 +1,8 @@
 import React from 'react'
 
 import Tag from '../../components/ui/Tag/Tag';
-import Label from '../../components/ui/Label/Label';
+import StatusTag from '../../components/ui/StatusTag/StatusTag';
+import TimeTag from '../../components/ui/TimeTag/TimeTag';
 
 function Home() {
   return (
@@ -11,9 +12,11 @@ function Home() {
       <Tag text="Physics" course="physics" />
       <Tag text="Chemistry" course="chemistry" />
 
-      <Label text="Approved" status="approved" />
-      <Label text="Waiting" status="waiting" />
-      <Label text="Denied" status="denied" />
+      <StatusTag text="Approved" status="approved" />
+      <StatusTag text="Waiting" status="waiting" />
+      <StatusTag text="Denied" status="denied" />
+
+      <TimeTag text="08:30"/>
     </div>
   )
 }
