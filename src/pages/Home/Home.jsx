@@ -1,24 +1,53 @@
-import React from 'react'
+import React from "react";
 
-import Tag from '../../components/ui/Tag/Tag';
-import StatusTag from '../../components/ui/StatusTag/StatusTag';
-import TimeTag from '../../components/ui/TimeTag/TimeTag';
+import Tag from "../../components/ui/Tag/Tag";
+import StatusTag from "../../components/ui/StatusTag/StatusTag";
+import TimeTag from "../../components/ui/TimeTag/TimeTag";
+
+import TextInput from "../../components/ui/TextInput/TextInput";
+
+import { FaSearch, FaEnvelope, FaLock } from "react-icons/fa";
 
 function Home() {
   return (
     <div>
-      <Tag text="Mathematics" course="math" />
-      <Tag text="Biology" course="biology" />
-      <Tag text="Physics" course="physics" />
-      <Tag text="Chemistry" course="chemistry" />
-
-      <StatusTag text="Approved" status="approved" />
-      <StatusTag text="Waiting" status="waiting" />
-      <StatusTag text="Denied" status="denied" />
-
-      <TimeTag text="08:30"/>
+      <div style={{ width: "300px", margin: "0 auto" }}>
+        <label>
+          <TextInput
+            type="search"
+            placeholder="Search..."
+            icon={<FaSearch />}
+          />
+        </label>
+        <br />
+        <br />
+        <label>
+          <TextInput
+            type="email"
+            placeholder="Enter your email"
+            icon={<FaEnvelope />}
+          />
+        </label>
+        <br />
+        <br />
+        <label>
+          <TextInput
+            type="password"
+            placeholder="Enter your password"
+            icon={<FaLock />}
+          />
+        </label>
+        <br />
+        <br />
+        <label>
+          <TextInput
+            type="name"
+            placeholder="Enter your name"
+          />
+        </label>
+      </div>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
