@@ -42,7 +42,7 @@ function Home() {
         <label>
           <TextInput
             type="name"
-            placeholder="Enter your name"
+            placeholder="Enter your name here"
           />
         </label>
       </div>
