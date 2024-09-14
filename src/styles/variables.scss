@@ -13,11 +13,13 @@ $text-inactive: #B1B1B1;
 
 $gray: #6F6F6F;
 $gray-bg: #F6F6F6;
+$gray-light: #B1B1B1;
 
 $stroke: #B1B1B1;
 $border: 1px solid $stroke;
 
-// Not sure if this is neccesary. 
+$white: #FFFFFF;
+// Not sure if this is neccesary.
 // If we only use the $course-colors => color: map-get($course-colors, "math");
 $math: red;
 $biology: teal;

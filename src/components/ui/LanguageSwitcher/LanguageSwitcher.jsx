@@ -6,7 +6,7 @@ import { MdLanguage } from "react-icons/md"; // TODO: Update icon source
 
 const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
-  const currentLanguage = i18n.language; // Get the current language
+  const currentLanguage = i18n.language || "en"; // Get the current language if not set to english
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
