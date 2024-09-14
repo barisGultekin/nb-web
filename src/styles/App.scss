@@ -16,6 +16,11 @@ body {
   padding-left: 12em;
   padding-right: 12em;
 
+  @media (max-width: $breakpoint-xl) {
+    padding-left: 6em;
+    padding-right: 6em;
+  }
+
   @media (max-width: $breakpoint-lg) {
     padding-left: 4em;
     padding-right: 4em;
