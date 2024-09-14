@@ -2,7 +2,7 @@
   "ui": {
     "login": "Login",
     "signup": "Sign Up",
-    "viewAll": "View All"
+    "viewAll": "All Courses"
   },
   "courses": {
     "math": "Math",
@@ -26,6 +26,8 @@
   "teachers": {
     "branch": "Branch",
     "degree": "Degree",
-    "about": "About"
+    "about": "About",
+    "busy": "Busy",
+    "available": "Available"
   }
 }

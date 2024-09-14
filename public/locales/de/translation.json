@@ -2,7 +2,7 @@
   "ui": {
     "login": "Anmelden",
     "signup": "Registrieren",
-    "viewAll": "Alle Anzeigen"
+    "viewAll": "Alle Kurse"
   },
   "courses": {
     "math": "Mathematik",
@@ -26,6 +26,8 @@
   "teachers": {
     "branch": "Fachbereich",
     "degree": "Abschluss",
-    "about": "Über"
+    "about": "Über",
+    "busy": "Beschäftigt",
+    "available": "Verfügbar"
   }
 }
