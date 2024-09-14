@@ -1,11 +1,11 @@
 import React from "react";
 import "./Teachers.scss";
-
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
 
 import { teachers } from "../../mockData";
 import TeacherCard from "../../components/TeacherCard/TeacherCard";
+import FilterPanel from "../../components/FilterPanel/FilterPanel"; // Import the generic FilterPanel
 
 const availableBranches = ["math", "biology", "physics", "chemistry"];
 
@@ -22,8 +22,8 @@ function Teachers() {
       )
     : teachers;
 
-  // Handle branch click
-  const handleBranchClick = (branch) => {
+  // Handle filter click
+  const handleFilterClick = (branch) => {
     if (selectedBranch === branch.toLowerCase()) {
       navigate("/teachers");
     } else {
@@ -31,37 +31,21 @@ function Teachers() {
     }
   };
 
-  // Reset filter to all branches
-  const handleAllBranchesClick = () => {
+  // Reset filter to all items
+  const handleAllFiltersClick = () => {
     navigate("/teachers");
   };
 
   return (
     <div className="teachers-page">
-      <div className="filter-panel">
-        <ul>
-          {/* Button for all branches */}
-          <li>
-            <button
-              className={!selectedBranch ? "active" : ""}
-              onClick={handleAllBranchesClick}
-            >
-              {t("ui.viewAll")}
-            </button>
-          </li>
-          {/* Buttons for each branch */}
-          {availableBranches.map((branch) => (
-            <li key={branch}>
-              <button
-                className={selectedBranch === branch.toLowerCase() ? "active" : ""}
-                onClick={() => handleBranchClick(branch)}
-              >
-                {t(`courses.${branch}`)}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Use the generic FilterPanel component */}
+      <FilterPanel
+        filters={availableBranches}
+        selectedFilter={selectedBranch}
+        onFilterClick={handleFilterClick}
+        onAllFiltersClick={handleAllFiltersClick}
+        filterLabelPrefix="courses" // Customize based on the type of filter
+      />
 
       {/* Display the list of filtered teachers */}
       <div className="teachers-list">
