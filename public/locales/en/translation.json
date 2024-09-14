@@ -1,7 +1,14 @@
 {
   "ui": {
     "login": "Login",
-    "signup": "Sign Up"
+    "signup": "Sign Up",
+    "viewAll": "View All"
+  },
+  "courses": {
+    "math": "Math",
+    "biology": "Biology",
+    "physics": "Physics",
+    "chemistry": "Chemistry"
   },
   "navbar": {
     "home": "Home",
@@ -15,5 +22,10 @@
       "title": "Welcome to NB",
       "description": "This is the intro section of the Home page."
     }
+  },
+  "teachers": {
+    "branch": "Branch",
+    "degree": "Degree",
+    "about": "About"
   }
 }

@@ -1,19 +1,31 @@
 {
   "ui": {
     "login": "Anmelden",
-    "signup": "Registrieren"
+    "signup": "Registrieren",
+    "viewAll": "Alle Anzeigen"
+  },
+  "courses": {
+    "math": "Mathematik",
+    "biology": "Biologie",
+    "physics": "Physik",
+    "chemistry": "Chemie"
   },
   "navbar": {
     "home": "Startseite",
     "courses": "Kurse",
     "teachers": "Lehrer",
     "contact": "Kontakt",
-    "about": "Über uns"
+    "about": "Über"
   },
   "home": {
     "intro": {
       "title": "Willkommen bei NB",
-      "description": "Dies ist der Intro-Abschnitt der Startseite."
+      "description": "Dies ist der Einführungsabschnitt der Startseite."
     }
+  },
+  "teachers": {
+    "branch": "Fachbereich",
+    "degree": "Abschluss",
+    "about": "Über"
   }
 }

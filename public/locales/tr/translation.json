@@ -1,19 +1,31 @@
 {
     "ui": {
-        "login": "Giriş Yap",
-        "signup": "Kayıt ol"
+      "login": "Giriş",
+      "signup": "Kayıt Ol",
+      "viewAll": "Tümünü Gör"
+    },
+    "courses": {
+      "math": "Matematik",
+      "biology": "Biyoloji",
+      "physics": "Fizik",
+      "chemistry": "Kimya"
     },
     "navbar": {
-        "home": "Ana Sayfa",
-        "courses": "Dersler",
-        "teachers": "Ekibimiz",
-        "contact": "İletişim",
-        "about": "Hakkımızda"
+      "home": "Ana Sayfa",
+      "courses": "Dersler",
+      "teachers": "Öğretmenler",
+      "contact": "İletişim",
+      "about": "Hakkında"
     },
     "home": {
-        "intro": {
-            "title": "NB'ye hoş geldin",
-            "description": "This is the intro section of the Home page."
-        }
+      "intro": {
+        "title": "NB'ye Hoş Geldiniz",
+        "description": "Bu, Ana Sayfa'nın giriş bölümüdür."
+      }
+    },
+    "teachers": {
+      "branch": "Branş",
+      "degree": "Derece",
+      "about": "Hakkında"
     }
-}
+  }
