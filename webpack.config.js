@@ -12,7 +12,9 @@ module.exports = {
     port: 3010,
     historyApiFallback: true,
     watchFiles: ['src/**/*'],
-    overlay: true,
+    client: {
+      overlay: true,
+    },
   },
   module: {
     rules: [
