@@ -12,7 +12,7 @@ import { FaSearch, FaEnvelope, FaLock } from "react-icons/fa";
 function Home() {
   return (
     <div>
-      <div style={{ width: "300px", margin: "0 auto" }}>
+      <div style={{ width: "256px", margin: "0 auto" }}>
         <label>
           <TextInput
             type="search"
