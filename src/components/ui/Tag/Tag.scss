@@ -33,19 +33,4 @@
     color: get-color-text($course-colors, "chemistry");
   }
 
-  // Define the status tag styles
-  &.requested {
-    background-color: get-color-bg($status-colors, "requested");
-    color: get-color-text($status-colors, "requested");
-  }
-
-  &.approved {
-    background-color: get-color-bg($status-colors, "approved");
-    color: get-color-text($status-colors, "approved");
-  }
-
-  &.denied {
-    background-color: get-color-bg($status-colors, "denied");
-    color: get-color-text($status-colors, "denied");
-  }
 }
