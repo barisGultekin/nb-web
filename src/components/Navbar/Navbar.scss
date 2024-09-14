@@ -2,17 +2,94 @@
 @import "src/styles/mixins.scss";
 
 .navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @include horizontal-stack($justify: space-between);
   padding: $space-2 0;
 
   .logo {
     width: 25%;
+    z-index: 21;
+
+    @media (max-width: $breakpoint-sm) {
+      width: 40%;
+    }
 
     img {
       width: 100%;
       max-width: 160px;
+    }
+  }
+
+  .hb {
+    display: none;
+
+    z-index: 21;
+
+    @media (max-width: $breakpoint-lg) {
+      display: flex;
+    }
+  }
+
+  .menu {
+    @include horizontal-stack($justify: space-between);
+    width: 70%;
+    @media (max-width: $breakpoint-lg) {
+      display: none;
+
+      &.open {
+        @include flex-center;
+
+        position: absolute;
+        top: 0;
+        right: 0;
+  
+        width: 25%;
+        min-width: 180px;
+        height: 100%;
+        
+        z-index: 20;
+        background-color: $white;
+        box-shadow: $shadow;
+        
+        padding: $screen-pd-lg;
+        padding-top: 8em;
+
+        @include vertical-stack($align: flex-end, $justify: space-between);
+
+        .links {
+          @include vertical-stack($align: flex-end, $gap: $space-2);
+          li a{
+            font-size: 1.2em;
+          }
+        }
+        
+        .toolbar {
+          @include vertical-stack($align: flex-end);
+        }
+      }
+    }
+
+    @media (max-width: $breakpoint-md) {
+      &.open {
+        padding-right: $screen-pd-md;
+        padding-left: $screen-pd-md;
+      }
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      &.open {
+        left: 0;
+        width: 100%;
+
+        @include vertical-stack($align: center, $justify: space-between);
+
+        .links {
+          @include vertical-stack($align: center, $gap: $space-2);
+        }
+        
+        .toolbar {
+          @include vertical-stack($align: center);
+        }
+      }
     }
   }
 
@@ -42,6 +119,5 @@
   .toolbar {
     display: flex;
     justify-content: flex-end;
-    width: 25%;
   }
 }
