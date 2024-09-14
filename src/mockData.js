@@ -7,6 +7,7 @@ export const teachers = [
       degree: 'Universität Bremen, Mathematics',
       about: 'A passionate math teacher with over 10 years of experience.',
       languages: ['tr', 'en'],
+      status: "Available"
     },
     {
       _id: 't2',
@@ -16,6 +17,7 @@ export const teachers = [
       degree: 'TU Berlin, Chemistry',
       about: 'A research-oriented teacher specialized in science education.',
       languages: ['de', 'en'],
+      status: "Available"
     },
     {
       _id: 't3',
@@ -25,6 +27,7 @@ export const teachers = [
       degree: 'Humboldt University, German Language',
       about: 'A teacher focused on German language and literature.',
       languages: ['en', 'de'],
+      status: "Busy"
     },
     {
       _id: 't4',
@@ -34,6 +37,7 @@ export const teachers = [
       degree: 'İstanbul University, History',
       about: 'Experienced in teaching world history with an interdisciplinary approach.',
       languages: ['tr', 'en'],
+      status: "Available"
     },
     {
       _id: 't5',
@@ -43,6 +47,7 @@ export const teachers = [
       degree: 'Shangai University, Mathematics',
       about: 'Chinaman.',
       languages: ['de', 'en', 'cn'],
+      status: "Available"
     },
     {
       _id: 't6',
@@ -52,6 +57,7 @@ export const teachers = [
       degree: 'Dokuz Eylul University Medial Faculty',
       about: 'Medical doctor.',
       languages: ['de', 'en', 'tr'],
+      status: "Available"
     },
     {
       _id: '75',
@@ -61,6 +67,7 @@ export const teachers = [
       degree: 'Kiev State University',
       about: 'Accomplished biolog.',
       languages: ['de', 'ua'],
+      status: "Available"
     },
   ];
 
