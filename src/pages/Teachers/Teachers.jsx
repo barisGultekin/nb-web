@@ -7,18 +7,18 @@ import { useParams, useNavigate } from "react-router-dom";
 import { teachers } from "../../mockData";
 import TeacherCard from "../../components/TeacherCard/TeacherCard";
 
-const availableBranches = ["math", "biology", "physics", "chemistry"]; // renamed to availableBranches
+const availableBranches = ["math", "biology", "physics", "chemistry"];
 
 function Teachers() {
   const { t } = useTranslation();
-  const { selectedBranch } = useParams(); // Renamed for clarity
+  const { selectedBranch } = useParams();
   const navigate = useNavigate();
 
   // Filter teachers by branch if a branch is selected
   const filteredTeachers = selectedBranch
     ? teachers.filter(
         (teacher) =>
-          teacher.branch.toLowerCase() === selectedBranch.toLowerCase() // Using branch from mockData
+          teacher.branch.toLowerCase() === selectedBranch.toLowerCase()
       )
     : teachers;
 
@@ -46,7 +46,7 @@ function Teachers() {
               className={!selectedBranch ? "active" : ""}
               onClick={handleAllBranchesClick}
             >
-              {t("teachers.allBranches")}
+              {t("ui.viewAll")}
             </button>
           </li>
           {/* Buttons for each branch */}
@@ -56,7 +56,7 @@ function Teachers() {
                 className={selectedBranch === branch.toLowerCase() ? "active" : ""}
                 onClick={() => handleBranchClick(branch)}
               >
-                {t(`branches.${branch}`)} {/* Ensure branches are translated */}
+                {t(`courses.${branch}`)}
               </button>
             </li>
           ))}
