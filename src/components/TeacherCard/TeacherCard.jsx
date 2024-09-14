@@ -23,10 +23,10 @@ const TeacherCard = ({ teacher }) => {
       <div className="teacher-info">
         <div className={`teacher-status ${teacher.status.toLowerCase()}`}>
           <span className="status-indicator"></span>
-          {teacher.status}
+          {t(`teachers.${teacher.status.toLowerCase()}`)}
         </div>
         <h3>{teacher.fullName}</h3>
-        <p>{teacher.branch}</p>
+        <p>{t(`courses.${teacher.branch.toLowerCase()}`)}</p>
       </div>
     </div>
   );
