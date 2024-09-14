@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
 
 import { teachers } from "../../mockData";
+import TeacherCard from "../../components/TeacherCard/TeacherCard";
 
 const availableBranches = ["math", "biology", "physics", "chemistry"]; // renamed to availableBranches
 
@@ -66,23 +67,7 @@ function Teachers() {
       <div className="teachers-list">
         {filteredTeachers.length > 0 ? (
           filteredTeachers.map((teacher) => (
-            <div key={teacher._id} className="teacher-card">
-              <img
-                className="teacher-pic"
-                src={teacher.image}
-                alt={teacher.fullName}
-              />
-              <h3>{teacher.fullName}</h3>
-              <p>
-                <strong>{t("teachers.branch")}:</strong> {teacher.branch}
-              </p>
-              <p>
-                <strong>{t("teachers.degree")}:</strong> {teacher.degree}
-              </p>
-              <p>
-                <strong>{t("teachers.about")}:</strong> {teacher.about}
-              </p>
-            </div>
+            <TeacherCard key={teacher._id} teacher={teacher} />
           ))
         ) : (
           <p>{t("teachers.noTeachersAvailable")}</p>
