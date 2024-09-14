@@ -14,19 +14,33 @@
 
   padding: 1em;
 
-    font-size: 1rem;
+  font-size: 1rem;
   font-weight: 700;
 
   max-width: 321px;
-  max-height: 64px;
+
+  max-height: 56px;
+  min-height: 56px;
 
   width: 100%;
+
+  transition: box-shadow 0.3s ease;
+  &:hover {
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.1);
+  }
 
   &-secondary {
     background-color: $primary-bg;
     color: $primary;
+
+    transition: 0.3s ease;
+    &:hover {
+      background-color: $primary;
+      color: $white;
+    }
   }
-// Inactive bg-color can be overwritten by ternary
+
+  // Inactive bg-color can be overwritten by ternary
   &-inactive {
     background-color: $gray-bg;
   }
@@ -34,8 +48,15 @@
   &-ternary {
     background-color: transparent;
     color: $primary;
+
+    transition: background-color 0.3s ease;
+    &:hover {
+      background-color: $primary-bg;
+      box-shadow: none;
+    }
   }
-// Font color always overwrites
+
+  // Font color always overwrites
   &-inactive {
     color: $gray-light;
   }
@@ -48,5 +69,4 @@
   &-icon-text {
     gap: 1em;
   }
-
 }
