@@ -26,6 +26,12 @@
     @include border-radius($radius: $radius-small);
     @include clickable;
 
+    transition: transform ease-in-out 0.3s;
+
+    &:hover {
+        transform: translateX(4px);
+    }
+
     &.active {
       background-color: $gray-bg;
     }
