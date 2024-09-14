@@ -21,10 +21,10 @@ $border: 1px solid $stroke;
 $white: #FFFFFF;
 // Not sure if this is neccesary.
 // If we only use the $course-colors => color: map-get($course-colors, "math");
-$math: red;
-$biology: teal;
-$physics: blue;
-$chemistry: purple;
+$math: #FF6347;
+$biology: #EDB13A;
+$physics: #14BBD5;
+$chemistry: #25C0AE;
 
 $approved: green;
 $waiting: yellow;
@@ -34,6 +34,7 @@ $denied: red;
 $shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
 
 // Spacing
+$space-text: 4px;
 $space-half: 8px;
 $space: 16px;
 $space-2: 32px;
