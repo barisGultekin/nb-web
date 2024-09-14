@@ -1,0 +1,52 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.button {
+  border: none;
+  box-shadow: none;
+
+  @include flex-center;
+  @include border-radius($radius: $radius-small);
+  @include clickable;
+
+  color: $white;
+  background-color: $primary;
+
+  padding: 1em;
+
+    font-size: 1rem;
+  font-weight: 700;
+
+  max-width: 321px;
+  max-height: 64px;
+
+  width: 100%;
+
+  &-secondary {
+    background-color: $primary-bg;
+    color: $primary;
+  }
+// Inactive bg-color can be overwritten by ternary
+  &-inactive {
+    background-color: $gray-bg;
+  }
+
+  &-ternary {
+    background-color: transparent;
+    color: $primary;
+  }
+// Font color always overwrites
+  &-inactive {
+    color: $gray-light;
+  }
+
+  &-icon {
+    aspect-ratio: 1/1;
+    width: fit-content;
+  }
+
+  &-icon-text {
+    gap: 1em;
+  }
+
+}

@@ -5,6 +5,7 @@ import StatusTag from "../../components/ui/StatusTag/StatusTag";
 import TimeTag from "../../components/ui/TimeTag/TimeTag";
 
 import TextInput from "../../components/ui/TextInput/TextInput";
+import Button from "../../components/ui/Button/Button.jsx";
 
 import { FaSearch, FaEnvelope, FaLock } from "react-icons/fa";
 
@@ -40,10 +41,12 @@ function Home() {
         <br />
         <br />
         <label>
-          <TextInput
-            type="name"
-            placeholder="Enter your name here"
-          />
+          <TextInput type="name" placeholder="Enter your name here" />
+        </label>
+        <br />
+        <br />
+        <label>
+          <Button />
         </label>
       </div>
     </div>
