@@ -4,29 +4,57 @@
 .teachers-page {
   display: flex;
   gap: $space-3;
-}
 
-.filter-panel {
-  max-width: 200px;
-}
-
-.teachers-list {
-  width: 100%;
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-gap: $space-2;
-  grid-auto-rows: minmax(100px, auto);
-
-  @media (max-width: $breakpoint-lg) {
-    grid-template-columns: repeat(3, 1fr);
+  .course-selector {
+    display: none;
+    @media (max-width: $breakpoint-sm) {
+      display: block;
+    }
   }
 
-  @media (max-width: $breakpoint-md) {
-    grid-template-columns: repeat(2, 1fr);
+  .filter-section {
+    min-width: 200px;
+    @media (max-width: $breakpoint-md) {
+      min-width: 160px;
+    }
   }
 
   @media (max-width: $breakpoint-sm) {
-    grid-template-columns: repeat(1, 1fr);
+    flex-direction: column;
+    gap: $space-2;
+
+    .filter-section {
+      display: none;
+
+      max-width: none;
+      width: 100%;
+
+
+
+      &.open {
+        display: block;
+      }
+    }
+  }
+
+  .teachers-list {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: $space-2;
+    grid-auto-rows: minmax(100px, auto);
+
+    @media (max-width: $breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: repeat(1, 1fr);
+    }
   }
 }

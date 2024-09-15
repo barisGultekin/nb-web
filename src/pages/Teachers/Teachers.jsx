@@ -1,11 +1,14 @@
 import React from "react";
-import "./Teachers.scss";
-import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+
+import "./Teachers.scss";
+
+import { useTranslation } from "react-i18next";
 
 import { teachers } from "../../mockData";
 import TeacherCard from "../../components/TeacherCard/TeacherCard";
-import FilterPanel from "../../components/FilterPanel/FilterPanel"; // Import the generic FilterPanel
+import FilterPanel from "../../components/FilterPanel/FilterPanel";
 
 const availableBranches = ["math", "biology", "physics", "chemistry"];
 
@@ -13,6 +16,11 @@ function Teachers() {
   const { t } = useTranslation();
   const { selectedBranch } = useParams();
   const navigate = useNavigate();
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const toggleFilters = () => {
+    setFiltersOpen(!filtersOpen);
+  };
 
   // Filter teachers by branch if a branch is selected
   const filteredTeachers = selectedBranch
@@ -29,23 +37,30 @@ function Teachers() {
     } else {
       navigate(`/teachers/${branch.toLowerCase()}`);
     }
+    setFiltersOpen(!filtersOpen);
   };
 
   // Reset filter to all items
   const handleAllFiltersClick = () => {
     navigate("/teachers");
+    setFiltersOpen(!filtersOpen);
   };
 
   return (
     <div className="teachers-page">
-      {/* Use the generic FilterPanel component */}
-      <FilterPanel
-        filters={availableBranches}
-        selectedFilter={selectedBranch}
-        onFilterClick={handleFilterClick}
-        onAllFiltersClick={handleAllFiltersClick}
-        filterLabelPrefix="courses" // Customize based on the type of filter
-      />
+      <div className="course-selector" onClick={toggleFilters}>
+        cs
+      </div>
+
+      <div className={`filter-section ${filtersOpen ? "open" : ""}`}>
+        <FilterPanel
+          filters={availableBranches}
+          selectedFilter={selectedBranch}
+          onFilterClick={handleFilterClick}
+          onAllFiltersClick={handleAllFiltersClick}
+          filterLabelPrefix="courses"
+        />
+      </div>
 
       {/* Display the list of filtered teachers */}
       <div className="teachers-list">
