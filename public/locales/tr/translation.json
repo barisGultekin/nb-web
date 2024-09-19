@@ -29,5 +29,20 @@
         "about": "Hakkında",
         "busy": "Dolu",
         "available": "Müsait"
+    },
+    "footer": {
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hen drerit urna. Pellen tesque om amet sapien fringilla.",
+        "company": {
+            "home": "Ana Sayfa",
+            "aboutUs": "Hakkımızda",
+            "delivery": "?",
+            "privacy": "Gizlilik Politikası"
+        },
+        "getInTouch": {
+            "address": "Waller Heerstraße 1-3, 28217 Bremen, Almanya",
+            "phone": "+49 1514 5968383",
+            "email": "nachhilfeboshporus@gmail.com"
+        },
+        "copyright": "Telif Hakkı 2024 @ Nachhilfe Bosphorus Edu. Co. - Tüm Hakları Saklıdır."
     }
 }

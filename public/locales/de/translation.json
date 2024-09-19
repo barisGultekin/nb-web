@@ -1,33 +1,48 @@
 {
-  "ui": {
-    "login": "Anmelden",
-    "signup": "Registrieren",
-    "viewAll": "Alle Kurse"
-  },
-  "courses": {
-    "math": "Mathematik",
-    "biology": "Biologie",
-    "physics": "Physik",
-    "chemistry": "Chemie"
-  },
-  "navbar": {
-    "home": "Startseite",
-    "courses": "Kurse",
-    "teachers": "Lehrer",
-    "contact": "Kontakt",
-    "about": "Über"
-  },
-  "home": {
-    "intro": {
-      "title": "Willkommen bei NB",
-      "description": "Dies ist der Einführungsabschnitt der Startseite."
+    "ui": {
+        "login": "Anmelden",
+        "signup": "Registrieren",
+        "viewAll": "Alle Kurse"
+    },
+    "courses": {
+        "math": "Mathematik",
+        "biology": "Biologie",
+        "physics": "Physik",
+        "chemistry": "Chemie"
+    },
+    "navbar": {
+        "home": "Startseite",
+        "courses": "Kurse",
+        "teachers": "Lehrer",
+        "contact": "Kontakt",
+        "about": "Über"
+    },
+    "home": {
+        "intro": {
+            "title": "Willkommen bei NB",
+            "description": "Dies ist der Einführungsabschnitt der Startseite."
+        }
+    },
+    "teachers": {
+        "branch": "Fachbereich",
+        "degree": "Abschluss",
+        "about": "Über",
+        "busy": "Beschäftigt",
+        "available": "Verfügbar"
+    },
+    "footer": {
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque at sapien fringilla.",
+        "company": {
+            "home": "Startseite",
+            "aboutUs": "Über uns",
+            "delivery": "Lieferung",
+            "privacy": "Datenschutzrichtlinie"
+        },
+        "getInTouch": {
+            "address": "Waller Heerstraße 1-3, 28217 Bremen, Deutschland",
+            "phone": "+49 1514 5968383",
+            "email": "nachhilfeboshporus@gmail.com"
+        },
+        "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - Alle Rechte vorbehalten."
     }
-  },
-  "teachers": {
-    "branch": "Fachbereich",
-    "degree": "Abschluss",
-    "about": "Über",
-    "busy": "Beschäftigt",
-    "available": "Verfügbar"
-  }
 }
