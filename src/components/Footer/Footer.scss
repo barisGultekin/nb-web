@@ -1,0 +1,75 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.footer {
+    @include vertical-stack();
+
+    margin: 2em; // TODO: Recheck after contact section is done
+    padding: 0.2em;
+    .wrapper {
+        @include horizontal-stack($justify: space-between, $align: flex-start);
+
+        width: 100%;
+        padding: 1em 2em;
+
+        .footnote {
+            @include vertical-stack($align: flex-start);
+
+            gap: 1.5em;
+            width: 25%;
+
+            img {
+                width: 7.3em;
+            }
+        }
+
+        .company {
+            @include vertical-stack($align: flex-start);
+
+            width: 20%;
+            gap: 1.5em;
+            .links {
+                @include vertical-stack($align: flex-start);
+                .footer-link {
+                    transition: transform ease-in-out 0.3s;
+                    &:hover {
+                        color: $primary-highlight;
+                        transform: translateX(4px);
+                    }
+                }
+            }
+        }
+
+        .getInTouch {
+            @include vertical-stack($align: flex-start);
+
+            width: 25%;
+            gap: 1.5em;
+
+            .content {
+                @include vertical-stack($align: flex-start);
+            }
+        }
+
+        @media (max-width: $breakpoint-md) {
+            @include vertical-stack($justify: center, $align: space-between);
+
+            gap: 2em;
+
+            .company,
+            .footnote,
+            .getInTouch {
+                width: 100%;
+            }
+        }
+    }
+
+    .copyright {
+        padding: 2em;
+
+        border-top: 2px solid $gray;
+
+        width: 100%;
+        text-align: center;
+    }
+}
