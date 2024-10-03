@@ -10,6 +10,7 @@ import Button from "../../components/ui/Button/Button.jsx";
 import { useIcon, ICONS } from "../../hooks/useIcon.jsx";
 
 import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+import Footer from "../../components/Footer/Footer.jsx";
 
 function Home() {
     return (
@@ -54,6 +55,7 @@ function Home() {
                     />
                 </label>
             </div>
+            <Footer />
         </div>
     );
 }
