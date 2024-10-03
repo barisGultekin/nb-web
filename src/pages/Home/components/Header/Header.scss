@@ -1,0 +1,87 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr;
+  grid-column-gap: $space-2;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-row-gap: $space-2;
+  }
+}
+
+.header-intro {
+  grid-area: 1 / 1 / 2 / 2;
+
+  background-color: $white;
+  box-shadow: $shadow;
+  @include border-radius;
+  overflow: hidden;
+
+  @include vertical-stack($justify: space-between);
+
+  .content {
+    padding: $space-2;
+    @include vertical-stack($align: flex-start);
+  }
+
+  .illustration {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-area: auto; // Allow it to flow naturally in a single-column layout
+  }
+}
+
+.header-gallery {
+  grid-area: 1 / 2 / 2 / 4;
+
+  background-color: $white;
+  box-shadow: $shadow;
+  @include border-radius;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: auto 6em;
+
+  .carousel {
+    width: 100%;
+    height: 100%; // Ensures it takes all the space above content
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .content {
+    padding: $space-2;
+    @include horizontal-stack($justify: space-between);
+
+    @media (max-width: $breakpoint-lg) {
+        @include horizontal-stack;
+        h1 {
+            display: none;
+        }
+      }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-area: auto; // Allow it to flow naturally in a single-column layout
+  }
+}

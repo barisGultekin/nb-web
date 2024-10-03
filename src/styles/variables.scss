@@ -1,7 +1,7 @@
 // Colors
-$primary: #FF6347;
-$primary-bg: rgba(255, 99, 71, .2);
-$primary-highlight: rgba(255, 99, 71, .5);
+$primary: #00476E;
+$primary-bg: #00476E10;
+$primary-highlight: #00476E80;
 
 $accent: #1491D5;
 $accent-bg: rgba(20, 145, 213, .2);
@@ -19,6 +19,7 @@ $stroke: #B1B1B1;
 $border: 1px solid $stroke;
 
 $white: #FFFFFF;
+
 // Not sure if this is neccesary.
 // If we only use the $course-colors => color: map-get($course-colors, "math");
 $math: #FF6347;
