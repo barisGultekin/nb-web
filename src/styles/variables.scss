@@ -34,13 +34,18 @@ $denied: red;
 // Shadow
 $shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
 
+// Breakpoints
+$breakpoint-sm: 485px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
 // Spacing
 $space-text: 4px;
 $space-half: 8px;
 $space: 16px;
 $space-2: 32px;
 $space-3: 48px;
-$space-section: 4em;
 
 // Radius
 $radius: 12px;
@@ -53,12 +58,6 @@ $font-small: 0.9em;
 // Icon Sizes
 $icon-base: 1em;
 $icon-large: 1.2em;
-
-// Breakpoints
-$breakpoint-sm: 485px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 992px;
-$breakpoint-xl: 1200px;
 
 // Other
 $max-width: 1200px;
