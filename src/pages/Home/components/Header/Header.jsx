@@ -3,6 +3,8 @@ import "./Header.scss";
 
 import Button from "src/components/ui/Button/Button.jsx";
 
+// TODO: Add language support and content
+
 const Header = () => {
   return (
     <div className="header">
