@@ -28,6 +28,23 @@ const T = {
         BUSY: "teachers.busy",
         AVAILABLE: "teachers.available",
     },
+    FOOTER: {
+        DESCRIPTION: "footer.description",
+        COMPANY: {
+            TITLE: "footer.company.title",
+            HOME: "footer.company.home",
+            ABOUTUS: "footer.company.aboutUs",
+            DELIVERY: "footer.company.delivery",
+            PRIVACY: "footer.company.privacy",
+        },
+        GETINTOUCH: {
+            TITLE: "footer.getInTouch.title",
+            ADDRESS: "footer.getInTouch.address",
+            PHONE: "footer.getInTouch.phone",
+            EMAIL: "footer.getInTouch.email",
+        },
+        COPYRIGHT: "footer.copyright",
+    },
 };
 
 export { T };
