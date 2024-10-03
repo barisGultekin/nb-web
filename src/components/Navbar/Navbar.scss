@@ -63,7 +63,7 @@
         }
         
         .toolbar {
-          @include vertical-stack($align: flex-end);
+          @include horizontal-stack($align: flex-end);
         }
       }
     }
@@ -87,7 +87,7 @@
         }
         
         .toolbar {
-          @include vertical-stack($align: center);
+          @include horizontal-stack($align: center);
         }
       }
     }
@@ -118,7 +118,8 @@
   }
 
   .toolbar {
-    display: flex;
+    @include horizontal-stack;
     justify-content: flex-end;
+
   }
 }

@@ -3,20 +3,11 @@
 
 .language-switcher {
   @include flex-center;
-
-  background-color: $accent-bg;
-  color: $accent;
-  font-weight: 500;
-
   @include border-radius($radius: $radius-small);
-  padding: .8em;
 
   z-index: 20;
   position: relative;
 
-  .language-display {
-    @include horizontal-stack($gap: .2em);
-  }
   
   .language-dropdown {
     position: absolute;
