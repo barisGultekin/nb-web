@@ -1,0 +1,13 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.home {
+    @include vertical-stack($gap: 8em);
+    @media (max-width: $breakpoint-md) {
+        @include vertical-stack($gap: 6em);
+    }
+    
+    @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($gap: 4em);
+    }
+}
