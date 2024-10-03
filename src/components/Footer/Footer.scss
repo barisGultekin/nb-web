@@ -4,13 +4,11 @@
 .footer {
     @include vertical-stack();
 
-    margin: 2em; // TODO: Recheck after contact section is done
-    padding: 0.2em;
     .wrapper {
         @include horizontal-stack($justify: space-between, $align: flex-start);
 
         width: 100%;
-        padding: 1em 2em;
+        padding: 2em 0;
 
         .footnote {
             @include vertical-stack($align: flex-start);
@@ -65,7 +63,7 @@
     }
 
     .copyright {
-        padding: 2em;
+        padding: 2em 0;
 
         border-top: 2px solid $gray;
 
