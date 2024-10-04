@@ -22,6 +22,10 @@
     .header {
       width: 100%;
       @include vertical-stack($align: flex-start);
+
+      h1 {
+        color: $text-light;
+      }
     }
 
     .inputs {
@@ -30,7 +34,7 @@
 
       .input {
         width: 100%;
-        @include vertical-stack($gap: $space-half, $align: flex-start);
+        @include vertical-stack($gap: $space, $align: flex-start);
       }
     }
 
@@ -40,7 +44,7 @@
 
       b {
         color: $primary;
-        font-weight: 600;
+        font-weight: 400;
         text-decoration: underline;
       }
     }
