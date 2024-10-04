@@ -20,7 +20,7 @@ const Header = () => {
           <Button text="Book a Meeting"/>
         </div>
         <div className="illustration">
-            <img src="assets/mock/introPics/nb-illustration.png" alt="illustration" />
+            <img src="assets/mock/introPics/thumbs.png" alt="illustration" />
         </div>
       </div>
       <div className="header-gallery">
