@@ -1,0 +1,92 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.highlights {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-column-gap: $space;
+  grid-row-gap: $space;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+}
+
+  .highlight-box {
+    background-color: $white;
+    @include border-radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+  }
+
+  .content {
+    padding: $space-2;
+    @include vertical-stack($align: flex-start);
+  }
+
+  .image {
+    min-width: 40%;
+
+    @media (max-width: $breakpoint-sm) {
+        min-width: 20%;
+    }
+
+    img {
+        width: 100%;
+    }
+  }
+
+  .highlight-1 {
+    grid-area: 1 / 1 / 3 / 2;
+    @include vertical-stack($align: flex-start, $justify: space-between);
+  }
+  .highlight-2 {
+    grid-area: 1 / 2 / 2 / 3;
+  }
+  .highlight-3 {
+    grid-area: 2 / 2 / 3 / 3;
+    @include horizontal-stack($gap: 0);
+  }
+  .highlight-4 {
+    grid-area: 3 / 1 / 4 / 2;
+    @include horizontal-stack($gap: 0);
+  }
+  .highlight-5 {
+    grid-area: 3 / 2 / 4 / 3;
+
+    @include vertical-stack($gap: 0, $align: flex-start);
+    padding: $space-2;
+
+    position: relative;
+
+    background-color: $primary;
+    p, h3 {
+        color: $white;
+        margin: 0;
+        z-index: 20;
+    }
+
+    p {
+        font-size: 8em;
+        font-weight: 600;
+    }
+
+    img {
+        position: absolute;
+        right: 0;
+        
+    }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    .highlight-box {
+        grid-area: auto;
+    }
+
+    h1 {
+        font-size: 1.2em;
+    }
+  }
+}

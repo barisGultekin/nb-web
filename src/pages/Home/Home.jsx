@@ -3,7 +3,7 @@ import "./Home.scss";
 
 import Header from "./components/Header/Header";
 import TeacherList from "./components/TeacherList/TeacherList";
-import Features from "./components/Features/Features";
+import Highlights from "./components/Highlights/Highlights";
 import BuT from "./components/BuT/BuT";
 import MeetingForm from "../../components/MeetingForm/MeetingForm.jsx";
 import Testimonals from "./components/Testimonials/Testimonials.jsx";
@@ -15,7 +15,7 @@ function Home() {
     <div className="home">
       <Header />
       <TeacherList />
-      <Features />
+      <Highlights />
       <BuT />
       <MeetingForm />
       <Testimonals />
