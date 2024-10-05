@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { mockData } from "./mockData"; // Importing the mock data
 import "./MeetingForm.scss";
+
+import { mockData } from "./mockData"; // Importing the mock data
+
+import TextInput from "../ui/TextInput/TextInput";
+import Button from "../ui/Button/Button";
 
 const MeetingForm = () => {
   const [step, setStep] = useState(1);
@@ -78,7 +82,12 @@ const MeetingForm = () => {
   };
 
   const renderStepIndicator = () => {
-    const steps = ["Location", "Date & Time", "Contact Info"];
+    const steps = [
+      "Location",
+      "Date & Time",
+      "Contact Info",
+      "Confirm Booking",
+    ];
 
     return (
       <div className="step-indicator">
@@ -93,6 +102,76 @@ const MeetingForm = () => {
             <span className="step-label">{stepLabel}</span>
           </div>
         ))}
+      </div>
+    );
+  };
+
+  const renderNotifyForm = () => {
+    return (
+      <div className="step info-form ">
+        <div className="form-row">
+          <div className="field">
+            <p>First Name</p>
+            <TextInput
+              type="text"
+              placeholder="First Name"
+              value={contactInfo.firstName}
+              onChange={(e) =>
+                setContactInfo({
+                  ...contactInfo,
+                  firstName: e.target.value,
+                })
+              }
+            />
+          </div>
+
+          <div className="field">
+            <p>Last Name</p>
+            <TextInput
+              type="text"
+              placeholder="Last Name"
+              value={contactInfo.lastName}
+              onChange={(e) =>
+                setContactInfo({
+                  ...contactInfo,
+                  lastName: e.target.value,
+                })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="field">
+            <p>Phone Number</p>
+            <TextInput
+              type="tel"
+              placeholder="Phone Number"
+              value={contactInfo.phoneNumber}
+              onChange={(e) =>
+                setContactInfo({
+                  ...contactInfo,
+                  phoneNumber: e.target.value,
+                })
+              }
+            />
+          </div>
+          <div className="field">
+            <p>Email</p>
+            <TextInput
+              type="email"
+              placeholder="Email"
+              value={contactInfo.email}
+              onChange={(e) =>
+                setContactInfo({ ...contactInfo, email: e.target.value })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="button-bar">
+          <button onClick={handleNotifyMe}>Notify Me</button>
+        </div>
       </div>
     );
   };
@@ -126,146 +205,143 @@ const MeetingForm = () => {
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
             mi. Aliquam in hendrerit urna
           </p>
-          {renderStepIndicator()}
         </div>
-
+        {renderStepIndicator()}
         {step === 1 && (
-          <div className="step">
-            <select
-              value={location}
-              onChange={(e) => {
-                setLocation(e.target.value);
-                setSelectedDate(""); // Reset date and time on location change
-                setSelectedTime("");
-              }}
-            >
-              <option value="">Choose a location</option>
-              {Object.keys(mockData.branches).map((branch) => (
-                <option key={branch} value={branch}>
-                  {branch}
-                </option>
-              ))}
-            </select>
+          <div className="location step">
+            <div className="location-selector">
+              <p>Select a location</p>
+              <select
+                value={location}
+                onChange={(e) => {
+                  setLocation(e.target.value);
+                  setSelectedDate("");
+                  setSelectedTime("");
+                }}
+              >
+                <option value="">Choose a location</option>
+                {Object.keys(mockData.branches).map((branch) => (
+                  <option key={branch} value={branch}>
+                    {branch}
+                  </option>
+                ))}
+              </select>
+              {branchData && !branchData.open && (
+                <div className="info-header">
+                  <h2>Coming Soon!</h2>
+                  <p>
+                    {location} branch is not open yet. Please leave your information
+                    to be notified when it opens!
+                  </p>
+                </div>
+              )}
+            </div>
+            {branchData && !branchData.open && renderNotifyForm()}
           </div>
         )}
 
         {step === 2 && branchData && branchData.open && (
-          <div className="step">
-            <div>
-              <h3>Select a Date</h3>
-              <div>
+          <div className="time-date step">
+            <div className="pick-row">
+              <p>Select a Date</p>
+              <div className="pick-list">
                 {branchData.dates.map((entry) => (
-                  <button
+                  <div
                     key={entry.date}
-                    className={selectedDate === entry.date ? "selected" : ""}
+                    className={`date-button ${
+                      selectedDate === entry.date ? "selected" : ""
+                    }`}
                     onClick={() => {
                       setSelectedDate(entry.date);
                       setSelectedTime(""); // Reset time when a new date is selected
                     }}
                   >
                     {entry.date}
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div>
-              <h3>Select a Time</h3>
-              <div>
+            <div className="pick-row">
+              <p>Select a Time</p>
+              <div className="pick-list">
                 {availableHours.map((hour) => (
-                  <button
+                  <div
                     key={hour.time}
-                    className={selectedTime === hour.time ? "selected" : ""}
-                    disabled={!hour.available}
-                    onClick={() => setSelectedTime(hour.time)}
+                    className={`time-button ${
+                      selectedTime === hour.time ? "selected" : ""
+                    } ${!hour.available ? "unavailable" : ""}`}
+                    onClick={() => hour.available && setSelectedTime(hour.time)} // Only set time if it's available
                   >
-                    {hour.time} {hour.available ? "" : "(Busy)"}
-                  </button>
+                    {hour.time}
+                  </div>
                 ))}
               </div>
-            </div>
-          </div>
-        )}
-
-        {branchData && !branchData.open && (
-          <div className="step">
-            <h2>{location}: Notify Me</h2>
-            <p>
-              This branch is not open yet. Please leave your information to be
-              notified when it opens!
-            </p>
-            <input
-              type="text"
-              placeholder="First Name"
-              value={contactInfo.firstName}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, firstName: e.target.value })
-              }
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              value={contactInfo.lastName}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, lastName: e.target.value })
-              }
-            />
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              value={contactInfo.phoneNumber}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, phoneNumber: e.target.value })
-              }
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              value={contactInfo.email}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, email: e.target.value })
-              }
-            />
-            <div className="navigation-buttons">
-              <button onClick={handleNotifyMe}>Notify Me</button>
             </div>
           </div>
         )}
 
         {step === 3 && branchData && branchData.open && (
-          <div className="step">
-            <input
-              type="text"
-              placeholder="First Name"
-              value={contactInfo.firstName}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, firstName: e.target.value })
-              }
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              value={contactInfo.lastName}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, lastName: e.target.value })
-              }
-            />
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              value={contactInfo.phoneNumber}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, phoneNumber: e.target.value })
-              }
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              value={contactInfo.email}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, email: e.target.value })
-              }
-            />
+          <div className="step info-form">
+            <div className="form-row">
+              <div className="field">
+                <p>First Name</p>
+                <TextInput
+                  type="text"
+                  placeholder="First Name"
+                  value={contactInfo.firstName}
+                  onChange={(e) =>
+                    setContactInfo({
+                      ...contactInfo,
+                      firstName: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="field">
+                <p>Last Name</p>
+                <TextInput
+                  type="text"
+                  placeholder="Last Name"
+                  value={contactInfo.lastName}
+                  onChange={(e) =>
+                    setContactInfo({
+                      ...contactInfo,
+                      lastName: e.target.value,
+                    })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="field">
+                <p>Phone Number</p>
+                <TextInput
+                  type="tel"
+                  placeholder="Phone Number"
+                  value={contactInfo.phoneNumber}
+                  onChange={(e) =>
+                    setContactInfo({
+                      ...contactInfo,
+                      phoneNumber: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div className="field">
+                <p>Email</p>
+                <TextInput
+                  type="email"
+                  placeholder="Email"
+                  value={contactInfo.email}
+                  onChange={(e) =>
+                    setContactInfo({ ...contactInfo, email: e.target.value })
+                  }
+                />
+              </div>
+            </div>
           </div>
         )}
 
@@ -300,6 +376,7 @@ const MeetingForm = () => {
       <div className="button-bar">
         {step === 1 && (
           <div className="navigation-buttons">
+            <span></span>
             {branchData && branchData.open && (
               <button onClick={handleNext}>Next: Date & Time</button>
             )}

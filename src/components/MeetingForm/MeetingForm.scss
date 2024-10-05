@@ -2,34 +2,98 @@
 @import "src/styles/mixins.scss";
 
 .meeting-form {
+    width: 100%;
   background-color: $white;
   @include border-radius;
   padding: $space-3;
   box-shadow: $shadow;
 
-  min-height: 50vh;
+  min-height: 70vh;
   @include vertical-stack($align: flex-start, $justify: space-between);
+
+  .form-content {
+    width: 100%;
+  }
 
   .header {
     @include vertical-stack($align: flex-start);
+    margin-bottom: $space-2;
   }
 
-  button {
-    background-color: #f5f5f5;
-    color: black;
-    padding: 10px;
-    margin: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    cursor: pointer;
+  .location {
+    @include horizontal-stack($align: flex-start, $justify: flex-start);
+    width: 100%;
 
-    &:hover {
-      background-color: #e0e0e0;
+    .info-header {
+      @include vertical-stack($align: flex-start);
+
+      @include border-radius($radius: $radius-small);
+      border: $border;
+      padding: $space;
     }
 
-    &.selected {
-      background-color: lightblue;
-      color: white;
+    .location-selector {
+      @include vertical-stack($align: flex-start);
+    }
+  }
+
+  .time-date {
+    @include vertical-stack($align: flex-start, $gap: $space);
+
+    .pick-row {
+      @include vertical-stack($align: flex-start);
+      max-width: 100%;
+      overflow-x: scroll;
+      padding-bottom: $space-half;
+    }
+
+    .pick-list {
+      @include horizontal-stack($justify: flex-start);
+      width: 100%;
+    }
+
+    .time-button {
+      @include border-radius($radius: 4em);
+      min-width: 6em;
+      max-width: 10em;
+    }
+
+    .date-button {
+
+    }
+
+    .date-button,
+    .time-button {
+      @include flex-center;
+
+      // TODO: ADD STYLES TO EACH BUTTON FOR SHAPE, WIDTH MIGHT BE ADJUSTED ACCORDINGLY
+      width: 12em;
+      
+
+      border: $border;
+      background-color: $white;
+      cursor: pointer;
+
+      padding: $space;
+
+      &:hover {
+        background-color: $primary-bg;
+        color: $primary;
+        border: 1px solid $primary-bg;
+      }
+
+      &.selected {
+        background-color: $primary;
+        color: $white;
+        border: 1px solid $primary;
+      }
+
+      &.unavailable {
+        color: $text-inactive;
+        background-color: $gray-bg;
+        border: 1px solid $gray-bg;
+        cursor: default;
+      }
     }
   }
 
@@ -40,6 +104,26 @@
       width: 100%;
       @include horizontal-stack($justify: space-between);
     }
+  }
+}
+
+.info-form {
+  @include vertical-stack($align: flex-start);
+  width: 100%;
+
+  .form-row {
+    @include horizontal-stack($align: flex-start);
+    width: 100%;
+  }
+
+  .field {
+    @include vertical-stack($align: flex-start);
+    width: 100%;
+  }
+
+  .button-bar {
+    @include horizontal-stack($justify: flex-end);
+    width: 100%;
   }
 }
 
@@ -66,7 +150,7 @@
     }
 
     .step-label {
-        color: $text-inactive;
+      color: $text-inactive;
     }
 
     &.active {
