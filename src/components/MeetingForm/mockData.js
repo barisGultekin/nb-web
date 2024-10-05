@@ -15,7 +15,17 @@ export const mockData = {
               { time: '17:00', available: true },
             ],
           },
-          // More dates...
+          {
+            date: '2024-10-11',
+            hours: [
+              { time: '12:00', available: true },
+              { time: '13:00', available: true },
+              { time: '14:00', available: true }, // Busy
+              { time: '15:00', available: false },
+              { time: '16:00', available: true }, // Busy
+              { time: '17:00', available: true },
+            ],
+          },
         ],
       },
       Bremen: {
@@ -32,7 +42,17 @@ export const mockData = {
               { time: '17:00', available: true },
             ],
           },
-          // More dates...
+          {
+            date: '2024-10-11',
+            hours: [
+              { time: '12:00', available: true }, // Busy
+              { time: '13:00', available: false },
+              { time: '14:00', available: false },
+              { time: '15:00', available: true },
+              { time: '16:00', available: false }, // Busy
+              { time: '17:00', available: true },
+            ],
+          },
         ],
       },
       Duisburg: {
