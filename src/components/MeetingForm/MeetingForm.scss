@@ -1,0 +1,54 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.meeting-form {
+    background-color: $white;
+    @include border-radius;
+    padding: $space-2;
+    box-shadow: $shadow;
+
+    @include vertical-stack($align: flex-start, $gap: $space-2);
+
+    .header {
+        @include vertical-stack($align: flex-start);
+    }
+
+    button {
+      background-color: #f5f5f5;
+      color: black;
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+  
+      &:hover {
+        background-color: #e0e0e0;
+      }
+  
+      &.selected {
+        background-color: lightblue;
+        color: white;
+      }
+    }
+  
+    .step {
+      margin-bottom: 20px;
+    }
+  
+    .step h2 {
+      margin-bottom: 10px;
+    }
+  
+    .step button {
+      margin-right: 10px;
+    }
+  
+    .navigation-buttons {
+      margin-top: 20px;
+  
+      button {
+        margin-right: 10px;
+      }
+    }
+  }
