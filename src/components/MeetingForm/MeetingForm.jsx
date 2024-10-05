@@ -78,7 +78,7 @@ const MeetingForm = () => {
   };
 
   const renderStepIndicator = () => {
-    const steps = ["Location", "Date & Time", "Contact Info", "Review"];
+    const steps = ["Location", "Date & Time", "Contact Info"];
 
     return (
       <div className="step-indicator">
@@ -293,10 +293,6 @@ const MeetingForm = () => {
             <p>
               <strong>Email:</strong> {contactInfo.email}
             </p>
-            <div className="navigation-buttons">
-              <button onClick={handleBack}>Go Back</button>
-              <button onClick={handleSubmit}>Approve Meeting</button>
-            </div>
           </div>
         )}
       </div>
