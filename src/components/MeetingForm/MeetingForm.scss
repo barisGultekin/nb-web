@@ -7,7 +7,8 @@
     padding: $space-2;
     box-shadow: $shadow;
 
-    @include vertical-stack($align: flex-start, $gap: $space-2);
+    min-height: 50vh;
+    @include vertical-stack($align: flex-start, $justify: space-between);
 
     .header {
         @include vertical-stack($align: flex-start);
@@ -49,6 +50,46 @@
   
       button {
         margin-right: 10px;
+      }
+    }
+  }
+
+  .step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  
+      .step-number {
+        background-color: $gray-bg;
+        border-radius: 8px;
+
+        width: 48px;
+        height: 48px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2em;
+      }
+  
+      .step-label {
+        margin-top: 5px;
+        font-size: 0.9em;
+      }
+  
+      &.active .step-number {
+        background-color: blue;
+        color: white;
+      }
+  
+      &.completed .step-number {
+        background-color: red;
+        color: white;
       }
     }
   }
