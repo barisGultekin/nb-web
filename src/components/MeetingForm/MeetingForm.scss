@@ -17,7 +17,6 @@
 
   .header {
     @include vertical-stack($align: flex-start);
-    margin-bottom: $space-2;
   }
 
   .button-bar {
@@ -135,7 +134,7 @@
   .step-indicator {
     @include horizontal-stack($justify: space-between);
     width: 100%;
-    margin-bottom: $space-2;
+    margin: $space 0 $space-2 0;
 
     @media (max-width: $breakpoint-lg) {
       @include horizontal-stack($justify: flex-start, $gap: $space-2);

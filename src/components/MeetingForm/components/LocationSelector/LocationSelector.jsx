@@ -7,7 +7,6 @@ const LocationSelector = ({
   location,
   setLocation,
   branchData,
-  handleNotifyMe,
   contactInfo,
   setContactInfo,
 }) => {
@@ -108,10 +107,6 @@ const LocationSelector = ({
                   }
                 />
               </div>
-            </div>
-
-            <div className="button-bar">
-              <button onClick={handleNotifyMe}>Notify Me</button>
             </div>
           </div>
         )}
