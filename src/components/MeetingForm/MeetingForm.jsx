@@ -4,7 +4,6 @@ import "./MeetingForm.scss";
 import { mockData } from "./mockData";
 
 import StepIndicator from "./components/StepIndicator/StepIndicator";
-
 import LocationSelector from "./components/LocationSelector/LocationSelector";
 import DateTimePicker from "./components/DateTimePicker/DateTimePicker";
 import ContactInfoForm from "./components/ContactInfoForm/ContactInfoForm";
@@ -22,6 +21,7 @@ const MeetingForm = () => {
     phoneNumber: "",
     email: "",
   });
+  const [formErrors, setFormErrors] = useState({});
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isNotifyForm, setIsNotifyForm] = useState(false);
 
@@ -40,20 +40,37 @@ const MeetingForm = () => {
     }
   }, [location, selectedDate]);
 
-  const handleContactInfoChange = (e) => {
-    const { name, value } = e.target;
-    setContactInfo({
-      ...contactInfo,
-      [name]: value,
-    });
+  // Regex patterns for validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phoneRegex = /^[0-9]{10}$/;
+
+  // Validation function
+  const validateForm = () => {
+    const errors = {};
+    if (!emailRegex.test(contactInfo.email)) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (!phoneRegex.test(contactInfo.phoneNumber)) {
+      errors.phoneNumber = "Please enter a valid 10-digit phone number.";
+    }
+    if (!contactInfo.firstName.trim()) {
+      errors.firstName = "First name is required.";
+    }
+    if (!contactInfo.lastName.trim()) {
+      errors.lastName = "Last name is required.";
+    }
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0; // Return true if no errors
   };
 
   const handleNext = () => {
-    if (step === 1 && location) setStep(2); // Date & Time
-    else if (step === 2 && selectedDate && selectedTime)
-      setStep(3); //Contact Info
-    else if (step === 3 && contactInfo.firstName && contactInfo.email)
+    if (step === 1 && location) {
+      setStep(2); // Date & Time
+    } else if (step === 2 && selectedDate && selectedTime) {
+      setStep(3); // Contact Info
+    } else if (step === 3 && validateForm()) {
       setStep(4); // Review
+    }
   };
 
   const handleBack = () => {
@@ -74,46 +91,29 @@ const MeetingForm = () => {
     setAvailableHours([]);
     setFormSubmitted(false);
     setIsNotifyForm(false);
+    setFormErrors({});
   };
 
   const handleSubmit = () => {
-    console.log("Meeting confirmed:", {
-      location,
-      selectedDate,
-      selectedTime,
-      contactInfo,
-    });
-    setFormSubmitted(true);
-    setIsNotifyForm(false);
+    if (validateForm()) {
+      console.log("Meeting confirmed:", {
+        location,
+        selectedDate,
+        selectedTime,
+        contactInfo,
+      });
+      setFormSubmitted(true);
+      setIsNotifyForm(false);
+    }
   };
 
   const handleNotifyMe = () => {
-    console.log("Notify me request:", contactInfo);
-    setFormSubmitted(true);
-    setIsNotifyForm(true);
+    if (validateForm()) {
+      console.log("Notify me request:", contactInfo);
+      setFormSubmitted(true);
+      setIsNotifyForm(true);
+    }
   };
-
-  if (formSubmitted) {
-    return (
-      <div className="meeting-form succes-message">
-        <div className="header">
-          <h1>
-            {isNotifyForm
-              ? "You’ve been added to our notification list!"
-              : "Your meeting is booked!"}
-          </h1>
-          <p>
-            {isNotifyForm
-              ? "We’ll notify you as soon as the branch opens. Thank you for your interest!"
-              : "Your meeting has been successfully booked. We’ll see you soon!"}
-          </p>
-        </div>
-        <div className="button-bar">
-          <button onClick={resetForm}>Start a New Request</button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="meeting-form">
@@ -152,9 +152,16 @@ const MeetingForm = () => {
 
           {step === 3 && branchData && branchData.open && (
             <ContactInfoForm
-            contactInfo={contactInfo}
-            handleContactInfoChange={handleContactInfoChange} 
-          />
+              contactInfo={contactInfo}
+              handleContactInfoChange={(e) => {
+                const { name, value } = e.target;
+                setContactInfo({
+                  ...contactInfo,
+                  [name]: value,
+                });
+              }}
+              formErrors={formErrors} // Pass errors to display them
+            />
           )}
 
           {step === 4 && (

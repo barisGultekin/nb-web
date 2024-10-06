@@ -2,7 +2,7 @@ import React from "react";
 
 import TextInput from "../../../ui/TextInput/TextInput";
 
-const ContactInfoForm = ({ contactInfo, handleContactInfoChange }) => {
+const ContactInfoForm = ({ contactInfo, handleContactInfoChange, formErrors }) => {
   return (
     <div className="step info-form">
       <div className="form-row">
@@ -15,6 +15,7 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange }) => {
             value={contactInfo.firstName}
             onChange={handleContactInfoChange}
           />
+          {formErrors.firstName && <p className="error">{formErrors.firstName}</p>}
         </div>
 
         <div className="field">
@@ -26,6 +27,7 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange }) => {
             value={contactInfo.lastName}
             onChange={handleContactInfoChange}
           />
+          {formErrors.lastName && <p className="error">{formErrors.lastName}</p>}
         </div>
       </div>
 
@@ -39,7 +41,9 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange }) => {
             value={contactInfo.phoneNumber}
             onChange={handleContactInfoChange}
           />
+          {formErrors.phoneNumber && <p className="error">{formErrors.phoneNumber}</p>}
         </div>
+
         <div className="field">
           <p>Email</p>
           <TextInput
@@ -49,6 +53,7 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange }) => {
             value={contactInfo.email}
             onChange={handleContactInfoChange}
           />
+          {formErrors.email && <p className="error">{formErrors.email}</p>}
         </div>
       </div>
     </div>

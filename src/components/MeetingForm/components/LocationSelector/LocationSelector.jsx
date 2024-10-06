@@ -9,6 +9,8 @@ const LocationSelector = ({
   branchData,
   contactInfo,
   setContactInfo,
+  handleContactInfoChange,
+  formErrors,
 }) => {
   return (
     <div className="location step">
@@ -18,13 +20,6 @@ const LocationSelector = ({
           value={location}
           onChange={(selectedValue) => {
             setLocation(selectedValue);
-            setContactInfo({
-              ...contactInfo,
-              firstName: "",
-              lastName: "",
-              phoneNumber: "",
-              email: "",
-            });
           }}
           options={Object.keys(mockData.branches).map((branch) => ({
             value: branch,
@@ -51,30 +46,26 @@ const LocationSelector = ({
                 <p>First Name</p>
                 <TextInput
                   type="text"
+                  name="firstName"
+                  autoComplete="given-name"
                   placeholder="First Name"
                   value={contactInfo.firstName}
-                  onChange={(e) =>
-                    setContactInfo({
-                      ...contactInfo,
-                      firstName: e.target.value,
-                    })
-                  }
+                  onChange={handleContactInfoChange}
                 />
+                {formErrors.firstName && <p className="form-error">{formErrors.firstName}</p>}
               </div>
 
               <div className="field">
                 <p>Last Name</p>
                 <TextInput
                   type="text"
+                  name="lastName"
+                  autoComplete="family-name"
                   placeholder="Last Name"
                   value={contactInfo.lastName}
-                  onChange={(e) =>
-                    setContactInfo({
-                      ...contactInfo,
-                      lastName: e.target.value,
-                    })
-                  }
+                  onChange={handleContactInfoChange}
                 />
+                {formErrors.lastName && <p className="form-error">{formErrors.lastName}</p>}
               </div>
             </div>
 
@@ -83,29 +74,25 @@ const LocationSelector = ({
                 <p>Phone Number</p>
                 <TextInput
                   type="tel"
+                  name="phoneNumber"
+                  autoComplete="tel"
                   placeholder="Phone Number"
                   value={contactInfo.phoneNumber}
-                  onChange={(e) =>
-                    setContactInfo({
-                      ...contactInfo,
-                      phoneNumber: e.target.value,
-                    })
-                  }
+                  onChange={handleContactInfoChange}
                 />
+                {formErrors.phoneNumber && <p className="form-error">{formErrors.phoneNumber}</p>}
               </div>
               <div className="field">
                 <p>Email</p>
                 <TextInput
                   type="email"
+                  name="email"
+                  autoComplete="email"
                   placeholder="Email"
                   value={contactInfo.email}
-                  onChange={(e) =>
-                    setContactInfo({
-                      ...contactInfo,
-                      email: e.target.value,
-                    })
-                  }
+                  onChange={handleContactInfoChange}
                 />
+                {formErrors.email && <p className="form-error">{formErrors.email}</p>}
               </div>
             </div>
           </div>
