@@ -1,5 +1,4 @@
 import React from "react";
-import './ContactInfoForm.scss';
 
 import TextInput from "../../../ui/TextInput/TextInput";
 

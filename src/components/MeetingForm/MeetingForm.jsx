@@ -13,6 +13,7 @@ import Button from "../ui/Button/Button";
 import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
 
 const MeetingForm = () => {
+  // INITIAL FORM STATE
   const [step, setStep] = useState(1);
   const [location, setLocation] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
@@ -30,6 +31,7 @@ const MeetingForm = () => {
 
   const branchData = location ? mockData.branches[location] : null;
 
+  // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
   useEffect(() => {
     if (location && branchData && branchData.open && selectedDate) {
       const dateData = branchData.dates.find(
@@ -43,11 +45,11 @@ const MeetingForm = () => {
     }
   }, [location, selectedDate]);
 
-  // Regex patterns for validation
+  // FORM VALIDATIONS
+  // TODO: One of the worst forms in existence. Needs rework.
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneRegex = /^[0-9]+$/;
 
-  // Validation function
   const validateForm = () => {
     const errors = {};
     if (!emailRegex.test(contactInfo.email)) {
@@ -63,9 +65,10 @@ const MeetingForm = () => {
       errors.lastName = "Last name is required.";
     }
     setFormErrors(errors);
-    return Object.keys(errors).length === 0; // Return true if no errors
+    return Object.keys(errors).length === 0;
   };
 
+  // FORM HANDLERS
   const handleNext = () => {
     if (step === 1 && location) {
       setStep(2); // Date & Time
@@ -118,6 +121,7 @@ const MeetingForm = () => {
     }
   };
 
+  // SUCCESS MESSAGE
   if (formSubmitted) {
     return (
       <div className="meeting-form succes-message">
@@ -140,6 +144,7 @@ const MeetingForm = () => {
     );
   }
 
+  // COMPONENT
   return (
     <div className="meeting-form">
       <div className="form-content">
@@ -161,7 +166,7 @@ const MeetingForm = () => {
               branchData={branchData}
               contactInfo={contactInfo}
               setContactInfo={setContactInfo}
-              formErrors={formErrors} // Pass form errors to handle validation
+              formErrors={formErrors}
               handleContactInfoChange={(e) => {
                 const { name, value } = e.target;
                 setContactInfo({
