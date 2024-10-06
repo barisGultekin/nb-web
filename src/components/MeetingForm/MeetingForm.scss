@@ -28,6 +28,10 @@
     }
   }
 
+  .form-error {
+    color: $error;
+  }
+
   // ------------------------------------------------------------------------  STEP 1: LOCATION
   .location {
     @include horizontal-stack($align: flex-start, $justify: flex-start);
