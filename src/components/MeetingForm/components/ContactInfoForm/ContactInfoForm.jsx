@@ -11,11 +11,12 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange, formErrors }) =
           <TextInput
             type="text"
             name="firstName"
+            autoComplete="given-name"
             placeholder="First Name"
             value={contactInfo.firstName}
             onChange={handleContactInfoChange}
           />
-          {formErrors.firstName && <p className="error">{formErrors.firstName}</p>}
+          {formErrors.firstName && <p className="form-error">{formErrors.firstName}</p>}
         </div>
 
         <div className="field">
@@ -23,11 +24,12 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange, formErrors }) =
           <TextInput
             type="text"
             name="lastName"
+            autoComplete="family-name"
             placeholder="Last Name"
             value={contactInfo.lastName}
             onChange={handleContactInfoChange}
           />
-          {formErrors.lastName && <p className="error">{formErrors.lastName}</p>}
+          {formErrors.lastName && <p className="form-error">{formErrors.lastName}</p>}
         </div>
       </div>
 
@@ -37,11 +39,12 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange, formErrors }) =
           <TextInput
             type="tel"
             name="phoneNumber"
+            autoComplete="tel"
             placeholder="Phone Number"
             value={contactInfo.phoneNumber}
             onChange={handleContactInfoChange}
           />
-          {formErrors.phoneNumber && <p className="error">{formErrors.phoneNumber}</p>}
+          {formErrors.phoneNumber && <p className="form-error">{formErrors.phoneNumber}</p>}
         </div>
 
         <div className="field">
@@ -49,11 +52,12 @@ const ContactInfoForm = ({ contactInfo, handleContactInfoChange, formErrors }) =
           <TextInput
             type="email"
             name="email"
+            autoComplete="email"
             placeholder="Email"
             value={contactInfo.email}
             onChange={handleContactInfoChange}
           />
-          {formErrors.email && <p className="error">{formErrors.email}</p>}
+          {formErrors.email && <p className="form-error">{formErrors.email}</p>}
         </div>
       </div>
     </div>

@@ -42,7 +42,7 @@ const MeetingForm = () => {
 
   // Regex patterns for validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^[0-9]{10}$/;
+  const phoneRegex = /^[0-9]+$/;
 
   // Validation function
   const validateForm = () => {
@@ -115,6 +115,28 @@ const MeetingForm = () => {
     }
   };
 
+  if (formSubmitted) {
+    return (
+      <div className="meeting-form succes-message">
+        <div className="header">
+          <h1>
+            {isNotifyForm
+              ? "You’ve been added to our notification list!"
+              : "Your meeting is booked!"}
+          </h1>
+          <p>
+            {isNotifyForm
+              ? "We’ll notify you as soon as the branch opens. Thank you for your interest!"
+              : "Your meeting has been successfully booked. We’ll see you soon!"}
+          </p>
+        </div>
+        <div className="button-bar">
+          <button onClick={resetForm}>Start a New Request</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="meeting-form">
       <div className="form-content">
@@ -136,6 +158,14 @@ const MeetingForm = () => {
               branchData={branchData}
               contactInfo={contactInfo}
               setContactInfo={setContactInfo}
+              formErrors={formErrors} // Pass form errors to handle validation
+              handleContactInfoChange={(e) => {
+                const { name, value } = e.target;
+                setContactInfo({
+                  ...contactInfo,
+                  [name]: value,
+                });
+              }}
             />
           )}
 
@@ -160,7 +190,7 @@ const MeetingForm = () => {
                   [name]: value,
                 });
               }}
-              formErrors={formErrors} // Pass errors to display them
+              formErrors={formErrors}
             />
           )}
 
