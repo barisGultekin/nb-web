@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from "react";
 import "./MeetingForm.scss";
 
-import { mockData } from "./mockData"; // Importing the mock data
+import { mockData } from "./mockData";
 
 import TextInput from "../ui/TextInput/TextInput";
 import Button from "../ui/Button/Button";
+import SelectInput from "../ui/SelectInput/SelectInput";
+
+import StepIndicator from "./components/StepIndicator/StepIndicator";
+
+import LocationSelector from "./components/LocationSelector/LocationSelector";
 
 const MeetingForm = () => {
   const [step, setStep] = useState(1);
@@ -19,7 +24,7 @@ const MeetingForm = () => {
     email: "",
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isNotifyForm, setIsNotifyForm] = useState(false); // To differentiate between Notify and Booking
+  const [isNotifyForm, setIsNotifyForm] = useState(false);
 
   const branchData = location ? mockData.branches[location] : null;
 
@@ -37,11 +42,11 @@ const MeetingForm = () => {
   }, [location, selectedDate]);
 
   const handleNext = () => {
-    if (step === 1 && location) setStep(2); // Move to Date & Time selection
+    if (step === 1 && location) setStep(2); // Date & Time
     else if (step === 2 && selectedDate && selectedTime)
-      setStep(3); // Move to Contact Info
+      setStep(3); //Contact Info
     else if (step === 3 && contactInfo.firstName && contactInfo.email)
-      setStep(4); // Move to Review
+      setStep(4); // Review
   };
 
   const handleBack = () => {
@@ -71,14 +76,14 @@ const MeetingForm = () => {
       selectedTime,
       contactInfo,
     });
-    setFormSubmitted(true); // Show success message
-    setIsNotifyForm(false); // This is a booking form
+    setFormSubmitted(true);
+    setIsNotifyForm(false);
   };
 
   const handleNotifyMe = () => {
     console.log("Notify me request:", contactInfo);
-    setFormSubmitted(true); // Show success message
-    setIsNotifyForm(true); // This is a notify form
+    setFormSubmitted(true);
+    setIsNotifyForm(true);
   };
 
   const renderStepIndicator = () => {
@@ -106,79 +111,9 @@ const MeetingForm = () => {
     );
   };
 
-  const renderNotifyForm = () => {
-    return (
-      <div className="step info-form ">
-        <div className="form-row">
-          <div className="field">
-            <p>First Name</p>
-            <TextInput
-              type="text"
-              placeholder="First Name"
-              value={contactInfo.firstName}
-              onChange={(e) =>
-                setContactInfo({
-                  ...contactInfo,
-                  firstName: e.target.value,
-                })
-              }
-            />
-          </div>
-
-          <div className="field">
-            <p>Last Name</p>
-            <TextInput
-              type="text"
-              placeholder="Last Name"
-              value={contactInfo.lastName}
-              onChange={(e) =>
-                setContactInfo({
-                  ...contactInfo,
-                  lastName: e.target.value,
-                })
-              }
-            />
-          </div>
-        </div>
-
-        <div className="form-row">
-          <div className="field">
-            <p>Phone Number</p>
-            <TextInput
-              type="tel"
-              placeholder="Phone Number"
-              value={contactInfo.phoneNumber}
-              onChange={(e) =>
-                setContactInfo({
-                  ...contactInfo,
-                  phoneNumber: e.target.value,
-                })
-              }
-            />
-          </div>
-          <div className="field">
-            <p>Email</p>
-            <TextInput
-              type="email"
-              placeholder="Email"
-              value={contactInfo.email}
-              onChange={(e) =>
-                setContactInfo({ ...contactInfo, email: e.target.value })
-              }
-            />
-          </div>
-        </div>
-
-        <div className="button-bar">
-          <button onClick={handleNotifyMe}>Notify Me</button>
-        </div>
-      </div>
-    );
-  };
-
   if (formSubmitted) {
     return (
-      <div className="meeting-form">
+      <div className="meeting-form succes-message">
         <div className="header">
           <h1>
             {isNotifyForm
@@ -190,6 +125,8 @@ const MeetingForm = () => {
               ? "We’ll notify you as soon as the branch opens. Thank you for your interest!"
               : "Your meeting has been successfully booked. We’ll see you soon!"}
           </p>
+        </div>
+        <div className="button-bar">
           <button onClick={resetForm}>Start a New Request</button>
         </div>
       </div>
@@ -206,38 +143,19 @@ const MeetingForm = () => {
             mi. Aliquam in hendrerit urna
           </p>
         </div>
-        {renderStepIndicator()}
+
+        <StepIndicator currentStep={step} />
+
         {step === 1 && (
-          <div className="location step">
-            <div className="location-selector">
-              <p>Select a location</p>
-              <select
-                value={location}
-                onChange={(e) => {
-                  setLocation(e.target.value);
-                  setSelectedDate("");
-                  setSelectedTime("");
-                }}
-              >
-                <option value="">Choose a location</option>
-                {Object.keys(mockData.branches).map((branch) => (
-                  <option key={branch} value={branch}>
-                    {branch}
-                  </option>
-                ))}
-              </select>
-              {branchData && !branchData.open && (
-                <div className="info-header">
-                  <h2>Coming Soon!</h2>
-                  <p>
-                    {location} branch is not open yet. Please leave your information
-                    to be notified when it opens!
-                  </p>
-                </div>
-              )}
-            </div>
-            {branchData && !branchData.open && renderNotifyForm()}
-          </div>
+          <LocationSelector
+            mockData={mockData}
+            location={location}
+            setLocation={setLocation}
+            branchData={branchData}
+            handleNotifyMe={handleNotifyMe}
+            contactInfo={contactInfo}
+            setContactInfo={setContactInfo}
+          />
         )}
 
         {step === 2 && branchData && branchData.open && (
@@ -253,7 +171,7 @@ const MeetingForm = () => {
                     }`}
                     onClick={() => {
                       setSelectedDate(entry.date);
-                      setSelectedTime(""); // Reset time when a new date is selected
+                      setSelectedTime("");
                     }}
                   >
                     {entry.date}
@@ -271,7 +189,7 @@ const MeetingForm = () => {
                     className={`time-button ${
                       selectedTime === hour.time ? "selected" : ""
                     } ${!hour.available ? "unavailable" : ""}`}
-                    onClick={() => hour.available && setSelectedTime(hour.time)} // Only set time if it's available
+                    onClick={() => hour.available && setSelectedTime(hour.time)}
                   >
                     {hour.time}
                   </div>
