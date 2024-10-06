@@ -1,4 +1,6 @@
 import React from "react";
+import './LocationSelector.scss';
+
 import SelectInput from "../../../ui/SelectInput/SelectInput";
 import TextInput from "../../../ui/TextInput/TextInput";
 

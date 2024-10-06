@@ -1,4 +1,5 @@
 import React from "react";
+import './DateTimePicker.scss';
 
 const DateTimePicker = ({
   selectedDate,

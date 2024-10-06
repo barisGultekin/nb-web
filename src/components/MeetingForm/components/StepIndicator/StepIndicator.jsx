@@ -1,4 +1,5 @@
 import React from "react";
+import './StepIndicator.scss';
 
 const StepIndicator = ({ currentStep }) => {
   const steps = ["Location", "Date & Time", "Contact Info", "Confirm Booking"];

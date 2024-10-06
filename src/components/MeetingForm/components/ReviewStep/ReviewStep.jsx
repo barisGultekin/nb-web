@@ -1,4 +1,5 @@
 import React from "react";
+import './ReviewStep.scss';
 
 const ReviewStep = ({ location, selectedDate, selectedTime, contactInfo }) => {
   return (
