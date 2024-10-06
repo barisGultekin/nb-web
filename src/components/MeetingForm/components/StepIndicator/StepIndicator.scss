@@ -3,6 +3,7 @@
 
 .step-indicator {
     @include horizontal-stack($justify: space-between);
+    @include prevent-select;
     width: 100%;
     margin: $space 0 $space-2 0;
 
