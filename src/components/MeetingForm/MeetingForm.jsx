@@ -9,6 +9,9 @@ import DateTimePicker from "./components/DateTimePicker/DateTimePicker";
 import ContactInfoForm from "./components/ContactInfoForm/ContactInfoForm";
 import ReviewStep from "./components/ReviewStep/ReviewStep";
 
+import Button from "../ui/Button/Button";
+import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+
 const MeetingForm = () => {
   const [step, setStep] = useState(1);
   const [location, setLocation] = useState("");
@@ -210,32 +213,64 @@ const MeetingForm = () => {
           <div className="navigation-buttons">
             <span></span>
             {branchData && branchData.open && (
-              <button onClick={handleNext}>Next: Date & Time</button>
+              <Button
+                onClick={handleNext}
+                text="Next: Date & Time"
+                variant={BUTTON_PROPS.VARIANT.SECONDARY}
+              />
             )}
             {branchData && !branchData.open && (
-              <button onClick={handleNotifyMe}>Notify Me</button>
+              <Button
+                onClick={handleNotifyMe}
+                text="Notify Me"
+                variant={BUTTON_PROPS.VARIANT.PRIMARY}
+              />
             )}
           </div>
         )}
 
         {step === 2 && (
           <div className="navigation-buttons">
-            <button onClick={handleBack}>Back: Location</button>
-            <button onClick={handleNext}>Next: Contact Info</button>
+            <Button
+              onClick={handleBack}
+              text="Back: Location"
+              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            />
+            <Button
+              onClick={handleNext}
+              text="Next: Contact Info"
+              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            />
           </div>
         )}
 
         {step === 3 && (
           <div className="navigation-buttons">
-            <button onClick={handleBack}>Back: Date & Time</button>
-            <button onClick={handleNext}>Next: Review</button>
+            <Button
+              onClick={handleBack}
+              text="Back: Date & Time"
+              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            />
+            <Button
+              onClick={handleNext}
+              text="Next: Review"
+              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            />
           </div>
         )}
 
         {step === 4 && (
           <div className="navigation-buttons">
-            <button onClick={handleBack}>Go Back</button>
-            <button onClick={handleSubmit}>Approve Meeting</button>
+            <Button
+              onClick={handleBack}
+              text="Go Back"
+              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            />
+            <Button
+              onClick={handleSubmit}
+              text="Approve Meeting"
+              variant={BUTTON_PROPS.VARIANT.PRIMARY}
+            />
           </div>
         )}
       </div>
