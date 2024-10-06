@@ -4,8 +4,8 @@ import "./Button.scss";
 import { useIcon } from "../../../hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "../../../hooks/useNameMap.jsx";
 
-const Button = ({ variant, state, type, text, icon }) => {
-    const className = `button button-${variant} button-${state} button-${type}`;
+const Button = ({ variant, state, type, text, icon, color }) => {
+    const className = `button ${state} ${type} ${color} ${variant} `;
 
     const buttonIcon = icon || useIcon();
 

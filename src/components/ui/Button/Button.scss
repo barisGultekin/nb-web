@@ -1,5 +1,12 @@
 @import "src/styles/variables.scss";
 @import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+// Custom Mixin
+@mixin button-variant($color) {
+  background-color: get-color-bg($button-colors, $color);
+  color: get-color-text($button-colors, $color); 
+}
 
 .button {
   border: none;
@@ -8,9 +15,6 @@
   @include flex-center;
   @include border-radius($radius: $radius-small);
   @include clickable;
-
-  color: $white;
-  background-color: $primary;
 
   padding: 1em;
 
@@ -26,49 +30,58 @@
 
   transition: box-shadow 0.3s ease;
 
+  // Default colors
+  background-color: $primary;
+  color: $white;
+
+  // Default variant
+  &.primary {
+    background-color: $primary;
+    color: $white;
+  }
+
+  &.secondary {
+    @include button-variant("primary");
+  }
+
+  &.ternary {
+    background-color: transparent;
+    color: $primary;
+  }
+
+  // Colored variants
+  &.accent {
+    &.primary {
+      background-color: $accent;
+      color: $white;
+    }
+
+    &.secondary {
+      @include button-variant("accent");
+    }
+
+    &.ternary {
+      background-color: transparent;
+      color: $accent;
+    }
+  }
+
   &:hover {
     box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.1);
   }
 
-  &-secondary {
-    background-color: $primary-bg;
-    color: $primary;
-
-    transition: 0.3s ease;
-    &:hover {
-      background-color: $primary;
-      color: $white;
-    }
-  }
-
-  // Inactive bg-color can be overwritten by ternary
-  &-inactive {
-    background-color: $gray-bg;
-  }
-
-  &-ternary {
-    background-color: transparent;
-    color: $primary;
-
-    transition: background-color 0.3s ease;
-
-    &:hover {
-      background-color: $primary-bg;
-      box-shadow: none;
-    }
-  }
-
-  // Font color always overwrites
-  &-inactive {
-    color: $gray-light;
-  }
-
-  &-icon {
+  &.icon {
     aspect-ratio: 1/1;
     width: fit-content;
   }
 
-  &-icon-text {
+  &.icon-text {
     gap: 1em;
   }
+
+  &.inactive {
+    background-color: $gray-bg;
+    color: $gray-light;
+  }
+
 }
