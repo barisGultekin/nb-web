@@ -1,0 +1,94 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+$side-padding: 0.8em;
+
+.select-input-wrapper {
+  width: 100%;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.has-icon {
+    .select-input {
+      padding-left: calc(2 * $side-padding + $icon-base);
+    }
+  }
+
+  .select-input-icon {
+    position: absolute;
+    left: $side-padding;
+
+    @include flex-center;
+
+    pointer-events: none;
+    font-size: $icon-base;
+    color: $text-inactive;
+  }
+
+  .select-input {
+    appearance: none;
+    border: $border;
+    border-radius: 8px;
+    padding: 0.8em;
+    padding-left: $side-padding;
+    color: $text-light;
+    background: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    & .placeholder {
+      color: $text-inactive;
+    }
+
+    & .selected-value {
+      color: $text-light;
+    }
+
+    & .dropdown-icon {
+      margin-left: auto;
+      font-size: 0.9em;
+      color: $text-inactive;
+    }
+  }
+
+  &.open {
+    .select-input {
+      border-color: $stroke;
+    }
+
+    .dropdown {
+      display: block;
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: $border;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+    z-index: 10;
+
+    .dropdown-option {
+      padding: 0.8em;
+      cursor: pointer;
+      &:hover {
+        background-color: $primary-bg;
+      }
+
+      &.selected {
+        background-color: $primary;
+        color: white;
+      }
+    }
+  }
+}
