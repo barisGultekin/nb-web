@@ -52,8 +52,13 @@
       width: 100%;
     }
   }
+}
 
-  .success-message {
-    @include vertical-stack($align: flex-start, $justify: space-between);
+.success-message {
+  @include vertical-stack($align: flex-start, $justify: space-between);
+
+  .success-img-wrapper {
+    min-width: 100%;
+    @include flex-center;
   }
 }

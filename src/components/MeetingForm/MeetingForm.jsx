@@ -15,7 +15,7 @@ import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
 const MeetingForm = () => {
   // INITIAL FORM STATE
   const [step, setStep] = useState(1);
-  
+
   const [location, setLocation] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [availableHours, setAvailableHours] = useState([]);
@@ -47,7 +47,7 @@ const MeetingForm = () => {
   }, [location, selectedDate]);
 
   // FORM VALIDATIONS
-  // TODO: One of the worst forms in existence. Needs rework.
+  // TODO: Rework form validation.
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneRegex = /^[0-9]+$/;
 
@@ -125,7 +125,7 @@ const MeetingForm = () => {
   // SUCCESS MESSAGE
   if (formSubmitted) {
     return (
-      <div className="meeting-form succes-message">
+      <div className="meeting-form success-message">
         <div className="header">
           <h1>
             {isNotifyForm
@@ -138,8 +138,15 @@ const MeetingForm = () => {
               : "Your meeting has been successfully booked. We’ll see you soon!"}
           </p>
         </div>
+        <div className="success-img-wrapper">
+          <img src="assets/mock/uiPics/approval.png" alt="Approved" />
+        </div>
         <div className="button-bar">
-          <button onClick={resetForm}>Start a New Request</button>
+          <Button
+            onClick={resetForm}
+            text="Start a New Request"
+            variant={BUTTON_PROPS.VARIANT.PRIMARY}
+          />
         </div>
       </div>
     );
