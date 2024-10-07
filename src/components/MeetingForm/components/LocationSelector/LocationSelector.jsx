@@ -10,7 +10,6 @@ const LocationSelector = ({
   setLocation,
   branchData,
   contactInfo,
-  setContactInfo,
   handleContactInfoChange,
   formErrors,
 }) => {
