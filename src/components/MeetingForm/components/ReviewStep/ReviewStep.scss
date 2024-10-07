@@ -1,3 +1,35 @@
 @import "src/styles/variables.scss";
 @import "src/styles/mixins.scss";
 
+.review-step {
+  .review-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: $space;
+
+    padding-top: $space;
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .review-column {
+    @include vertical-stack($align: flex-start);
+
+    .review-item {
+        @include horizontal-stack($align: center, $justify: flex-start);
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            @include border-radius($radius-small);
+
+            background-color: $primary;
+            color: $white;
+
+            @include flex-center;
+        }
+    }
+  }
+}

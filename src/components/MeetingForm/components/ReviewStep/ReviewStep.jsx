@@ -1,31 +1,42 @@
 import React from "react";
-import './ReviewStep.scss';
+import "./ReviewStep.scss";
+
+import { useIcon, ICONS } from "../../../../hooks/useIcon";
 
 const ReviewStep = ({ location, selectedDate, selectedTime, contactInfo }) => {
   return (
-    <div className="step">
-      <h2>Step 4: Review & Approve</h2>
-      <p>
-        <strong>Location:</strong> {location}
-      </p>
-      <p>
-        <strong>Date:</strong> {selectedDate}
-      </p>
-      <p>
-        <strong>Time:</strong> {selectedTime}
-      </p>
-      <p>
-        <strong>First Name:</strong> {contactInfo.firstName}
-      </p>
-      <p>
-        <strong>Last Name:</strong> {contactInfo.lastName}
-      </p>
-      <p>
-        <strong>Phone Number:</strong> {contactInfo.phoneNumber}
-      </p>
-      <p>
-        <strong>Email:</strong> {contactInfo.email}
-      </p>
+    <div className="step review-step">
+      <p>Your Booking</p>
+      <div className="review-list">
+        <div className="review-column">
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.LOCATION)}</div>
+            <p>{location}</p>
+          </div>
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.CALENDAR)}</div>
+            <p>{selectedDate}</p>
+          </div>
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.CLOCK)}</div>
+            <p>{selectedTime}</p>
+          </div>
+        </div>
+        <div className="review-column">
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.USER)}</div>
+            <p>{contactInfo.firstName} {contactInfo.lastName}</p>
+          </div>
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.PHONE)}</div>
+            <p>{contactInfo.phoneNumber}</p>
+          </div>
+          <div className="review-item">
+            <div className="icon">{useIcon(ICONS.EMAIL)}</div>
+            <p>{contactInfo.email}</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
