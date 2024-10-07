@@ -15,6 +15,7 @@ import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
 const MeetingForm = () => {
   // INITIAL FORM STATE
   const [step, setStep] = useState(1);
+  
   const [location, setLocation] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [availableHours, setAvailableHours] = useState([]);
@@ -56,7 +57,7 @@ const MeetingForm = () => {
       errors.email = "Please enter a valid email address.";
     }
     if (!phoneRegex.test(contactInfo.phoneNumber)) {
-      errors.phoneNumber = "Please enter a valid 10-digit phone number.";
+      errors.phoneNumber = "Please enter a valid phone number.";
     }
     if (!contactInfo.firstName.trim()) {
       errors.firstName = "First name is required.";
