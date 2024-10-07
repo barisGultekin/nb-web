@@ -1,0 +1,87 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+// Custom Mixin
+@mixin button-variant($color) {
+  background-color: get-color-bg($button-colors, $color);
+  color: get-color-text($button-colors, $color); 
+}
+
+.button {
+  border: none;
+  box-shadow: none;
+
+  @include flex-center;
+  @include border-radius($radius: $radius-small);
+  @include clickable;
+
+  padding: 1em;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  max-width: 280px;
+
+  max-height: 56px;
+  min-height: 56px;
+
+  width: 100%;
+
+  transition: box-shadow 0.3s ease;
+
+  // Default colors
+  background-color: $primary;
+  color: $white;
+
+  // Default variant
+  &.primary {
+    background-color: $primary;
+    color: $white;
+  }
+
+  &.secondary {
+    @include button-variant("primary");
+  }
+
+  &.ternary {
+    background-color: transparent;
+    color: $primary;
+  }
+
+  // Colored variants
+  &.accent {
+    &.primary {
+      background-color: $accent;
+      color: $white;
+    }
+
+    &.secondary {
+      @include button-variant("accent");
+    }
+
+    &.ternary {
+      background-color: transparent;
+      color: $accent;
+    }
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.1);
+  }
+
+  &.icon {
+    aspect-ratio: 1/1;
+    width: fit-content;
+  }
+
+  &.icon-text {
+    gap: 1em;
+  }
+
+  &.inactive {
+    background-color: $gray-bg;
+    color: $gray-light;
+  }
+
+}

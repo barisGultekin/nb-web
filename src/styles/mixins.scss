@@ -22,19 +22,8 @@
   align-items: $align;
 }
 
-@mixin text-truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@mixin prevent-select {
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE 10 and IE 11 */
-  user-select: none;
-}
-
 @mixin border-radius($radius: $radius, $corners: all) {
+  background-clip: padding-box;
   @if $corners == all {
     -webkit-border-radius: $radius;
     -moz-border-radius: $radius;
@@ -70,5 +59,21 @@
     border-bottom-left-radius: $radius;
     border-bottom-right-radius: $radius;
   }
-  background-clip: padding-box;
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin prevent-select {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none;
+  cursor: default;
+}
+
+@mixin clickable {
+  cursor: pointer;
 }

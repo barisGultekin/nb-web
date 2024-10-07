@@ -4,9 +4,13 @@ import "./LanguageSwitcher.scss";
 import { useTranslation } from "react-i18next";
 import { MdLanguage } from "react-icons/md"; // TODO: Update icon source
 
+import Button from "../Button/Button";
+import { useIcon, ICONS } from "../../../hooks/useIcon";
+import { BUTTON_PROPS } from "../../../hooks/useNameMap";
+
 const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
-  const currentLanguage = i18n.language; // Get the current language
+  const currentLanguage = i18n.language || "en"; // Get the current language if not set to english
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
@@ -15,10 +19,11 @@ const LanguageSwitcher = () => {
   return (
     <div className="language-switcher">
       <div className="language-display">
-        <MdLanguage className="button-icon" />
-        <span className="current-language">
-          {currentLanguage.toUpperCase()}
-        </span>
+        <Button
+          variant={BUTTON_PROPS.VARIANT.SECONDARY}
+          type={BUTTON_PROPS.TYPE.ICON_TEXT}
+          text={currentLanguage.toUpperCase()}
+        />
       </div>
 
       <div className="language-dropdown">

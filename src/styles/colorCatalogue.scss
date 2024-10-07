@@ -14,6 +14,11 @@ $status-colors: (
   "denied": $denied,
 );
 
+$button-colors: (
+  "primary": $primary,
+  "accent": $accent,
+);
+
 @function get-color-bg($map, $key) {
   @if map-has-key($map, $key) {
     $color: map-get($map, $key);

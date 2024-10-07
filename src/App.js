@@ -27,7 +27,7 @@ export function App() {
           <Route path="/" element={<Home />} />
 
           <Route path="/teachers" element={<Teachers />} />
-          <Route path="/teachers/:branch" element={<Teachers />} />
+          <Route path="/teachers/:selectedBranch" element={<Teachers />} />
           <Route path="/teacher/:teacherID" element={<Teacher />} />
 
           <Route path="/courses" element={<Courses />} />

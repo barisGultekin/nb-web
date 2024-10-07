@@ -1,51 +1,26 @@
 import React from "react";
+import "./Home.scss";
 
-import Tag from "../../components/ui/Tag/Tag";
-import StatusTag from "../../components/ui/StatusTag/StatusTag";
-import TimeTag from "../../components/ui/TimeTag/TimeTag";
-
-import TextInput from "../../components/ui/TextInput/TextInput";
-
-import { FaSearch, FaEnvelope, FaLock } from "react-icons/fa";
+import Header from "./components/Header/Header";
+import TeacherList from "./components/TeacherList/TeacherList";
+import Features from "./components/Features/Features";
+import BuT from "./components/BuT/BuT";
+import MeetingForm from "../../components/MeetingForm/MeetingForm.jsx";
+import Testimonals from "./components/Testimonials/Testimonials.jsx";
+import ContactInfo from "../../components/ContactInfo/ContactInfo.jsx";
+import Footer from "../../components/Footer/Footer";
 
 function Home() {
   return (
-    <div>
-      <div style={{ width: "300px", margin: "0 auto" }}>
-        <label>
-          <TextInput
-            type="search"
-            placeholder="Search..."
-            icon={<FaSearch />}
-          />
-        </label>
-        <br />
-        <br />
-        <label>
-          <TextInput
-            type="email"
-            placeholder="Enter your email"
-            icon={<FaEnvelope />}
-          />
-        </label>
-        <br />
-        <br />
-        <label>
-          <TextInput
-            type="password"
-            placeholder="Enter your password"
-            icon={<FaLock />}
-          />
-        </label>
-        <br />
-        <br />
-        <label>
-          <TextInput
-            type="name"
-            placeholder="Enter your name here"
-          />
-        </label>
-      </div>
+    <div className="home">
+      <Header />
+      <TeacherList />
+      <Features />
+      <BuT />
+      <MeetingForm />
+      <Testimonals />
+      <ContactInfo />
+      <Footer />
     </div>
   );
 }

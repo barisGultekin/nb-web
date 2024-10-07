@@ -3,20 +3,11 @@
 
 .language-switcher {
   @include flex-center;
-
-  background-color: $accent-bg;
-  color: $accent;
-  font-weight: 500;
-
   @include border-radius($radius: $radius-small);
-  padding: .8em;
 
   z-index: 20;
   position: relative;
 
-  .language-display {
-    @include horizontal-stack($gap: .2em);
-  }
   
   .language-dropdown {
     position: absolute;
@@ -25,8 +16,25 @@
     right: 0;
     padding-top: 3.5em;
 
+    @media (max-width: $breakpoint-lg) {
+      top: auto;
+      bottom: 100%;
+      padding-bottom: 1em;
+
+      .content {
+        @include vertical-stack($align: flex-end);
+      }
+    }
+
+    @media (max-width: $breakpoint-sm) {
+
+      .content {
+        @include vertical-stack($align: center);
+      }
+    }
+
     .content {
-      @include vertical-stack;
+      @include vertical-stack($align: flex-end);
 
       gap: 1em;
       padding: 0.8em 1.2em;

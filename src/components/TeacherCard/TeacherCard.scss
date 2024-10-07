@@ -1,0 +1,57 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.teacher-card {
+  @include vertical-stack($align: flex-start, $justify: flex-start);
+  @include clickable;
+
+    transition: transform ease-in-out 0.3s;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .img-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+    @include border-radius($radius-small);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+    }
+  }
+
+  .teacher-info {
+    @include vertical-stack($gap: $space-text, $align: flex-start);
+
+    .teacher-status {
+      @include horizontal-stack($gap: $space-text, $justify: flex-start);
+
+      .status-indicator {
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 6px;
+      }
+
+      &.available {
+        color: $accent;
+        .status-indicator {
+          background-color: $accent;
+        }
+      }
+
+      &.busy {
+        color: $primary;
+        .status-indicator {
+            background-color: $primary;
+          }
+      }
+    }
+  }
+}

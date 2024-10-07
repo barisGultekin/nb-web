@@ -1,0 +1,58 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+.filter-panel {
+  width: 100%;
+  color: $text-light;
+
+  @include vertical-stack(
+    $align: flex-start,
+    $justify: flex-start,
+    $gap: $space-half
+  );
+
+  @include vertical-stack(
+    $align: flex-start,
+    $justify: flex-start,
+    $gap: $space-half
+  );
+
+  .filter-button {
+    width: 100%;
+    padding: $space;
+
+    @include horizontal-stack($justify: flex-start);
+    @include border-radius($radius: $radius-small);
+    @include clickable;
+
+    transition: transform ease-in-out 0.3s;
+
+    &:hover {
+        transform: translateX(4px);
+    }
+
+    &.active {
+      background-color: $gray-bg;
+    }
+
+    .filter-icon {
+      font-size: $icon-large;
+      &.math {
+        color: get-color-text($course-colors, "math");
+      }
+
+      &.biology {
+        color: get-color-text($course-colors, "biology");
+      }
+
+      &.physics {
+        color: get-color-text($course-colors, "physics");
+      }
+
+      &.chemistry {
+        color: get-color-text($course-colors, "chemistry");
+      }
+    }
+  }
+}

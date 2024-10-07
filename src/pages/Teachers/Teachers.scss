@@ -1,40 +1,60 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
 .teachers-page {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 1fr;
-  grid-column-gap: 0px;
-  grid-row-gap: 0px;
-
-  gap: 1em;
-}
-
-.filter-panel {
-  grid-area: 1 / 1 / 2 / 2;
-
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: $space-3;
 
-  ul {
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1em;
+  .course-selector {
+    display: none;
+    @media (max-width: $breakpoint-sm) {
+      display: block;
+    }
   }
-}
 
-.teachers-list {
-  grid-area: 1 / 2 / 2 / 5;
+  .filter-section {
+    min-width: 200px;
+    @media (max-width: $breakpoint-md) {
+      min-width: 160px;
+    }
+  }
 
-  padding-top: 1em;
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column;
+    gap: $space-2;
 
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 10px;
-  grid-auto-rows: minmax(100px, auto);
-}
+    .filter-section {
+      display: none;
 
-.teacher-pic {
-  width: 3em;
+      max-width: none;
+      width: 100%;
+
+
+
+      &.open {
+        display: block;
+      }
+    }
+  }
+
+  .teachers-list {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: $space-2;
+    grid-auto-rows: minmax(100px, auto);
+
+    @media (max-width: $breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
 }

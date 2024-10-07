@@ -1,7 +1,7 @@
 // Colors
-$primary: #FF6347;
-$primary-bg: rgba(255, 99, 71, .2);
-$primary-highlight: rgba(255, 99, 71, .5);
+$primary: #00476E;
+$primary-bg: #00476E10;
+$primary-highlight: #00476E80;
 
 $accent: #1491D5;
 $accent-bg: rgba(20, 145, 213, .2);
@@ -13,16 +13,19 @@ $text-inactive: #B1B1B1;
 
 $gray: #6F6F6F;
 $gray-bg: #F6F6F6;
+$gray-light: #B1B1B1;
 
 $stroke: #B1B1B1;
 $border: 1px solid $stroke;
 
-// Not sure if this is neccesary. 
+$white: #FFFFFF;
+
+// Not sure if this is neccesary.
 // If we only use the $course-colors => color: map-get($course-colors, "math");
-$math: red;
-$biology: teal;
-$physics: blue;
-$chemistry: purple;
+$math: #FF6347;
+$biology: #EDB13A;
+$physics: #14BBD5;
+$chemistry: #25C0AE;
 
 $approved: green;
 $waiting: yellow;
@@ -31,12 +34,18 @@ $denied: red;
 // Shadow
 $shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
 
+// Breakpoints
+$breakpoint-sm: 485px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
 // Spacing
+$space-text: 4px;
 $space-half: 8px;
 $space: 16px;
 $space-2: 32px;
 $space-3: 48px;
-$space-section: 4em;
 
 // Radius
 $radius: 12px;
@@ -48,13 +57,13 @@ $font-small: 0.9em;
 
 // Icon Sizes
 $icon-base: 1em;
-$icon-large: 1.4em;
-
-// Breakpoints
-$breakpoint-sm: 485px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 992px;
-$breakpoint-xl: 1200px;
+$icon-large: 1.2em;
 
 // Other
 $max-width: 1200px;
+
+// Screen Paddings
+$screen-pd: 12em;
+$screen-pd-xl: 6em;
+$screen-pd-lg: 4em;
+$screen-pd-md: 1em;
