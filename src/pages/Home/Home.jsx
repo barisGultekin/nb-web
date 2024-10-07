@@ -4,7 +4,7 @@ import "./Home.scss";
 import Header from "./components/Header/Header";
 import TeacherList from "./components/TeacherList/TeacherList";
 import Highlights from "./components/Highlights/Highlights";
-import BuT from "./components/BuT/BuT";
+import Support from "./components/Support/Support.jsx";
 import MeetingForm from "../../components/MeetingForm/MeetingForm.jsx";
 import Testimonals from "./components/Testimonials/Testimonials.jsx";
 import ContactInfo from "../../components/ContactInfo/ContactInfo.jsx";
@@ -16,8 +16,8 @@ function Home() {
       <Header />
       <TeacherList />
       <Highlights />
-      <BuT />
       <MeetingForm />
+      <Support />
       <Testimonals />
       <ContactInfo />
       <Footer />
