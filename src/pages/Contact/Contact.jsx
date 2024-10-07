@@ -1,8 +1,13 @@
-import React from 'react'
+import React from 'react';
+
+import MeetingForm from '../../components/MeetingForm/MeetingForm';
+import ContactInfo from '../../components/ContactInfo/ContactInfo';
 
 function Contact() {
   return (
-    <div>Contact</div>
+    <div>
+      <MeetingForm />
+    </div>
   )
 }
 

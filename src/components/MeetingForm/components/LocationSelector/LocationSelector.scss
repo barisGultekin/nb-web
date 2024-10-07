@@ -1,0 +1,24 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.location {
+    @include horizontal-stack($align: flex-start, $justify: flex-start);
+    width: 100%;
+
+    .info-box {
+      @include vertical-stack($align: flex-start);
+
+      @include border-radius($radius: $radius-small);
+      border: $border;
+      padding: $space;
+    }
+
+    .location-selector {
+      @include vertical-stack($align: flex-start);
+      width: 30%;
+    }
+
+    .location-content {
+      width: 70%;
+    }
+  }

@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
     FaEnvelope,
     FaLock,
@@ -7,7 +8,12 @@ import {
     FaFlask,
     FaUnsplash,
     FaListUl,
-} from "react-icons/fa6"; // Add more icons as needed
+    FaLocationDot,
+    FaRegCalendar,
+    FaRegClock,
+    FaRegUser,
+    FaPhone,
+} from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
 
@@ -20,6 +26,11 @@ const iconMap = {
     chemistry: <FaFlask />,
     physics: <FaAtom />,
     list: <FaListUl />,
+    location: <FaLocationDot />,
+    calendar: <FaRegCalendar />,
+    clock: <FaRegClock />,
+    user: <FaRegUser />,
+    phone: <FaPhone />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -32,6 +43,11 @@ const ICONS = {
     CHEMISTRY: "chemistry",
     PHYSICS: "physics",
     LIST: "list",
+    LOCATION: "location",
+    CALENDAR: "calendar",
+    CLOCK: "clock",
+    USER: "user",
+    PHONE: "phone",
     DEFAULT: "default",
 };
 
