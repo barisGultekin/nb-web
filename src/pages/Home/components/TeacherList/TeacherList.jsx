@@ -3,6 +3,10 @@ import Button from "src/components/ui/Button/Button.jsx";
 import TeacherCard from "src/components/TeacherCard/TeacherCard.jsx";
 import { teachers } from "src/mockData.js"; 
 
+import "./TeacherList.scss";
+
+// TODO: Add i18n language support
+
 const TeacherList = () => {
   return (
     <div className="teacher-list">
@@ -11,10 +15,16 @@ const TeacherList = () => {
                 <h1>Our Team</h1>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna</p>
             </div>
-            <Button text={"Make An Appointment"}/>
+            <div className="button-top">
+                <Button text={"Make An Appointment"}/>
+            </div>
         </div>
         <div className="teachers-grid">
-            {teachers.map((teacher) => <TeacherCard key={teacher._id} teacher={teacher} />)}
+            {/*TODO: Check edge cases when API is implemented*/}
+            {teachers.slice(0,5).map((teacher) => <TeacherCard key={teacher._id} teacher={teacher} />)}
+        </div>
+        <div className="button-bottom">
+            <Button text={"Make An Appointment"}/>
         </div>
     </div>
   )

@@ -1,0 +1,72 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.teacher-list {
+  width: 100%; 
+
+  @include vertical-stack();
+
+  .header {
+    width: 100%;
+    @include horizontal-stack($justify: space-between);
+
+    .wrapper {
+      text-align: flex-start;
+    }
+  }
+
+  .button-bottom {
+    display: none;
+  }
+
+  .teachers-grid {
+    width: 100%;
+
+    @include horizontal-stack($justify: space-between, $gap: $space-2);
+
+    overflow-x: scroll;
+
+
+    .teacher-card {
+      // Fix width to 232px
+      flex: 0 0 232px;
+
+      // Disable hover animation
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+    
+  @media (max-width: $breakpoint-md) {
+    .teachers-grid {
+      display: grid;
+      
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      grid-gap: $space-2;
+
+      overflow: hidden;
+
+      // Hide 5th card when in mobile view.
+      .teacher-card:last-child {
+        display: none;
+      }
+    }
+      
+    .button-top {
+      display: none;
+    }
+
+    .button-bottom {
+      @include horizontal-stack();
+      width: 100%;
+
+      // Overwrite default max-width
+      button:first-child {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
