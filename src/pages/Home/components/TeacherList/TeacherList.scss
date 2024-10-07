@@ -2,7 +2,7 @@
 @import "src/styles/mixins.scss";
 
 .teacher-list {
-  width: 100%; 
+  width: 100%;
 
   @include vertical-stack();
 
@@ -13,6 +13,10 @@
     .wrapper {
       text-align: flex-start;
     }
+  }
+
+  .button-top {
+    min-width: 256px;
   }
 
   .button-bottom {
@@ -26,7 +30,6 @@
 
     overflow-x: scroll;
 
-
     .teacher-card {
       // Fix width to 232px
       flex: 0 0 232px;
@@ -37,11 +40,11 @@
       }
     }
   }
-    
+
   @media (max-width: $breakpoint-md) {
     .teachers-grid {
       display: grid;
-      
+
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
       grid-gap: $space-2;
@@ -53,7 +56,7 @@
         display: none;
       }
     }
-      
+
     .button-top {
       display: none;
     }
@@ -61,12 +64,6 @@
     .button-bottom {
       @include horizontal-stack();
       width: 100%;
-
-      // Overwrite default max-width
-      button:first-child {
-        max-width: 100%;
-      }
     }
   }
 }
-
