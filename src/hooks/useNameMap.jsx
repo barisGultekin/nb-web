@@ -13,6 +13,10 @@ const BUTTON_PROPS = {
         ICON: "icon",
         ICON_TEXT: "icon-text",
     },
+    COLOR: {
+        PRIMARY: "primary",
+        ACCENT: "accent",
+    }
 };
 
 export { BUTTON_PROPS };
