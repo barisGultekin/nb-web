@@ -1,0 +1,64 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.meeting-form {
+  width: 100%;
+  background-color: $white;
+  @include border-radius;
+  padding: $space-3;
+  box-shadow: $shadow;
+
+  min-height: 70vh;
+  @include vertical-stack($align: flex-start, $justify: space-between);
+
+  .form-content {
+    width: 100%;
+  }
+
+  .header {
+    @include vertical-stack($align: flex-start);
+  }
+
+  .button-bar {
+    width: 100%;
+
+    .navigation-buttons {
+      width: 100%;
+      @include horizontal-stack($justify: space-between);
+    }
+  }
+
+  // BOTH FOR CONTACT AND NOTIFY FORMS
+  .info-form {
+    @include vertical-stack($align: flex-start);
+    width: 100%;
+
+    .form-error {
+      color: $error;
+    }
+
+    .form-row {
+      @include horizontal-stack($align: flex-start);
+      width: 100%;
+    }
+
+    .field {
+      @include vertical-stack($align: flex-start);
+      width: 100%;
+    }
+
+    .button-bar {
+      @include horizontal-stack($justify: flex-end);
+      width: 100%;
+    }
+  }
+}
+
+.success-message {
+  @include vertical-stack($align: flex-start, $justify: space-between);
+
+  .success-img-wrapper {
+    min-width: 100%;
+    @include flex-center;
+  }
+}
