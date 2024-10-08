@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./DateTimePicker.scss";
 
 const DateTimePicker = ({
@@ -9,7 +9,7 @@ const DateTimePicker = ({
   availableHours,
   availabilityData,
   dateLabel = "Select a Date",
-  timeLabel = "Select a Time", 
+  timeLabel = "Select a Time",
 }) => {
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -31,6 +31,14 @@ const DateTimePicker = ({
     const month = monthAcronyms[date.getMonth()];
     return { month, day };
   };
+
+  // DEFAULT DATE
+  useEffect(() => {
+    if (!selectedDate && availabilityData.length > 0) {
+      setSelectedDate(availabilityData[0].date); // FIRST AVAILABLE DATE
+      setSelectedTime("");
+    }
+  }, [selectedDate, availabilityData, setSelectedDate, setSelectedTime]);
 
   return (
     <div className="time-date step">
