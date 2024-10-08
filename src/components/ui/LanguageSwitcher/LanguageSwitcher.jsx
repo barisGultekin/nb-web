@@ -24,6 +24,7 @@ const LanguageSwitcher = () => {
           type={BUTTON_PROPS.TYPE.ICON_TEXT}
           icon={useIcon(ICONS.LANGUAGE)}
           text={currentLanguage.toUpperCase()}
+          color={BUTTON_PROPS.COLOR.ACCENT}
         />
       </div>
 
