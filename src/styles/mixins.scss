@@ -1,5 +1,5 @@
 @use "sass:math";
-@import 'src/styles/variables.scss';
+@import "src/styles/variables.scss";
 
 @mixin flex-center($justify: center, $align: center) {
   display: flex;
@@ -8,11 +8,11 @@
 }
 
 @mixin horizontal-stack($justify: center, $align: center, $gap: $space) {
-    display: flex;
-    justify-content: $justify;
-    align-items: $align;
-    gap: $gap;
-  }
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
 
 @mixin vertical-stack($gap: $space, $justify: center, $align: center) {
   display: flex;
@@ -76,4 +76,12 @@
 
 @mixin clickable {
   cursor: pointer;
+}
+
+@mixin info-box {
+  @include vertical-stack($align: flex-start);
+  @include border-radius($radius: $radius-small);
+  
+  border: $border;
+  padding: $space;
 }

@@ -6,11 +6,7 @@
     width: 100%;
 
     .info-box {
-      @include vertical-stack($align: flex-start);
-
-      @include border-radius($radius: $radius-small);
-      border: $border;
-      padding: $space;
+      @include info-box;
     }
 
     .location-selector {
