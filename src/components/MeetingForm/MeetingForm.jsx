@@ -5,7 +5,7 @@ import { mockData } from "./mockData";
 
 import StepIndicator from "./components/StepIndicator/StepIndicator";
 import LocationSelector from "./components/LocationSelector/LocationSelector";
-import DateTimePicker from "./components/DateTimePicker/DateTimePicker";
+import DateTimePicker from "../DateTimePicker/DateTimePicker.jsx";
 import ContactInfoForm from "./components/ContactInfoForm/ContactInfoForm";
 import ReviewStep from "./components/ReviewStep/ReviewStep";
 
@@ -192,7 +192,7 @@ const MeetingForm = () => {
               selectedTime={selectedTime}
               setSelectedTime={setSelectedTime}
               availableHours={availableHours}
-              branchData={branchData}
+              availabilityData={branchData.dates}
             />
           )}
 
