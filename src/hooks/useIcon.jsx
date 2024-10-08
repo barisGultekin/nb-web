@@ -11,11 +11,13 @@ import {
     FaLocationDot,
     FaRegCalendar,
     FaRegClock,
-    FaRegUser,
+    FaUser,
     FaPhone,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
+import { MdLanguage } from "react-icons/md";
+
 
 const iconMap = {
     search: <FaSearch />,
@@ -29,8 +31,9 @@ const iconMap = {
     location: <FaLocationDot />,
     calendar: <FaRegCalendar />,
     clock: <FaRegClock />,
-    user: <FaRegUser />,
+    user: <FaUser />,
     phone: <FaPhone />,
+    language: <MdLanguage />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -48,6 +51,7 @@ const ICONS = {
     CLOCK: "clock",
     USER: "user",
     PHONE: "phone",
+    LANGUAGE: "language",
     DEFAULT: "default",
 };
 
