@@ -3,6 +3,7 @@
 
 .time-date {
   @include vertical-stack($align: flex-start, $gap: $space);
+  max-width: 100%;
 
   .pick-row {
     @include vertical-stack($align: flex-start);
