@@ -16,8 +16,29 @@
     display: none;
   }
 
+  @media (max-width: $breakpoint-sm) {
+    @include vertical-stack($align: flex-start, $gap: $space-2);
+
+    .desktop-pic {
+      display: none;
+    }
+
+    .teacher-header {
+      @include horizontal-stack($align: center);
+
+      .mobile-pic {
+        display: block;
+        @include flex-center;
+        img {
+          width: 4.8em;
+          height: 4.8em;
+        }
+      }
+    }
+  }
+
   .teacher-content {
-    width: 100%;
+    max-width: 100%;
     @include vertical-stack($align: flex-start);
 
     .title,
@@ -27,21 +48,33 @@
       width: 100%;
     }
 
+    .lesson-picker-wrapper {
+      max-width: 100%;
+    }
+
     .button-bar {
-        padding-top: $space;
-        width: 100%;
+      padding-top: $space;
+      width: 100%;
 
-        @include horizontal-stack($align: flex-start, $justify: flex-start);
+      @include horizontal-stack($align: flex-start, $justify: flex-start);
 
-        .meeting-warning {
-            @include info-box;
-            max-width: 320px;
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($align: flex-start, $justify: flex-start);
+      }
 
-            .button-wrapper {
-                width: 100%;
-                padding-top: $space-half;
-            }
+      .meeting-warning {
+        @include info-box;
+        max-width: 320px;
+
+        @media (max-width: $breakpoint-sm) {
+          max-width: 100%;
         }
+
+        .button-wrapper {
+          width: 100%;
+          padding-top: $space-half;
+        }
+      }
     }
   }
 }
