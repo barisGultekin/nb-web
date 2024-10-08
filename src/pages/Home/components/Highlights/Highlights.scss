@@ -44,6 +44,7 @@
   }
   .highlight-2 {
     grid-area: 1 / 2 / 2 / 3;
+    @include horizontal-stack($gap: 0);
   }
   .highlight-3 {
     grid-area: 2 / 2 / 3 / 3;

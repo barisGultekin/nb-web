@@ -8,7 +8,7 @@ const Highlights = () => {
     <div className="highlights">
       <div className="highlight-1 highlight-box">
         <div className="content">
-          <h1>Tailored Learning (Quality)</h1>
+          <h2>Tailored Learning (Quality)</h2>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
             mi. Aliquam in hen drerit urna.
@@ -21,18 +21,20 @@ const Highlights = () => {
 
       <div className="highlight-2 highlight-box">
         <div className="content">
-          <h1>Free Practice Sessions</h1>
-          <b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</b>
+          <h2>Free Practice Sessions</h2>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
             mi. Aliquam in hen drerit urna.
           </p>
         </div>
+        <div className="image">
+          <img src="/assets/mock/highlightpics/tracking.png" alt="Students" />
+        </div>
       </div>
 
       <div className="highlight-3 highlight-box">
         <div className="content">
-          <h1>Personalized Progress Tracking</h1>
+          <h2>Personalized Progress Tracking</h2>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
             mi. Aliquam in hen drerit urna.
@@ -45,7 +47,7 @@ const Highlights = () => {
 
       <div className="highlight-4 highlight-box">
       <div className="content">
-          <h1>Consultancy For Life</h1>
+          <h2>Consultancy For Life</h2>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
             mi. Aliquam in hen drerit urna.
