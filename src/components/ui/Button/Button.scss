@@ -21,7 +21,7 @@
   font-size: 1rem;
   font-weight: 700;
 
-  max-width: 280px;
+  max-width: 300px;
 
   max-height: 56px;
   min-height: 56px;
@@ -83,7 +83,7 @@
   }
 
   &.icon-text {
-    gap: 1em;
+    gap: $space-half;
   }
 
   &.inactive {

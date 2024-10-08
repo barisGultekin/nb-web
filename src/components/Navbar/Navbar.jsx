@@ -81,7 +81,7 @@ const Navbar = () => {
             <Button
               variant={BUTTON_PROPS.VARIANT.SECONDARY}
               type={BUTTON_PROPS.TYPE.ICON}
-              icon={useIcon(ICONS.PASSWORD)}
+              icon={useIcon(ICONS.USER)}
             />
           </NavLink>
         </div>

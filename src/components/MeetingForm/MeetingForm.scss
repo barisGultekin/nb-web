@@ -8,7 +8,7 @@
   padding: $space-3;
   box-shadow: $shadow;
 
-  min-height: 70vh;
+  min-height: 640px;
   @include vertical-stack($align: flex-start, $justify: space-between);
 
   .form-content {

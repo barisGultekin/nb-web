@@ -71,6 +71,10 @@
     p {
         font-size: 8em;
         font-weight: 600;
+
+        @media (max-width: $breakpoint-md) {
+          font-size: 6em;
+        }
     }
 
     img {
@@ -87,6 +91,13 @@
 
     h1 {
         font-size: 1.2em;
+    }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+
+    h1 {
+        font-size: 1em;
     }
   }
 }

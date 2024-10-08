@@ -247,7 +247,7 @@ const MeetingForm = () => {
             <Button
               onClick={handleBack}
               text="Back: Location"
-              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+              variant={BUTTON_PROPS.VARIANT.TERNARY}
             />
             <Button
               onClick={handleNext}
@@ -262,7 +262,7 @@ const MeetingForm = () => {
             <Button
               onClick={handleBack}
               text="Back: Date & Time"
-              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+              variant={BUTTON_PROPS.VARIANT.TERNARY}
             />
             <Button
               onClick={handleNext}
@@ -277,7 +277,7 @@ const MeetingForm = () => {
             <Button
               onClick={handleBack}
               text="Go Back"
-              variant={BUTTON_PROPS.VARIANT.SECONDARY}
+              variant={BUTTON_PROPS.VARIANT.TERNARY}
             />
             <Button
               onClick={handleSubmit}
