@@ -41,7 +41,7 @@ const DateTimePicker = ({
   }, [selectedDate, availabilityData, setSelectedDate, setSelectedTime]);
 
   return (
-    <div className="time-date step">
+    <div className="time-date">
       <div className="pick-row">
         <p>{dateLabel}</p>
         <div className="pick-list">
