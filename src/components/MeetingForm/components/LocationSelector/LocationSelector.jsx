@@ -1,5 +1,5 @@
 import React from "react";
-import './LocationSelector.scss';
+import "./LocationSelector.scss";
 
 import SelectInput from "../../../ui/SelectInput/SelectInput";
 import TextInput from "../../../ui/TextInput/TextInput";
@@ -53,7 +53,9 @@ const LocationSelector = ({
                   value={contactInfo.firstName}
                   onChange={handleContactInfoChange}
                 />
-                {formErrors.firstName && <p className="form-error">{formErrors.firstName}</p>}
+                {formErrors.firstName && (
+                  <p className="form-error">{formErrors.firstName}</p>
+                )}
               </div>
 
               <div className="field">
@@ -66,7 +68,9 @@ const LocationSelector = ({
                   value={contactInfo.lastName}
                   onChange={handleContactInfoChange}
                 />
-                {formErrors.lastName && <p className="form-error">{formErrors.lastName}</p>}
+                {formErrors.lastName && (
+                  <p className="form-error">{formErrors.lastName}</p>
+                )}
               </div>
             </div>
 
@@ -81,7 +85,9 @@ const LocationSelector = ({
                   value={contactInfo.phoneNumber}
                   onChange={handleContactInfoChange}
                 />
-                {formErrors.phoneNumber && <p className="form-error">{formErrors.phoneNumber}</p>}
+                {formErrors.phoneNumber && (
+                  <p className="form-error">{formErrors.phoneNumber}</p>
+                )}
               </div>
               <div className="field">
                 <p>Email</p>
@@ -93,15 +99,29 @@ const LocationSelector = ({
                   value={contactInfo.email}
                   onChange={handleContactInfoChange}
                 />
-                {formErrors.email && <p className="form-error">{formErrors.email}</p>}
+                {formErrors.email && (
+                  <p className="form-error">{formErrors.email}</p>
+                )}
               </div>
             </div>
           </div>
         )}
 
         {branchData && branchData.open && (
-          <div>
-            <h2>{location}</h2>
+          <div className="branch-preview">
+            <div className="preview-content">
+              <h2>{location} Branch</h2>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
+                massa mi. Aliquam in hen drerit urna.
+              </p>
+            </div>
+            <div className="preview-contact">
+              <div className="pp">
+                <img src="assets/mock/teacherPics/merve_kaya.jpg" alt="rep" />
+              </div>
+              <h2>Merve Kaya</h2>
+            </div>
           </div>
         )}
       </div>

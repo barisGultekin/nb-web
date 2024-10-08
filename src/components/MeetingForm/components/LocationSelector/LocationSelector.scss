@@ -17,4 +17,28 @@
     .location-content {
       width: 70%;
     }
+
+    .branch-preview {
+      @include info-box;
+      @include vertical-stack($align: flex-start, $justify: flex-start, $gap: $space-2);
+
+      .preview-content {
+        @include vertical-stack($align: flex-start, $justify: flex-start);
+      }
+
+      .preview-contact {
+        @include horizontal-stack($align: center, $justify: flex-start);
+
+        .pp {
+          max-width: 4em;
+          max-height: 4em;
+          @include border-radius(2em);
+          overflow: hidden;
+
+          img {
+            width: 100%;
+          }
+        }
+      }
+    }
   }
