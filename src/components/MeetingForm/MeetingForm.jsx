@@ -16,7 +16,7 @@ const MeetingForm = () => {
   // INITIAL FORM STATE
   const [step, setStep] = useState(1);
 
-  const [location, setLocation] = useState("");
+  const [location, setLocation] = useState("Bremen");
   const [selectedDate, setSelectedDate] = useState("");
   const [availableHours, setAvailableHours] = useState([]);
   const [selectedTime, setSelectedTime] = useState("");
