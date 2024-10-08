@@ -15,7 +15,7 @@ $text-dark: #3C3C3C;
 $text-inactive: #B1B1B1;
 
 $gray: #6F6F6F;
-$gray-bg: #F6F6F6;
+$gray-bg: #dddddd40;
 $gray-light: #B1B1B1;
 
 $stroke: #B1B1B1;
@@ -35,7 +35,7 @@ $waiting: yellow;
 $denied: red;
 
 // Shadow
-$shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+$shadow: rgba(0, 0, 0, 0.05) 0px 5px 15px 0px;
 
 // Breakpoints
 $breakpoint-sm: 485px;
