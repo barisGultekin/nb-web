@@ -1,9 +1,102 @@
-import React from 'react'
+import React, { useState, useEffect } from "react";
+
+import "./Teacher.scss";
+import { useParams, NavLink } from "react-router-dom";
+
+import DateTimePicker from "../../components/DateTimePicker/DateTimePicker";
+
+import Button from "../../components/ui/Button/Button.jsx";
+import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+
+import { teachers } from "../../mockData";
 
 function Teacher() {
+  const { teacherID } = useParams();
+  const teacher = teachers.find((t) => t._id === teacherID);
+
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [availableHours, setAvailableHours] = useState([]);
+
+  useEffect(() => {
+    const dateData = teacher.availableHours.find(
+      (entry) => entry.date === selectedDate
+    );
+    setAvailableHours(dateData ? dateData.hours : []);
+  }, [selectedDate, teacher.availableHours]);
+
+  const handleSubmit = () => {
+    if (selectedDate && selectedTime) {
+      console.log(
+        `Lesson booked with ${teacher.fullName} on ${selectedDate} at ${selectedTime}`
+      );
+    } else {
+      alert("Please select both date and time before booking.");
+    }
+  };
+
   return (
-    <div>Teacher</div>
-  )
+    <div className="teacher">
+      <div className="desktop-pic pp">
+        <img src={teacher.image} alt={teacherID} />
+      </div>
+
+      <div className="teacher-content">
+        <div className="teacher-header">
+          <div className="mobile-pic pp">
+            <img src={teacher.image} alt={teacherID} />
+          </div>
+          <div className="title">
+            <h1>{teacher.fullName}</h1>
+            <h3>{teacher.branch}</h3>
+          </div>
+        </div>
+
+        <div className="info">
+          <h4>About Lesson Booking</h4>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
+            mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien
+            fringilla, mattis ligula consectetur, ultrices mauris. Maecenas
+            vitae mattis tellus.
+          </p>
+        </div>
+
+        <div className="lesson-picker-wrapper">
+          <h4>Slots</h4>
+          <DateTimePicker
+            selectedDate={selectedDate}
+            setSelectedDate={setSelectedDate}
+            selectedTime={selectedTime}
+            setSelectedTime={setSelectedTime}
+            availableHours={availableHours} // Pass the dynamically updated available hours
+            availabilityData={teacher.availableHours} // Pass teacher's available hours
+            dateLabel="Select a Lesson Date"
+            timeLabel="Select a Lesson Time"
+          />
+          <div className="button-bar">
+            <Button
+              onClick={handleSubmit}
+              text="Book Lesson"
+              variant={BUTTON_PROPS.VARIANT.PRIMARY}
+            />
+            <div className="meeting-warning">
+              <h2>You need a Bosphorus account to make appointments.</h2>
+              <p>
+                Contact us to become a part of the Nachhilfe Bosphorus club.
+              </p>
+              <NavLink to="/contact" className="button-wrapper">
+                <Button
+                  text="Contact Us"
+                  variant={BUTTON_PROPS.VARIANT.PRIMARY}
+                />
+              </NavLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default Teacher
+export default Teacher;

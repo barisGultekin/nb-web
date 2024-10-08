@@ -1,0 +1,47 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.teacher {
+  @include horizontal-stack($align: flex-start, $gap: $space-2);
+
+  .pp {
+    width: fit-content;
+    img {
+      width: 100%;
+      @include border-radius;
+    }
+  }
+
+  .mobile-pic {
+    display: none;
+  }
+
+  .teacher-content {
+    width: 100%;
+    @include vertical-stack($align: flex-start);
+
+    .title,
+    .info,
+    .lesson-picker-wrapper {
+      @include vertical-stack($align: flex-start, $gap: $space-half);
+      width: 100%;
+    }
+
+    .button-bar {
+        padding-top: $space;
+        width: 100%;
+
+        @include horizontal-stack($align: flex-start, $justify: flex-start);
+
+        .meeting-warning {
+            @include info-box;
+            max-width: 320px;
+
+            .button-wrapper {
+                width: 100%;
+                padding-top: $space-half;
+            }
+        }
+    }
+  }
+}
