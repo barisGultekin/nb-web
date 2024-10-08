@@ -70,11 +70,13 @@
   @include vertical-stack($align: flex-start, $justify: space-between);
 
   .success-img-wrapper {
-    min-width: 100%;
+    width: 100%;
+    
     @include flex-center;
 
     img {
       width: 100%;
+      max-width: 480px;
     }
 
     @media (max-width: $breakpoint-sm) {
