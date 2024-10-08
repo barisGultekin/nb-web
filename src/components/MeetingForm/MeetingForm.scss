@@ -11,6 +11,10 @@
   min-height: 640px;
   @include vertical-stack($align: flex-start, $justify: space-between);
 
+  @media (max-width: $breakpoint-md) {
+    padding: $space-2;
+  }
+
   .form-content {
     width: 100%;
   }
@@ -25,6 +29,10 @@
     .navigation-buttons {
       width: 100%;
       @include horizontal-stack($justify: space-between);
+
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack;
+      }
     }
   }
 
@@ -40,6 +48,10 @@
     .form-row {
       @include horizontal-stack($align: flex-start);
       width: 100%;
+
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($align: flex-start);
+      }
     }
 
     .field {
@@ -60,5 +72,14 @@
   .success-img-wrapper {
     min-width: 100%;
     @include flex-center;
+
+    img {
+      width: 100%;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      min-width: none;
+      max-width: 100%;
+    }
   }
 }

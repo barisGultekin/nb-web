@@ -120,7 +120,7 @@ const LocationSelector = ({
               <div className="pp">
                 <img src="assets/mock/teacherPics/merve_kaya.jpg" alt="rep" />
               </div>
-              <h2>Merve Kaya</h2>
+              <h3>Merve Kaya</h3>
             </div>
           </div>
         )}

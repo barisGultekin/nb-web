@@ -5,6 +5,10 @@
     @include horizontal-stack($align: flex-start, $justify: flex-start);
     width: 100%;
 
+    @media (max-width: $breakpoint-sm) {
+      @include vertical-stack($align: flex-start, $justify: flex-start);
+    }
+
     .info-box {
       @include info-box;
     }
@@ -16,6 +20,12 @@
 
     .location-content {
       width: 70%;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      .location-selector, .location-content {
+        width: 100%;
+      }
     }
 
     .branch-preview {
