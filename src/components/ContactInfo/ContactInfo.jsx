@@ -15,9 +15,9 @@ const ContactInfo = () => {
             <p>info@nachhilfebosphorus.com</p>
           </div>
           <div className="socials">
-            <div className="icon">{useIcon(ICONS.EMAIL)}</div>
-            <div className="icon">{useIcon(ICONS.EMAIL)}</div>
-            <div className="icon">{useIcon(ICONS.EMAIL)}</div>
+            <div className="icon">{useIcon(ICONS.INSTAGRAM)}</div>
+            <div className="icon">{useIcon(ICONS.TIKTOK)}</div>
+            <div className="icon">{useIcon(ICONS.LINKEDIN)}</div>
           </div>
         </div>
       </div>

@@ -14,6 +14,9 @@ import {
     FaUser,
     FaPhone,
     FaRegEnvelope,
+    FaInstagram,
+    FaLinkedinIn,
+    FaTiktok,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
@@ -25,8 +28,7 @@ const iconMap = {
     email: <FaEnvelope />,
     email_outlined: <FaRegEnvelope />,
     password: <FaLock />,
-    math: <TbMath />,
-    biology: <FaLeaf />,
+    math: <TbMath />, biology: <FaLeaf />,
     chemistry: <FaFlask />,
     physics: <FaAtom />,
     list: <FaListUl />,
@@ -36,6 +38,9 @@ const iconMap = {
     user: <FaUser />,
     phone: <FaPhone />,
     language: <MdLanguage />,
+    instagram: <FaInstagram />,
+    linkedin: <FaLinkedinIn />,
+    tiktok: <FaTiktok />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -55,6 +60,9 @@ const ICONS = {
     USER: "user",
     PHONE: "phone",
     LANGUAGE: "language",
+    INSTAGRAM: "instagram",
+    LINKEDIN: "linkedin",
+    TIKTOK: "tiktok",
     DEFAULT: "default",
 };
 
