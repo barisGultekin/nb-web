@@ -1,8 +1,22 @@
 import React from "react";
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import "./contactInfo.scss";
+import Button from "src/components/ui/Button/Button.jsx";
+import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
+import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
 
 const ContactInfo = () => {
+  const branches = [
+    "Bremen",
+    "Berlin",
+    "Hannover",
+    "Köln",
+    "Paris",
+    "Antwerp",
+    "İstanbul",
+    "Johannesburg",
+  ];
+
   return (
     <div className="contactInfo">
       <div className="contactUs">
@@ -21,7 +35,34 @@ const ContactInfo = () => {
           </div>
         </div>
       </div>
-      <div className="branches"></div>
+      <div className="branches">
+        <div className="branchSelector">
+          <FilterPanel filters={branches} />
+        </div>
+        <div className="googleMaps">
+          <img
+            src="/assets/mock/contactUsPics/googleMapsSS.png"
+            alt="googleMaps"
+          />
+        </div>
+        <div className="branchInfo-wrapper">
+          <div className="branchInfo">
+            <h1>Bremen</h1>
+            <div className="address">
+              <div className="icon">{useIcon(ICONS.LOCATION)}</div>
+              <p>Waller Heerstraße 1-3, 28217 Bremen, Germany</p>
+            </div>
+            <div className="phone">
+              <div className="icon">{useIcon(ICONS.PHONE)}</div>
+              <p>+49 1514 5968383</p>
+            </div>
+          </div>
+          <Button
+            text="Book a Meeting"
+            variant={BUTTON_PROPS.VARIANT.PRIMARY}
+          />
+        </div>
+      </div>
     </div>
   );
 };

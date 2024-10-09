@@ -5,25 +5,30 @@
   width: 100%;
   @include vertical-stack();
 
-  border: 1px solid black;
+  // border: 1px solid black;
 
   .icon {
-    font-size: $icon-large;
+    font-size: $icon-xlarge;
+    color: $text-light;
     @include flex-center();
   }
 
   .contactUs {
     width: 100%;
 
-    @include horizontal-stack();
+    @include horizontal-stack($justify: space-evenly);
 
     padding: 0;
-    border: 1px solid red;
+    // border: 1px solid red;
 
     .contactInfo-wrapper {
-      border: 1px solid blue;
+      // border: 1px solid blue;
 
       @include vertical-stack($align: flex-start);
+
+      &p:first-child(1) {
+        margin-top: -16px;
+      }
 
       .email {
         @include horizontal-stack()
@@ -34,5 +39,48 @@
       }
     }
 
+  }
+
+  .branches {
+    @include border-radius();
+    @include horizontal-stack($align: stretch);
+
+    // display: grid;
+    // grid-template-columns: repeat(5, 1fr);
+    // grid-template-rows: 1fr;
+    // grid-gap: $space;
+
+    padding: $space;
+    gap: $space-2;
+    background-color: $white;
+    width: 100%;
+    box-shadow: $shadow;
+    margin-top: -4em;
+
+
+    .googleMaps {
+      @include border-radius();
+      @include flex-center();
+
+      img {
+        @include border-radius();
+        width: 100%;
+      }
+    }
+
+    .branchInfo-wrapper {
+      @include vertical-stack($align: flex-start, $justify: space-between);
+
+      padding: $space-3 0;
+
+      .branchInfo {
+        @include vertical-stack($align: flex-start);
+        gap: $space-3;
+      }
+
+      .address, .phone {
+        @include horizontal-stack($justify: flex-start);
+      }
+    }
   }
 }
