@@ -5,7 +5,7 @@
 // Custom Mixin
 @mixin button-variant($color) {
   background-color: get-color-bg($button-colors, $color);
-  color: get-color-text($button-colors, $color); 
+  color: get-color-text($button-colors, $color);
 }
 
 .button {
@@ -35,7 +35,6 @@
   // Default colors
   background-color: $primary;
   color: $white;
-
 
   &:hover {
     box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.1);
@@ -78,8 +77,8 @@
   }
 
   &.icon {
-    aspect-ratio: 1/1;
-    width: fit-content;
+    max-width: 56px;
+    min-width: 56px;
   }
 
   &.icon-text {
@@ -90,7 +89,6 @@
     background-color: $gray-bg;
     color: $gray-light;
   }
-
 }
 
 @media (max-width: $breakpoint-sm) {
