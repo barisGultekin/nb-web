@@ -10,7 +10,7 @@ import { teachers } from "../../mockData";
 import TeacherCard from "../../components/TeacherCard/TeacherCard";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 
-const availableBranches = ["math", "biology", "physics", "chemistry"];
+const availableCourses = ["math", "biology", "physics", "chemistry"];
 
 function Teachers() {
   const { t } = useTranslation();
@@ -49,12 +49,12 @@ function Teachers() {
   return (
     <div className="teachers-page">
       <div className="course-selector" onClick={toggleFilters}>
-        cs
+        - {selectedBranch}
       </div>
 
       <div className={`filter-section ${filtersOpen ? "open" : ""}`}>
         <FilterPanel
-          filters={availableBranches}
+          filters={availableCourses}
           selectedFilter={selectedBranch}
           onFilterClick={handleFilterClick}
           onAllFiltersClick={handleAllFiltersClick}
