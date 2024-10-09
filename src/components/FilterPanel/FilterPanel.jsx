@@ -11,21 +11,24 @@ const FilterPanel = ({
     onFilterClick,
     onAllFiltersClick,
     filterLabelPrefix,
+    showAllSelector,
+    buttonIcon,
 }) => {
     const { t } = useTranslation();
 
     return (
         <div className="filter-panel">
+            { showAllSelector && (
             <div
                 className={`filter-button ${!selectedFilter ? "active" : ""}`}
                 onClick={onAllFiltersClick}
             >
                 {useIcon(ICONS.LIST)}
                 {t(T.UI.VIEWALL)}
-            </div>
+            </div>) }
 
             {filters.map((filter) => {
-                const icon = useIcon(filter.toLowerCase());
+                const icon = buttonIcon ? useIcon(buttonIcon) : useIcon(filter.toLowerCase());
 
                 return (
                     <div
@@ -39,7 +42,7 @@ const FilterPanel = ({
                     >
                         <div className={`filter-icon ${filter}`}>{icon}</div>
                         <div className="filter-text">
-                            {t(`${filterLabelPrefix}.${filter}`)}
+                            {t(`${filterLabelPrefix ? filterLabelPrefix + "." : ""}${filter}`)}
                         </div>
                     </div>
                 );
