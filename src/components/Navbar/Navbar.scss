@@ -2,12 +2,42 @@
 @import "src/styles/mixins.scss";
 
 .navbar {
+  padding: $space-2 $screen-pd;
+
+  @media (max-width: $breakpoint-xl) {
+    padding-left: $screen-pd-xl;
+    padding-right: $screen-pd-xl;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    padding-left: $screen-pd-lg;
+    padding-right: $screen-pd-lg;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding-left: $screen-pd-md;
+    padding-right: $screen-pd-md;
+  }
+}
+
+.navbar {
   @include horizontal-stack($justify: space-between);
-  padding: $space-2 0;
+
+  position: sticky;
+  top: 0;
+  left: 0;
+
+  z-index: 200;
+  background-color: $background;
+
+  transition: 0.2s ease-in-out;
+  &.scrolled {
+    padding-top: $space;
+    padding-bottom: $space;
+  }
 
   .logo {
-    width: 25%;
-    z-index: 21;
+    z-index: 202;
 
     @media (max-width: $breakpoint-sm) {
       width: 40%;
@@ -16,111 +46,112 @@
     img {
       width: 100%;
       max-width: 160px;
+      min-width: 128px;
     }
   }
 
-  .hb {
-    display: none;
+  a {
+    width: 100%;
+  }
 
-    z-index: 21;
-
-    @media (max-width: $breakpoint-lg) {
-      display: flex;
-    }
+  .buttons {
+    @include horizontal-stack($align: flex-end);
+    z-index: 202;
   }
 
   .menu {
-    @include horizontal-stack($justify: space-between);
-    width: 70%;
-    @media (max-width: $breakpoint-lg) {
-      display: none;
+    display: none;
 
-      &.open {
-        @include flex-center;
+    background-color: $white;
+    padding: $space-2;
+    box-shadow: $shadow;
+    @include border-radius;
 
-        position: absolute;
-        top: 0;
-        right: 0;
-  
-        width: 25%;
-        min-width: 180px;
-        height: 100%;
-        
-        z-index: 20;
-        background-color: $white;
-        box-shadow: $shadow;
-        
-        padding: $screen-pd-lg;
-        padding-top: 8em;
+    z-index: 200;
 
-        @include vertical-stack($align: flex-end, $justify: space-between);
+    .list {
+      min-width: 100%;
+    }
 
-        .links {
-          @include vertical-stack($align: flex-end, $gap: $space-2);
-          li a{
-            font-size: 1.2em;
+    &.open {
+      @include vertical-stack($align: flex-end, $gap: $space-2);
+      text-align: end;
+
+      position: absolute;
+      right: 0;
+      top: 6.4em;
+
+      min-width: 20%;
+
+      .list {
+        @include vertical-stack($align: flex-end, $gap: $space);
+        min-width: 100%;
+
+        .item {
+          width: 100%;
+          position: relative;
+        }
+
+        a {
+          min-width: 100%;
+          padding: $space;
+          @include border-radius($radius-small);
+          @include flex-center;
+
+          &:hover {
+            color: $text-dark;
+            background-color: $gray-bg;
+            width: 100%;
+            cursor: pointer;
+          }
+
+          &.active {
+            font-weight: 600;
+            color: $primary;
+            background-color: $primary-bg;
+          }
+
+          &.active-language {
+            font-weight: 600;
+            color: $accent;
+            background-color: $accent-bg;
           }
         }
-        
-        .toolbar {
-          @include horizontal-stack($align: flex-end);
-        }
       }
-    }
 
-    @media (max-width: $breakpoint-md) {
-      &.open {
-        padding-right: $screen-pd-md;
-        padding-left: $screen-pd-md;
+      margin-right: $screen-pd;
+
+      @media (max-width: $breakpoint-xl) {
+        margin-right: $screen-pd-xl;
       }
-    }
 
-    @media (max-width: $breakpoint-sm) {
-      &.open {
-        left: 0;
-        width: 100%;
+      @media (max-width: $breakpoint-lg) {
+        margin-right: $screen-pd-lg;
+      }
 
-        @include vertical-stack($align: center, $justify: space-between);
+      @media (max-width: $breakpoint-md) {
+        margin-right: $screen-pd-md;
+      }
 
-        .links {
+      @media (max-width: $breakpoint-sm) {
+        min-width: 100%;
+        margin-right: 0;
+
+        padding-top: 6.4em;
+        top: 0;
+
+        @include vertical-stack($align: center, $gap: $space);
+        text-align: center;
+
+        .list {
           @include vertical-stack($align: center, $gap: $space-2);
-        }
-        
-        .toolbar {
-          @include horizontal-stack($align: center);
-        }
-      }
-    }
-  }
-
-  .links {
-    display: flex;
-    gap: $space-2;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    li {
-      a {
-        color: $text-dark;
-        text-decoration: none;
-        text-wrap: nowrap;
-
-        &:hover {
-          color: $primary-highlight;
-        }
-
-        &.active {
-          color: $primary;
-          font-weight: 600;
         }
       }
     }
   }
 
   .toolbar {
-    @include horizontal-stack;
-    justify-content: flex-end;
-
+    @include horizontal-stack($justify: flex-end);
+    z-index: 201;
   }
 }
