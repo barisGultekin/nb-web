@@ -1,0 +1,38 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.contactInfo {
+  width: 100%;
+  @include vertical-stack();
+
+  border: 1px solid black;
+
+  .icon {
+    font-size: $icon-large;
+    @include flex-center();
+  }
+
+  .contactUs {
+    width: 100%;
+
+    @include horizontal-stack();
+
+    padding: 0;
+    border: 1px solid red;
+
+    .contactInfo-wrapper {
+      border: 1px solid blue;
+
+      @include vertical-stack($align: flex-start);
+
+      .email {
+        @include horizontal-stack()
+      }
+
+      .socials {
+        @include horizontal-stack();
+      }
+    }
+
+  }
+}
