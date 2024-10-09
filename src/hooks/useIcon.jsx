@@ -13,6 +13,7 @@ import {
     FaRegClock,
     FaUser,
     FaPhone,
+    FaRegEnvelope,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
@@ -22,6 +23,7 @@ import { MdLanguage } from "react-icons/md";
 const iconMap = {
     search: <FaSearch />,
     email: <FaEnvelope />,
+    email_outlined: <FaRegEnvelope />,
     password: <FaLock />,
     math: <TbMath />,
     biology: <FaLeaf />,
@@ -40,6 +42,7 @@ const iconMap = {
 const ICONS = {
     SEARCH: "search",
     EMAIL: "email",
+    EMAIL_OUTLINED: "email_outlined",
     PASSWORD: "password",
     MATH: "math",
     BIOLOGY: "biology",

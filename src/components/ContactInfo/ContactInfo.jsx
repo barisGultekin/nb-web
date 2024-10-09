@@ -11,7 +11,7 @@ const ContactInfo = () => {
           <h1>Contact Us</h1>
           <p>Lorem ipsum dolor sit amet, consectet adipiscing elit.</p>
           <div className="email">
-            <div className="icon"> {useIcon(ICONS.EMAIL)} </div>
+            <div className="icon"> {useIcon(ICONS.EMAIL_OUTLINED)} </div>
             <p>info@nachhilfebosphorus.com</p>
           </div>
           <div className="socials">
