@@ -1,21 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import "./contactInfo.scss";
 import Button from "src/components/ui/Button/Button.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
+import { branches } from "./mockData.js";
 
 const ContactInfo = () => {
-  const branches = [
-    "Bremen",
-    "Berlin",
-    "Hannover",
-    "Köln",
-    "Paris",
-    "Antwerp",
-    "İstanbul",
-    "Johannesburg",
-  ];
+  const filterNames = branches.map((branch) => branch.name);
+  const [selectedBranch, setSelectedBranch] = useState(branches[0]);
+
+  const handleFilterClick = (filter) => {
+    setSelectedBranch(branches.find((branch) => branch.name === filter));
+  };
 
   return (
     <div className="contactInfo">
@@ -37,7 +34,11 @@ const ContactInfo = () => {
       </div>
       <div className="branches">
         <div className="branchSelector">
-          <FilterPanel filters={branches} />
+          <FilterPanel
+            filters={filterNames}
+            buttonIcon={ICONS.LOCATION}
+            onFilterClick={handleFilterClick}
+          />
         </div>
         <div className="googleMaps">
           <img
@@ -47,14 +48,14 @@ const ContactInfo = () => {
         </div>
         <div className="branchInfo-wrapper">
           <div className="branchInfo">
-            <h1>Bremen</h1>
+            <h1>{selectedBranch.name}</h1>
             <div className="address">
               <div className="icon">{useIcon(ICONS.LOCATION)}</div>
-              <p>Waller Heerstraße 1-3, 28217 Bremen, Germany</p>
+              <p>{selectedBranch.address}</p>
             </div>
             <div className="phone">
               <div className="icon">{useIcon(ICONS.PHONE)}</div>
-              <p>+49 1514 5968383</p>
+              <p>{selectedBranch.phone}</p>
             </div>
           </div>
           <Button
