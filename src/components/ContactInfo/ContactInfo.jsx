@@ -95,7 +95,6 @@ const NotifyMeForm = () => {
           />
         </div>
       </div>
-      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
     </div>
   );
 };
@@ -109,7 +108,8 @@ const UpcomingBranch = ({ branch }) => {
   return (
     <div className="upcomingBranch">
       <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
-      <NotifyMeForm />
+      <div className="notifyMeForm-wrapper"><NotifyMeForm /></div>
+      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
     </div>
   );
 };
