@@ -52,7 +52,11 @@ const ActiveBranch = ({ branch }) => {
   );
 };
 
-const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
+const ValidationError = ({error}) => {
+  return <p className="form-error">{error}</p>;
+};
+
+const NotifyMeForm = ({ formData, handleFormDataChange, formErrors }) => {
   return (
     <div className="notifyMeForm">
       <div className="form-row">
@@ -63,9 +67,12 @@ const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
             name="firstName"
             autoComplete="given-name"
             placeholder="First Name"
-            value={contactInfo?.name}
-            onChange={handleContactInfoChange}
+            value={formData?.name}
+            onChange={handleFormDataChange}
           />
+          {formErrors.firstName && (
+            <ValidationError error={formErrors.firstName} />
+          )}
         </div>
         <div className="field">
           <p>Last Name</p>
@@ -74,9 +81,12 @@ const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
             name="lastName"
             autoComplete="family-name"
             placeholder="Last Name"
-            value={contactInfo?.lastName}
-            onChange={handleContactInfoChange}
+            value={formData?.lastName}
+            onChange={handleFormDataChange}
           />
+          {formErrors.lastName && (
+            <ValidationError error={formErrors.lastName} />
+          )}
         </div>
       </div>
       <div className="form-row">
@@ -87,9 +97,12 @@ const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
             name="phoneNumber"
             autoComplete="tel"
             placeholder="Phone Number"
-            value={contactInfo?.phoneNumber}
-            onChange={handleContactInfoChange}
+            value={formData?.phoneNumber}
+            onChange={handleFormDataChange}
           />
+          {formErrors.phoneNumber && (
+            <ValidationError error={formErrors.phoneNumber} />
+          )}
         </div>
         <div className="field">
           <p>Email</p>
@@ -98,9 +111,10 @@ const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
             name="email"
             autoComplete="email"
             placeholder="Email"
-            value={contactInfo?.email}
-            onChange={handleContactInfoChange}
+            value={formData?.email}
+            onChange={handleFormDataChange}
           />
+          {formErrors.email && <ValidationError error={formErrors.email} />}
         </div>
       </div>
     </div>
@@ -109,13 +123,14 @@ const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
 
 const UpcomingBranch = ({ branch }) => {
   const DEFAULT_CONTACT_INFO = {
-    fistName: "",
+    firstName: "",
     lastName: "",
     phoneNumber: "",
     email: "",
   };
 
   const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
+  const [formErrors, setFormErrors] = useState({});
 
   const INFOBOX_TITLE = "Coming Soon!";
   const INFOBOX_TEXT =
@@ -128,20 +143,46 @@ const UpcomingBranch = ({ branch }) => {
     setContactInfo((prev) => ({ ...prev, [name]: value }));
   };
 
-    const handleOnSubmit = () => {
-        console.log("Notify me request:", contactInfo);
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phoneRegex = /^[0-9]+$/;
+
+  const validateForm = () => {
+    const errors = {};
+    if (!emailRegex.test(contactInfo?.email)) {
+      errors.email = "Please enter a valid email address.";
     }
+    if (!phoneRegex.test(contactInfo?.phoneNumber)) {
+      errors.phoneNumber = "Please enter a valid phone number.";
+    }
+    if (!contactInfo?.firstName.trim()) {
+      errors.firstName = "First name is required.";
+    }
+    if (!contactInfo?.lastName.trim()) {
+      errors.lastName = "Last name is required.";
+    }
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleOnSubmit = () => {
+    if (validateForm()) console.log("Notify me request:", contactInfo);
+  };
 
   return (
     <div className="upcomingBranch">
       <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
       <div className="notifyMeForm-wrapper">
         <NotifyMeForm
-          contactInfo={contactInfo}
-          handleContactInfoChange={handleContactInfoChange}
+          formData={contactInfo}
+          handleFormDataChange={handleContactInfoChange}
+          formErrors={formErrors}
         />
       </div>
-      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} onClick={handleOnSubmit}/>
+      <Button
+        text="Notify Me"
+        variant={BUTTON_PROPS.VARIANT.PRIMARY}
+        onClick={handleOnSubmit}
+      />
     </div>
   );
 };
