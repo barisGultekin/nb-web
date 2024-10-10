@@ -19,6 +19,20 @@ const Navbar = () => {
 
   const menuRef = useRef(null);
 
+  const navItems = [
+    { path: "/", label: t("navbar.home") },
+    { path: "/courses", label: t("navbar.courses") },
+    { path: "/teachers", label: t("navbar.teachers") },
+    { path: "/contact", label: t("navbar.contact") },
+    { path: "/about", label: t("navbar.about") },
+  ];
+
+  const languages = [
+    { code: "en", label: "English" },
+    { code: "tr", label: "Türkçe" },
+    { code: "de", label: "Deutsch" },
+  ];
+
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
   };
@@ -41,27 +55,26 @@ const Navbar = () => {
 
   // SCROLL EVENTS
   useEffect(() => {
+    let timer = null;
+
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
+      clearTimeout(timer);
 
-      // NAVBAR STYLE TOGGLE
-      if (scrollTop > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      timer = setTimeout(() => {
+        const scrollTop = window.scrollY;
 
-      // CLOSE MENU ON ANY SCROLL
-      if (menuOpen) {
-        setMenuOpen(false);
-      }
+        // CHANGE NAVBAR STYLE AFTER SCROLLED PAST A POINT
+        setIsScrolled(scrollTop > 50);
+
+        // CLOSE MENU IF ANY SCROLL OCCURS
+        if (menuOpen) {
+          setMenuOpen(false);
+        }
+      }, 15);
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [menuOpen]);
 
   // CLOSE MENU ON CLICK OUTSIDE
@@ -105,83 +118,50 @@ const Navbar = () => {
 
         <div className={`menu ${menuOpen ? "open" : ""}`}>
           {menuContent === "links" && (
-            <div className="list">
-              <div className="item">
+            <div className="links">
+              <div className="list">
+                {navItems.map((item) => (
+                  <div className="item" key={item.path}>
+                    <NavLink
+                      onClick={toggleMenu}
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `item-link ${isActive ? "active" : ""}`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  </div>
+                ))}
                 <NavLink
+                  to="/login"
                   onClick={toggleMenu}
-                  to="/"
-                  className={({ isActive }) => (isActive ? "active" : "")}
+                  className="login-button"
                 >
-                  {t("navbar.home")}
+                  <Button
+                    variant={BUTTON_PROPS.VARIANT.PRIMARY}
+                    type={BUTTON_PROPS.TYPE.ICON_TEXT}
+                    text="login"
+                    icon={useIcon(ICONS.USER)}
+                  />
                 </NavLink>
               </div>
-              <div className="item">
-                <NavLink
-                  onClick={toggleMenu}
-                  to="/courses"
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  {t("navbar.courses")}
-                </NavLink>
-              </div>
-              <div className="item">
-                <NavLink
-                  onClick={toggleMenu}
-                  to="/teachers"
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  {t("navbar.teachers")}
-                </NavLink>
-              </div>
-              <div className="item">
-                <NavLink
-                  onClick={toggleMenu}
-                  to="/contact"
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  {t("navbar.contact")}
-                </NavLink>
-              </div>
-              <div className="item">
-                <NavLink
-                  onClick={toggleMenu}
-                  to="/about"
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  {t("navbar.about")}
-                </NavLink>
-              </div>
-              <NavLink to="/login" onClick={toggleMenu}>
-                <Button
-                  variant={BUTTON_PROPS.VARIANT.PRIMARY}
-                  type={BUTTON_PROPS.TYPE.ICON_TEXT}
-                  text="login"
-                  icon={useIcon(ICONS.USER)}
-                />
-              </NavLink>
             </div>
           )}
 
           {menuContent === "languages" && (
             <div className="list">
-              <a
-                className={currentLanguage === "en" ? "active-language" : ""}
-                onClick={() => changeLanguage("en")}
-              >
-                English
-              </a>
-              <a
-                className={currentLanguage === "tr" ? "active-language" : ""}
-                onClick={() => changeLanguage("tr")}
-              >
-                Türkçe
-              </a>
-              <a
-                className={currentLanguage === "de" ? "active-language" : ""}
-                onClick={() => changeLanguage("de")}
-              >
-                Deutsch
-              </a>
+              {languages.map((lang) => (
+                <a
+                  key={lang.code}
+                  className={`item-link ${
+                    currentLanguage === lang.code ? "active-language" : ""
+                  }`}
+                  onClick={() => changeLanguage(lang.code)}
+                >
+                  {lang.label}
+                </a>
+              ))}
             </div>
           )}
         </div>
