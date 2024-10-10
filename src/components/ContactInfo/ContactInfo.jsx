@@ -5,6 +5,8 @@ import Button from "src/components/ui/Button/Button.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
 import { branches } from "./mockData.js";
+import InfoBox from "src/components/ui/InfoBox/InfoBox.jsx";
+import TextInput from "src/components/ui/TextInput/TextInput.jsx";
 
 // TODO: Language support
 
@@ -23,6 +25,95 @@ const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
   );
 };
 
+const ActiveBranch = ({ branch }) => {
+  return (
+    <>
+      <div className="googleMaps">
+        <img
+          src="/assets/mock/contactUsPics/googleMapsSS.png"
+          alt="googleMaps"
+        />
+      </div>
+      <div className="branchInfo-wrapper">
+        <div className="branchInfo">
+          <h1>{branch?.name}</h1>
+          <div className="address">
+            <div className="icon">{useIcon(ICONS.LOCATION)}</div>
+            <p>{branch?.address}</p>
+          </div>
+          <div className="phone">
+            <div className="icon">{useIcon(ICONS.PHONE)}</div>
+            <p>{branch?.phone}</p>
+          </div>
+        </div>
+        <Button text="Book a Meeting" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
+      </div>
+    </>
+  );
+};
+
+const NotifyMeForm = () => {
+  return (
+    <div className="notifyMeForm">
+      <div className="form-row">
+        <div className="field">
+          <p>First Name</p>
+          <TextInput
+            type="text"
+            name="firstName"
+            autoComplete="given-name"
+            placeholder="First Name"
+          />
+        </div>
+        <div className="field">
+          <p>Last Name</p>
+          <TextInput
+            type="text"
+            name="lastName"
+            autoComplete="family-name"
+            placeholder="Last Name"
+          />
+        </div>
+      </div>
+      <div className="form-row">
+        <div className="field">
+          <p>Phone Number</p>
+          <TextInput
+            type="tel"
+            name="phoneNumber"
+            autoComplete="tel"
+            placeholder="Phone Number"
+          />
+        </div>
+        <div className="field">
+          <p>Email</p>
+          <TextInput
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="Email"
+          />
+        </div>
+      </div>
+      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
+    </div>
+  );
+};
+
+const UpcomingBranch = ({ branch }) => {
+  const INFOBOX_TITLE = "Coming Soon!";
+  const INFOBOX_TEXT =
+    `Our ${branch.name} branch is not open yet.` +
+    ` Please leave your contact information to be notified when it opens!`;
+
+  return (
+    <div className="upcomingBranch">
+      <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
+      <NotifyMeForm />
+    </div>
+  );
+};
+
 const BranchInfo = () => {
   const [selectedBranch, setSelectedBranch] = useState(branches[0]);
 
@@ -36,26 +127,11 @@ const BranchInfo = () => {
         selectedBranch={selectedBranch}
         handleFilterClick={handleFilterClick}
       />
-      <div className="googleMaps">
-        <img
-          src="/assets/mock/contactUsPics/googleMapsSS.png"
-          alt="googleMaps"
-        />
-      </div>
-      <div className="branchInfo-wrapper">
-        <div className="branchInfo">
-          <h1>{selectedBranch.name}</h1>
-          <div className="address">
-            <div className="icon">{useIcon(ICONS.LOCATION)}</div>
-            <p>{selectedBranch.address}</p>
-          </div>
-          <div className="phone">
-            <div className="icon">{useIcon(ICONS.PHONE)}</div>
-            <p>{selectedBranch.phone}</p>
-          </div>
-        </div>
-        <Button text="Book a Meeting" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
-      </div>
+      {selectedBranch.active ? (
+        <ActiveBranch branch={selectedBranch} />
+      ) : (
+        <UpcomingBranch branch={selectedBranch} />
+      )}
     </div>
   );
 };
