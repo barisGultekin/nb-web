@@ -52,7 +52,7 @@ const ActiveBranch = ({ branch }) => {
   );
 };
 
-const NotifyMeForm = () => {
+const NotifyMeForm = ({ contactInfo, handleContactInfoChange }) => {
   return (
     <div className="notifyMeForm">
       <div className="form-row">
@@ -63,6 +63,8 @@ const NotifyMeForm = () => {
             name="firstName"
             autoComplete="given-name"
             placeholder="First Name"
+            value={contactInfo?.name}
+            onChange={handleContactInfoChange}
           />
         </div>
         <div className="field">
@@ -72,6 +74,8 @@ const NotifyMeForm = () => {
             name="lastName"
             autoComplete="family-name"
             placeholder="Last Name"
+            value={contactInfo?.lastName}
+            onChange={handleContactInfoChange}
           />
         </div>
       </div>
@@ -83,6 +87,8 @@ const NotifyMeForm = () => {
             name="phoneNumber"
             autoComplete="tel"
             placeholder="Phone Number"
+            value={contactInfo?.phoneNumber}
+            onChange={handleContactInfoChange}
           />
         </div>
         <div className="field">
@@ -92,6 +98,8 @@ const NotifyMeForm = () => {
             name="email"
             autoComplete="email"
             placeholder="Email"
+            value={contactInfo?.email}
+            onChange={handleContactInfoChange}
           />
         </div>
       </div>
@@ -100,16 +108,40 @@ const NotifyMeForm = () => {
 };
 
 const UpcomingBranch = ({ branch }) => {
+  const DEFAULT_CONTACT_INFO = {
+    fistName: "",
+    lastName: "",
+    phoneNumber: "",
+    email: "",
+  };
+
+  const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
+
   const INFOBOX_TITLE = "Coming Soon!";
   const INFOBOX_TEXT =
     `Our ${branch.name} branch is not open yet.` +
     ` Please leave your contact information to be notified when it opens!`;
 
+  const handleContactInfoChange = (event) => {
+    let { name, value } = event.target;
+
+    setContactInfo((prev) => ({ ...prev, [name]: value }));
+  };
+
+    const handleOnSubmit = () => {
+        console.log("Notify me request:", contactInfo);
+    }
+
   return (
     <div className="upcomingBranch">
       <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
-      <div className="notifyMeForm-wrapper"><NotifyMeForm /></div>
-      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
+      <div className="notifyMeForm-wrapper">
+        <NotifyMeForm
+          contactInfo={contactInfo}
+          handleContactInfoChange={handleContactInfoChange}
+        />
+      </div>
+      <Button text="Notify Me" variant={BUTTON_PROPS.VARIANT.PRIMARY} onClick={handleOnSubmit}/>
     </div>
   );
 };
