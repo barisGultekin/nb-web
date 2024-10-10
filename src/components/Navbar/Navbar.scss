@@ -50,10 +50,6 @@
     }
   }
 
-  a {
-    width: 100%;
-  }
-
   .buttons {
     @include horizontal-stack($align: flex-end);
     z-index: 202;
@@ -73,15 +69,21 @@
       min-width: 100%;
     }
 
+    .links {
+      min-width: 100%;
+    }
+
+    .login-button {
+      min-width: 100%;
+    }
+
     &.open {
-      @include vertical-stack($align: flex-end, $gap: $space-2);
+      @include vertical-stack($align: flex-end, $gap: $space);
       text-align: end;
 
       position: absolute;
       right: 0;
       top: 6.4em;
-
-      min-width: 20%;
 
       .list {
         @include vertical-stack($align: flex-end, $gap: $space);
@@ -92,7 +94,7 @@
           position: relative;
         }
 
-        a {
+        .item-link {
           min-width: 100%;
           padding: $space;
           @include border-radius($radius-small);
@@ -120,6 +122,7 @@
       }
 
       margin-right: $screen-pd;
+      min-width: 320px;
 
       @media (max-width: $breakpoint-xl) {
         margin-right: $screen-pd-xl;
@@ -137,14 +140,14 @@
         min-width: 100%;
         margin-right: 0;
 
-        padding-top: 6.4em;
+        padding-top: 8em;
         top: 0;
 
         @include vertical-stack($align: center, $gap: $space);
         text-align: center;
 
         .list {
-          @include vertical-stack($align: center, $gap: $space-2);
+          @include vertical-stack($align: center, $gap: $space);
         }
       }
     }
