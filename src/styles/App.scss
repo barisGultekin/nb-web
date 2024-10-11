@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
-@import 'src/styles/variables.scss';
-@import 'src/styles/typography.scss';
-@import 'src/styles/colorCatalogue.scss';
+@import "src/styles/variables.scss";
+@import "src/styles/typography.scss";
+@import "src/styles/colorCatalogue.scss";
 
 * {
   box-sizing: border-box;
@@ -15,7 +15,10 @@
 }
 
 body {
-  background-color: #FAFAFF;
+  background-color: $background;
+}
+
+.app {
   padding-left: $screen-pd;
   padding-right: $screen-pd;
 

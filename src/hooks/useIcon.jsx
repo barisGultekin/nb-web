@@ -21,6 +21,7 @@ import {
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
 import { MdLanguage } from "react-icons/md";
+import { IoMenu } from "react-icons/io5";
 
 
 const iconMap = {
@@ -41,6 +42,7 @@ const iconMap = {
     instagram: <FaInstagram />,
     linkedin: <FaLinkedinIn />,
     tiktok: <FaTiktok />,
+    menu: <IoMenu />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -63,6 +65,7 @@ const ICONS = {
     INSTAGRAM: "instagram",
     LINKEDIN: "linkedin",
     TIKTOK: "tiktok",
+    MENU: "menu",
     DEFAULT: "default",
 };
 
