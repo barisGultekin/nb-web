@@ -1,0 +1,24 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.notifyMeForm {
+  @include vertical-stack($align: flex-start);
+
+  width: 100%;
+
+  .form-row {
+    @include horizontal-stack($align: flex-start);
+
+    width: 100%;
+
+    @media (max-width: $breakpoint-sm) {
+      @include vertical-stack($align: flex-start);
+    }
+  }
+
+  .field {
+    @include vertical-stack($align: flex-start);
+
+    width: 100%;
+  }
+}

@@ -9,10 +9,6 @@
       @include vertical-stack($align: flex-start, $justify: flex-start);
     }
 
-    .info-box {
-      @include info-box;
-    }
-
     .location-selector {
       @include vertical-stack($align: flex-start);
       width: 30%;

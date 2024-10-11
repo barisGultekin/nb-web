@@ -1,0 +1,27 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.branches {
+  @include border-radius();
+  @include horizontal-stack($align: stretch, $justify: flex-start);
+
+  padding: $space-2 $space;
+  gap: $space-2;
+  background-color: $white;
+  width: 100%;
+  box-shadow: $shadow;
+  margin-top: -4em;
+
+  .googleMaps {
+    @include border-radius();
+    @include flex-center();
+
+    max-height: 512px;
+
+    img {
+      @include border-radius();
+      width: 100%;
+      max-height: 512px;
+    }
+  }
+}
