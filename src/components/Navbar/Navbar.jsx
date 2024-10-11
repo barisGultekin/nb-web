@@ -15,7 +15,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const [menuContent, setMenuContent] = useState("links");
+  const [menuContent, setMenuContent] = useState(null);
 
   const menuRef = useRef(null);
 
@@ -34,6 +34,9 @@ const Navbar = () => {
   ];
 
   const toggleMenu = () => {
+    if (menuOpen) {
+      setMenuContent(null);
+    }
     setMenuOpen(!menuOpen);
   };
 
@@ -70,12 +73,12 @@ const Navbar = () => {
         if (scrollTop < 20) {
           setIsScrolled(false);
         }
-      }, 10);
+
         // CLOSE MENU IF ANY SCROLL OCCURS
         if (menuOpen) {
           setMenuOpen(false);
         }
-      }, 15);
+      }, 10);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -87,6 +90,7 @@ const Navbar = () => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setMenuOpen(false);
+        setMenuContent(null);
       }
     };
 
@@ -106,7 +110,11 @@ const Navbar = () => {
       <div ref={menuRef} className="toolbar">
         <div className="buttons">
           <Button
-            variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            variant={
+              menuContent === "languages"
+                ? BUTTON_PROPS.VARIANT.PRIMARY
+                : BUTTON_PROPS.VARIANT.SECONDARY
+            }
             type={BUTTON_PROPS.TYPE.ICON_TEXT}
             color={BUTTON_PROPS.COLOR.ACCENT}
             icon={useIcon(ICONS.LANGUAGE)}
@@ -114,14 +122,22 @@ const Navbar = () => {
             onClick={() => handleMenuButtonClick("languages")}
           />
           <Button
-            variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            variant={
+              menuContent === "links"
+                ? BUTTON_PROPS.VARIANT.PRIMARY
+                : BUTTON_PROPS.VARIANT.SECONDARY
+            }
             type={BUTTON_PROPS.TYPE.ICON}
             icon={useIcon(ICONS.MENU)}
             onClick={() => handleMenuButtonClick("links")}
           />
         </div>
 
-        <div className={`menu ${menuOpen ? "open" : ""}`}>
+        <div
+          className={`menu ${menuOpen ? "open" : ""} ${
+            isScrolled ? "scrolled" : ""
+          }`}
+        >
           {menuContent === "links" && (
             <div className="links">
               <div className="list">

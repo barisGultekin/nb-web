@@ -58,6 +58,14 @@
   .menu {
     display: none;
 
+    position: absolute;
+    right: 0;
+    top: 110px;
+
+    &.scrolled {
+      top: 90px;
+    }
+
     background-color: $white;
     padding: $space-2;
     box-shadow: $shadow;
@@ -80,10 +88,6 @@
     &.open {
       @include vertical-stack($align: flex-end, $gap: $space);
       text-align: end;
-
-      position: absolute;
-      right: 0;
-      top: 6.4em;
 
       .list {
         @include vertical-stack($align: flex-end, $gap: $space);
