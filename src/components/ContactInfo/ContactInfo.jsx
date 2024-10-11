@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
-import "./contactInfo.scss";
+import "./ContactInfo.scss";
 import Button from "src/components/ui/Button/Button.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
 import { branches } from "./mockData.js";
 import InfoBox from "src/components/ui/InfoBox/InfoBox.jsx";
-import TextInput from "src/components/ui/TextInput/TextInput.jsx";
-import ValidationError from "src/components/ui/ValidationError/ValidationError.jsx";
-
+import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
 // TODO: Language support
 
 const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
@@ -49,72 +47,6 @@ const ActiveBranch = ({ branch }) => {
         <Button text="Book a Meeting" variant={BUTTON_PROPS.VARIANT.PRIMARY} />
       </div>
     </>
-  );
-};
-
-
-const NotifyMeForm = ({ formData, handleFormDataChange, formErrors }) => {
-  return (
-    <div className="notifyMeForm">
-      <div className="form-row">
-        <div className="field">
-          <p>First Name</p>
-          <TextInput
-            type="text"
-            name="firstName"
-            autoComplete="given-name"
-            placeholder="First Name"
-            value={formData?.name}
-            onChange={handleFormDataChange}
-          />
-          {formErrors.firstName && (
-            <ValidationError error={formErrors.firstName} />
-          )}
-        </div>
-        <div className="field">
-          <p>Last Name</p>
-          <TextInput
-            type="text"
-            name="lastName"
-            autoComplete="family-name"
-            placeholder="Last Name"
-            value={formData?.lastName}
-            onChange={handleFormDataChange}
-          />
-          {formErrors.lastName && (
-            <ValidationError error={formErrors.lastName} />
-          )}
-        </div>
-      </div>
-      <div className="form-row">
-        <div className="field">
-          <p>Phone Number</p>
-          <TextInput
-            type="tel"
-            name="phoneNumber"
-            autoComplete="tel"
-            placeholder="Phone Number"
-            value={formData?.phoneNumber}
-            onChange={handleFormDataChange}
-          />
-          {formErrors.phoneNumber && (
-            <ValidationError error={formErrors.phoneNumber} />
-          )}
-        </div>
-        <div className="field">
-          <p>Email</p>
-          <TextInput
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder="Email"
-            value={formData?.email}
-            onChange={handleFormDataChange}
-          />
-          {formErrors.email && <ValidationError error={formErrors.email} />}
-        </div>
-      </div>
-    </div>
   );
 };
 
@@ -169,7 +101,7 @@ const UpcomingBranch = ({ branch }) => {
     <div className="upcomingBranch">
       <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
       <div className="notifyMeForm-wrapper">
-        <NotifyMeForm
+        <ContactInfoFormBasic
           formData={contactInfo}
           handleFormDataChange={handleContactInfoChange}
           formErrors={formErrors}

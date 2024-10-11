@@ -6,7 +6,7 @@ import { mockData } from "./mockData";
 import StepIndicator from "./components/StepIndicator/StepIndicator";
 import LocationSelector from "./components/LocationSelector/LocationSelector";
 import DateTimePicker from "../DateTimePicker/DateTimePicker.jsx";
-import ContactInfoForm from "./components/ContactInfoForm/ContactInfoForm";
+import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
 import ReviewStep from "./components/ReviewStep/ReviewStep";
 
 import Button from "../ui/Button/Button";
@@ -121,6 +121,12 @@ const MeetingForm = () => {
       setIsNotifyForm(true);
     }
   };
+    
+  const handleContactInfoChange = (event) => {
+    let { name, value } = event.target;
+
+    setContactInfo((prev) => ({ ...prev, [name]: value }));
+  };
 
   // SUCCESS MESSAGE
   if (formSubmitted) {
@@ -175,13 +181,7 @@ const MeetingForm = () => {
               contactInfo={contactInfo}
               setContactInfo={setContactInfo}
               formErrors={formErrors}
-              handleContactInfoChange={(e) => {
-                const { name, value } = e.target;
-                setContactInfo({
-                  ...contactInfo,
-                  [name]: value,
-                });
-              }}
+              handleContactInfoChange={handleContactInfoChange}
             />
           )}
 
@@ -197,15 +197,9 @@ const MeetingForm = () => {
           )}
 
           {step === 3 && branchData && branchData.open && (
-            <ContactInfoForm
-              contactInfo={contactInfo}
-              handleContactInfoChange={(e) => {
-                const { name, value } = e.target;
-                setContactInfo({
-                  ...contactInfo,
-                  [name]: value,
-                });
-              }}
+            <ContactInfoFormBasic
+              formData={contactInfo}
+              handleFormDataChange={handleContactInfoChange}
               formErrors={formErrors}
             />
           )}
