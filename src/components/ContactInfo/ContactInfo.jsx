@@ -1,6 +1,6 @@
 import React from "react";
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
-import "./ContactInfo.scss";
+import "./contactInfo.scss";
 
 import BranchInfo from "src/components/ContactInfo/components/BranchInfo/BranchInfo.jsx";
 // TODO: Language support

@@ -17,6 +17,11 @@
     @include horizontal-stack($justify: space-evenly);
 
     padding: 0;
+    
+    img {
+      width: 100%;
+      max-width: 440px;
+    }
 
     .contactInfo-wrapper {
       @include vertical-stack($align: flex-start);
@@ -31,6 +36,14 @@
 
       .socials {
         @include horizontal-stack();
+      }
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      @include vertical-stack();
+
+      img {
+        display: none;
       }
     }
   }
