@@ -64,8 +64,13 @@ const Navbar = () => {
         const scrollTop = window.scrollY;
 
         // CHANGE NAVBAR STYLE AFTER SCROLLED PAST A POINT
-        setIsScrolled(scrollTop > 50);
-
+        if (scrollTop > 60) {
+          setIsScrolled(true);
+        }
+        if (scrollTop < 20) {
+          setIsScrolled(false);
+        }
+      }, 10);
         // CLOSE MENU IF ANY SCROLL OCCURS
         if (menuOpen) {
           setMenuOpen(false);
