@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./MeetingForm.scss";
 
 import { mockData } from "./mockData";
@@ -31,6 +31,8 @@ const MeetingForm = () => {
   const [isNotifyForm, setIsNotifyForm] = useState(false);
 
   const branchData = location ? mockData.branches[location] : null;
+
+  const formRef = useRef(null);
 
   // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
   useEffect(() => {
@@ -70,6 +72,10 @@ const MeetingForm = () => {
   };
 
   // FORM HANDLERS
+  const scrollToTop = () => {
+    formRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const handleNext = () => {
     if (step === 1 && location) {
       setStep(2); // Date & Time
@@ -78,10 +84,12 @@ const MeetingForm = () => {
     } else if (step === 3 && validateForm()) {
       setStep(4); // Review
     }
+    scrollToTop();
   };
 
   const handleBack = () => {
     if (step > 1) setStep(step - 1);
+    scrollToTop();
   };
 
   const resetForm = () => {
@@ -99,6 +107,7 @@ const MeetingForm = () => {
     setFormSubmitted(false);
     setIsNotifyForm(false);
     setFormErrors({});
+    scrollToTop();
   };
 
   const handleSubmit = () => {
@@ -111,6 +120,7 @@ const MeetingForm = () => {
       });
       setFormSubmitted(true);
       setIsNotifyForm(false);
+      scrollToTop();
     }
   };
 
@@ -119,6 +129,7 @@ const MeetingForm = () => {
       console.log("Notify me request:", contactInfo);
       setFormSubmitted(true);
       setIsNotifyForm(true);
+      scrollToTop();
     }
   };
 
@@ -154,7 +165,7 @@ const MeetingForm = () => {
 
   // COMPONENT
   return (
-    <div className="meeting-form">
+    <div className="meeting-form" ref={formRef}>
       <div className="form-content">
         <div className="header">
           <h1>Book a meeting</h1>
