@@ -7,6 +7,7 @@ import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
 import { branches } from "./mockData.js";
 import InfoBox from "src/components/ui/InfoBox/InfoBox.jsx";
 import TextInput from "src/components/ui/TextInput/TextInput.jsx";
+import ValidationError from "src/components/ui/ValidationError/ValidationError.jsx";
 
 // TODO: Language support
 
@@ -16,8 +17,7 @@ const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
   return (
     <div className="branchSelector">
       <FilterPanel
-        filters={filterNames}
-        buttonIcon={ICONS.LOCATION}
+        filters={filterNames} buttonIcon={ICONS.LOCATION}
         onFilterClick={handleFilterClick}
         selectedFilter={selectedBranch?.name?.toLowerCase() || ""}
       />
@@ -52,9 +52,6 @@ const ActiveBranch = ({ branch }) => {
   );
 };
 
-const ValidationError = ({error}) => {
-  return <p className="form-error">{error}</p>;
-};
 
 const NotifyMeForm = ({ formData, handleFormDataChange, formErrors }) => {
   return (
