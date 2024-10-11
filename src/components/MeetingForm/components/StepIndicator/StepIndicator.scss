@@ -2,7 +2,8 @@
 @import "src/styles/mixins.scss";
 
 .step-indicator {
-    @include horizontal-stack($justify: space-between);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     @include prevent-select;
     width: 100%;
     margin: $space 0 $space-2 0;
@@ -15,7 +16,7 @@
     }
 
     .step-item {
-      @include horizontal-stack;
+      @include horizontal-stack($justify: flex-start);
 
       .step-number {
         background-color: $gray-bg;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./MeetingForm.scss";
 
 import { mockData } from "./mockData";
@@ -33,19 +33,22 @@ const MeetingForm = ({ refProp }) => {
 
     const branchData = location ? mockData.branches[location] : null;
 
-    // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
-    useEffect(() => {
-        if (location && branchData && branchData.open && selectedDate) {
-            const dateData = branchData.dates.find(
-                (entry) => entry.date === selectedDate,
-            );
-            if (dateData) {
-                setAvailableHours(dateData.hours);
-            } else {
-                setAvailableHours([]);
-            }
-        }
-    }, [location, selectedDate]);
+  const formRef = useRef(null);
+
+  // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
+  useEffect(() => {
+    if (location && branchData && branchData.open && selectedDate) {
+      const dateData = branchData.dates.find(
+        (entry) => entry.date === selectedDate
+      );
+      if (dateData) {
+        setAvailableHours(dateData.hours);
+      } else {
+        setAvailableHours([]);
+      }
+    }
+  }, [location, selectedDate]);
+
 
     // FORM VALIDATIONS
     // TODO: Rework form validation.
@@ -125,7 +128,6 @@ const MeetingForm = ({ refProp }) => {
 
     const handleContactInfoChange = (event) => {
         let { name, value } = event.target;
-
         setContactInfo((prev) => ({ ...prev, [name]: value }));
     };
 
