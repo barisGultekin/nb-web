@@ -1,0 +1,12 @@
+@import "src/styles/mixins.scss";
+
+  .upcomingBranch {
+    @include vertical-stack($justify: space-between, $align: flex-start);
+
+    width: 100%;
+
+    .notifyMeForm-wrapper {
+      width: 100%;
+      max-width: 600px;
+    }
+  }

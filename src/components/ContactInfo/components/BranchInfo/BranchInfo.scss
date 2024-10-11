@@ -24,31 +24,4 @@
       max-height: 512px;
     }
   }
-
-  .branchInfo-wrapper {
-    @include vertical-stack($align: flex-start, $justify: space-between);
-
-    padding-top: $space-3;
-
-    .branchInfo {
-      @include vertical-stack($align: flex-start);
-      gap: $space;
-    }
-
-    .address,
-    .phone {
-      @include horizontal-stack($justify: flex-start);
-    }
-  }
-
-  .upcomingBranch {
-    @include vertical-stack($justify: space-between, $align: flex-start);
-
-    width: 100%;
-
-    .notifyMeForm-wrapper {
-      width: 100%;
-      max-width: 600px;
-    }
-  }
 }
