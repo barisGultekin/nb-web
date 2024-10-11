@@ -26,7 +26,7 @@ function Teachers() {
   const filteredTeachers = selectedBranch
     ? teachers.filter(
         (teacher) =>
-          teacher.branch.toLowerCase() === selectedBranch.toLowerCase()
+          teacher.branch.toLowerCase() === selectedBranch.toLowerCase(),
       )
     : teachers;
 
@@ -59,7 +59,7 @@ function Teachers() {
           onFilterClick={handleFilterClick}
           onAllFiltersClick={handleAllFiltersClick}
           filterLabelPrefix="courses"
-                    showAllSelector={true}
+          showAllSelector={true}
         />
       </div>
 

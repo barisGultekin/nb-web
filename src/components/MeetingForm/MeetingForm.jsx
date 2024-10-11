@@ -8,6 +8,7 @@ import LocationSelector from "./components/LocationSelector/LocationSelector";
 import DateTimePicker from "../DateTimePicker/DateTimePicker.jsx";
 import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
 import ReviewStep from "./components/ReviewStep/ReviewStep";
+import FormSubmitSuccessMessage from "src/components/ui/FormSubmitSuccessMessage/FormSubmitSuccessMessage.jsx";
 
 import Button from "../ui/Button/Button";
 import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
@@ -131,30 +132,7 @@ const MeetingForm = () => {
   // SUCCESS MESSAGE
   if (formSubmitted) {
     return (
-      <div className="meeting-form success-message">
-        <div className="header">
-          <h1>
-            {isNotifyForm
-              ? "You’ve been added to our notification list!"
-              : "Your meeting is booked!"}
-          </h1>
-          <p>
-            {isNotifyForm
-              ? "We’ll notify you as soon as the branch opens. Thank you for your interest!"
-              : "Your meeting has been successfully booked. We’ll see you soon!"}
-          </p>
-        </div>
-        <div className="success-img-wrapper">
-          <img src="assets/mock/uiPics/approval.png" alt="Approved" />
-        </div>
-        <div className="button-bar">
-          <Button
-            onClick={resetForm}
-            text="Start a New Request"
-            variant={BUTTON_PROPS.VARIANT.PRIMARY}
-          />
-        </div>
-      </div>
+        <FormSubmitSuccessMessage isNotifyMe={isNotifyForm} buttonOnClick={resetForm} />
     );
   }
 
