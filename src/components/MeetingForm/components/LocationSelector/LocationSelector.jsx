@@ -3,6 +3,7 @@ import "./LocationSelector.scss";
 
 import SelectInput from "../../../ui/SelectInput/SelectInput";
 import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
+import InfoBox from "src/components/ui/InfoBox/InfoBox.jsx";
 
 const LocationSelector = ({
     mockData,
@@ -13,6 +14,11 @@ const LocationSelector = ({
     handleContactInfoChange,
     formErrors,
 }) => {
+    const INFOBOX_TITLE = "Coming Soon!";
+    const INFOBOX_TEXT =
+        `Our ${location} branch is not open yet.` +
+        ` Please leave your contact information to be notified when it opens!`;
+
     return (
         <div className="location step">
             <div className="location-selector">
@@ -29,13 +35,7 @@ const LocationSelector = ({
                     placeholder="Choose a location"
                 />
                 {branchData && !branchData.open && (
-                    <div className="info-box">
-                        <h2>Coming Soon!</h2>
-                        <p>
-                            {location} branch is not open yet. Please leave your information
-                            to be notified when it opens!
-                        </p>
-                    </div>
+                    <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />
                 )}
             </div>
 
