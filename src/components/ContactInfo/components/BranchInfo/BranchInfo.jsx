@@ -4,26 +4,13 @@ import "./BranchInfo.scss";
 
 import InfoBox from "src/components/ui/InfoBox/InfoBox.jsx";
 import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
-import FilterPanel from "src/components/FilterPanel/FilterPanel.jsx";
 import Button from "src/components/ui/Button/Button.jsx";
+import BranchSelector from "./components/BranchSelector.jsx";
 
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 import { branches } from "../../mockData.js";
 
-const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
-  const filterNames = branches.map((branch) => branch.name);
-
-  return (
-    <div className="branchSelector">
-      <FilterPanel
-        filters={filterNames} buttonIcon={ICONS.LOCATION}
-        onFilterClick={handleFilterClick}
-        selectedFilter={selectedBranch?.name?.toLowerCase() || ""}
-      />
-    </div>
-  );
-};
 
 const ActiveBranch = ({ branch }) => {
   return (
