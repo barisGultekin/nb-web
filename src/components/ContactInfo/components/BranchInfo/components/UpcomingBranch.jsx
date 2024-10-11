@@ -65,10 +65,12 @@ const UpcomingBranch = ({ branch }) => {
     return (
         <div className="upcomingBranch">
             {isFormSubmitted ? (
-                <FormSubmitSuccessMessage
-                    isNotifyMe={true}
-                    buttonOnClick={handleResetForm}
-                />
+                <div className="successMessage-wrapper">
+                    <FormSubmitSuccessMessage
+                        isNotifyMe={true}
+                        buttonOnClick={handleResetForm}
+                    />
+                </div>
             ) : (
                 <>
                     <InfoBox title={INFOBOX_TITLE} text={INFOBOX_TEXT} />

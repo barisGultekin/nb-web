@@ -1,12 +1,31 @@
 @import "src/styles/mixins.scss";
 
-  .upcomingBranch {
-    @include vertical-stack($justify: space-between, $align: flex-start);
+.upcomingBranch {
+  @include vertical-stack($justify: space-between, $align: flex-start);
 
+  width: 100%;
+
+  .notifyMeForm-wrapper {
     width: 100%;
+    max-width: 600px;
+  }
 
-    .notifyMeForm-wrapper {
-      width: 100%;
-      max-width: 600px;
+  .successMessage-wrapper {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: stretch;
+
+    .success-message {
+      background-color: transparent;
+      box-shadow: none;
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    img {
+      max-width: 320px;
     }
   }
+}
