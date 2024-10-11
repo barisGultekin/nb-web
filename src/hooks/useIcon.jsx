@@ -13,6 +13,10 @@ import {
     FaRegClock,
     FaUser,
     FaPhone,
+    FaRegEnvelope,
+    FaInstagram,
+    FaLinkedinIn,
+    FaTiktok,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
@@ -23,9 +27,9 @@ import { IoMenu } from "react-icons/io5";
 const iconMap = {
     search: <FaSearch />,
     email: <FaEnvelope />,
+    email_outlined: <FaRegEnvelope />,
     password: <FaLock />,
-    math: <TbMath />,
-    biology: <FaLeaf />,
+    math: <TbMath />, biology: <FaLeaf />,
     chemistry: <FaFlask />,
     physics: <FaAtom />,
     list: <FaListUl />,
@@ -35,6 +39,9 @@ const iconMap = {
     user: <FaUser />,
     phone: <FaPhone />,
     language: <MdLanguage />,
+    instagram: <FaInstagram />,
+    linkedin: <FaLinkedinIn />,
+    tiktok: <FaTiktok />,
     menu: <IoMenu />,
     default: <FaUnsplash />, // Fallback icon
 };
@@ -42,6 +49,7 @@ const iconMap = {
 const ICONS = {
     SEARCH: "search",
     EMAIL: "email",
+    EMAIL_OUTLINED: "email_outlined",
     PASSWORD: "password",
     MATH: "math",
     BIOLOGY: "biology",
@@ -54,6 +62,9 @@ const ICONS = {
     USER: "user",
     PHONE: "phone",
     LANGUAGE: "language",
+    INSTAGRAM: "instagram",
+    LINKEDIN: "linkedin",
+    TIKTOK: "tiktok",
     MENU: "menu",
     DEFAULT: "default",
 };

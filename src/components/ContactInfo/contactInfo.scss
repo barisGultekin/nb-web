@@ -1,0 +1,51 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.contactInfo {
+  width: 100%;
+  @include vertical-stack();
+
+  .icon {
+    font-size: $icon-xlarge;
+    color: $text-light;
+    @include flex-center();
+  }
+
+  .contactUs {
+    width: 100%;
+
+    @include horizontal-stack($justify: space-evenly);
+
+    padding: 0;
+    
+    img {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .contactInfo-wrapper {
+      @include vertical-stack($align: flex-start);
+
+      &p:first-child(1) {
+        margin-top: -16px;
+      }
+
+      .email {
+        @include horizontal-stack();
+      }
+
+      .socials {
+        @include horizontal-stack();
+      }
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      @include vertical-stack();
+
+      img {
+        display: none;
+      }
+    }
+  }
+
+}

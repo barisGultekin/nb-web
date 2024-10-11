@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import "./Home.scss";
 
 import Header from "./components/Header/Header";
@@ -11,18 +11,22 @@ import ContactInfo from "../../components/ContactInfo/ContactInfo.jsx";
 import Footer from "../../components/Footer/Footer";
 
 function Home() {
-  return (
-    <div className="home">
-      <Header />
-      <TeacherList />
-      <Highlights />
-      <MeetingForm />
-      <Support />
-      <Testimonals />
-      <ContactInfo />
-      <Footer />
-    </div>
-  );
+    const meetingFormRef = useRef(null);
+
+    const scrollToMeetingForm = () => meetingFormRef.current.scrollIntoView();
+
+    return (
+        <div className="home">
+            <Header />
+            <TeacherList />
+            <Highlights />
+            <MeetingForm refProp={meetingFormRef} />
+            <Support />
+            <Testimonals />
+            <ContactInfo scrollToMeetingForm={scrollToMeetingForm} />
+            <Footer />
+        </div>
+    );
 }
 
 export default Home;

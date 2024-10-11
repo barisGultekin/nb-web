@@ -1,0 +1,22 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.success-message {
+  @include vertical-stack($align: flex-start, $justify: space-between);
+
+  .success-img-wrapper {
+    width: 100%;
+
+    @include flex-center;
+
+    img {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      min-width: none;
+      max-width: 100%;
+    }
+  }
+}
