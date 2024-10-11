@@ -8,7 +8,7 @@ import UpcomingBranch from "./components/UpcomingBranch.jsx";
 
 import { branches } from "../../mockData.js";
 
-const BranchInfo = () => {
+const BranchInfo = ({ scrollToMeetingForm }) => {
     const [selectedBranch, setSelectedBranch] = useState(branches[0]);
 
     const handleFilterClick = (filter) => {
@@ -22,7 +22,10 @@ const BranchInfo = () => {
                 handleFilterClick={handleFilterClick}
             />
             {selectedBranch.active ? (
-                <ActiveBranch branch={selectedBranch} />
+                <ActiveBranch
+                    branch={selectedBranch}
+                    scrollToMeetingForm={scrollToMeetingForm}
+                />
             ) : (
                 <UpcomingBranch branch={selectedBranch} />
             )}

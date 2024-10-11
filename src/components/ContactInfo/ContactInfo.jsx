@@ -6,7 +6,7 @@ import BranchInfo from "src/components/ContactInfo/components/BranchInfo/BranchI
 // TODO: Language support
 
 
-const ContactInfo = () => {
+const ContactInfo = ({ scrollToMeetingForm }) => {
   return (
     <div className="contactInfo">
       <div className="contactUs">
@@ -25,7 +25,7 @@ const ContactInfo = () => {
           </div>
         </div>
       </div>
-      <BranchInfo />
+      <BranchInfo scrollToMeetingForm={scrollToMeetingForm}/>
     </div>
   );
 };
