@@ -1,17 +1,17 @@
 // Colors
-$primary: #00476E;
-$primary-bg: #00476E10;
-$primary-highlight: #00476E80;
+$primary: #0C7FBE;
+$primary-bg: #0C7FBE10;
+$primary-highlight: #0C7FBE80;
 
-$accent: #1491D5;
-$accent-bg: rgba(20, 145, 213, .2);
-$accent-highlight: rgba(20, 145, 213, .5);
+$accent: #2A8B69;
+$accent-bg: #2A8B6910;
+$accent-highlight: #2A8B6950;
 
 $error: #c7422b;
 $error-bg: #c7422b20;
 
 $text-light: #516264;
-$text-dark: #3C3C3C;
+$text-dark: #364243;
 $text-inactive: #B1B1B1;
 
 $gray: #6F6F6F;
@@ -22,6 +22,7 @@ $stroke: #B1B1B1;
 $border: 1px solid $stroke;
 
 $white: #FFFFFF;
+$background: #fafaff;
 
 // Not sure if this is neccesary.
 // If we only use the $course-colors => color: map-get($course-colors, "math");
@@ -35,7 +36,7 @@ $waiting: yellow;
 $denied: red;
 
 // Shadow
-$shadow: rgba(0, 0, 0, 0.05) 0px 5px 15px 0px;
+$shadow: rgba(0, 0, 64, 0.05) 0px 5px 15px 0px;
 
 // Breakpoints
 $breakpoint-sm: 485px;

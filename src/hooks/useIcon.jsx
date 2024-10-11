@@ -17,6 +17,7 @@ import {
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
 import { MdLanguage } from "react-icons/md";
+import { IoMenu } from "react-icons/io5";
 
 
 const iconMap = {
@@ -34,6 +35,7 @@ const iconMap = {
     user: <FaUser />,
     phone: <FaPhone />,
     language: <MdLanguage />,
+    menu: <IoMenu />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -52,6 +54,7 @@ const ICONS = {
     USER: "user",
     PHONE: "phone",
     LANGUAGE: "language",
+    MENU: "menu",
     DEFAULT: "default",
 };
 

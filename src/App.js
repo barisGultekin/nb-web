@@ -21,8 +21,8 @@ import Navbar from "./components/Navbar/Navbar";
 export function App() {
   return (
     <Router>
+      <Navbar />
       <div className="app">
-        <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
 
