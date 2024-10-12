@@ -4,6 +4,8 @@ import "./Header.scss";
 import Button from "src/components/ui/Button/Button.jsx";
 import { BUTTON_PROPS } from "../../../../hooks/useNameMap";
 
+import ImageSlider from "./ImageSlider/ImageSlider";
+
 // TODO: Add language support and content
 
 const Header = () => {
@@ -26,7 +28,7 @@ const Header = () => {
       </div>
       <div className="header-gallery">
         <div className="carousel">
-          <img src="assets/mock/introPics/clasroom.jpg" alt="illustration" />
+          <ImageSlider />
         </div>
         <div className="content">
           <h1>Explore our space</h1>
