@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import "./Gallery.scss";
 
-
 import Lightbox from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";
-
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/counter.css";
+
+import SkeletonLoader from "../../components/SkeletonLoader/SkeletonLoader";
 
 import { gallery } from "./galleryData";
 
@@ -40,6 +40,7 @@ function Gallery() {
       <div className="images-list">
         {gallery.map((image, index) => (
           <div key={index} className="gallery-image">
+            {loadingImages[index] && <SkeletonLoader />}
             <img
               src={image.src}
               alt={image.data}
