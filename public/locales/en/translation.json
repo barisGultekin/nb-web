@@ -12,6 +12,7 @@
     },
     "navbar": {
         "home": "Home",
+        "gallery": "Gallery",
         "courses": "Courses",
         "teachers": "Teachers",
         "contact": "Contact",

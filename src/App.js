@@ -6,6 +6,7 @@ import './i18n';
 import './styles/App.scss';
 
 import Home from "./pages/Home/Home";
+import Gallery from './pages/Gallery/Gallery';
 import Teachers from "./pages/Teachers/Teachers";
 import Courses from "./pages/Courses/Courses";
 import About from "./pages/About/About";
@@ -25,6 +26,7 @@ export function App() {
       <div className="app">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/gallery" element={<Gallery />} />
 
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/teachers/:selectedBranch" element={<Teachers />} />
