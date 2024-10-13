@@ -17,7 +17,7 @@
     @include horizontal-stack($justify: space-evenly);
 
     padding: 0;
-    
+
     img {
       width: 100%;
       max-width: 440px;
@@ -38,8 +38,12 @@
         @include horizontal-stack();
       }
     }
+  }
 
-    @media (max-width: $breakpoint-sm) {
+  @media (max-width: $breakpoint-sm) {
+    gap: $space;
+
+    .contactUs {
       @include vertical-stack();
 
       img {
@@ -47,5 +51,4 @@
       }
     }
   }
-
 }

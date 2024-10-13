@@ -31,6 +31,7 @@
     }
 
     .filter-icon {
+      @include flex-center();
       font-size: $icon-large;
 
       &.math {
@@ -53,28 +54,65 @@
 
   .selectedFilter {
     display: none;
+
+    padding: calc($space + $space-half);
+
+    .selectedFilter-chevron {
+      @include flex-center();
+    }
   }
 
   @media (max-width: $breakpoint-sm) {
-    .selectedFilter {
-      @include horizontal-stack($justify: space-between);
+    position: relative;
 
+    .selectedFilter {
+      display: block;
       transition: none;
+
+      .selectedFilter-wrapper {
+        @include horizontal-stack($justify: space-between);
+        @include border-radius($radius: $radius-small);
+      }
 
       &:hover {
         transform: none;
       }
 
-      .selectedFilter-wrapper {
-        @include horizontal-stack($justify: flex-start);
+      &.filters-active {
+        @include border-radius($radius: 0, $corners: bottom);
+
+        background-color: $white;
+        box-shadow: $shadow;
+        padding: $space-half;
+
+        .selectedFilter-wrapper {
+          background-color: $gray-bg;
+          padding: $space;
+        }
+      }
+
+      .selectedFilter-context {
+        @include horizontal-stack();
       }
     }
 
     .filters {
       display: none;
 
+      @include border-radius($corners: bottom);
+      box-shadow: $shadow;
+
+      position: absolute;
+      z-index: 199;
+      width: 100%;
+
       &.active {
         display: block;
+        background-color: $white;
+        padding: 8px;
+
+        max-height: 238px;
+        overflow-y: scroll;
       }
     }
   }

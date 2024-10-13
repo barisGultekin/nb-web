@@ -10,6 +10,7 @@ const SelectedFilter = ({
     selectedFilter,
     filterLabelPrefix,
     buttonIcon,
+    isFiltersOpen,
     t,
 }) => {
     const icon = buttonIcon
@@ -20,21 +21,21 @@ const SelectedFilter = ({
 
     return (
         <div
-            className="filter-button selectedFilter active"
+            className={`filter-button selectedFilter active ${isFiltersOpen ? "filters-active" : ""}`}
             onClick={handleToggle}
         >
             <div className="selectedFilter-wrapper">
-                <div className={`filter-icon ${selectedFilter}`}>
-                    {icon}
+                <div className="selectedFilter-context">
+                    <div className={`filter-icon ${selectedFilter}`}>{icon}</div>
+                    <div className="filter-text">
+                        {t(
+                            `${filterLabelPrefix ? filterLabelPrefix + "." : ""}${selectedFilter || "viewAll"}`,
+                        )}
+                    </div>
                 </div>
-                <div className="filter-text">
-                    {t(
-                        `${filterLabelPrefix ? filterLabelPrefix + "." : ""}${selectedFilter || "viewAll"}`,
-                    )}
+                <div className="selectedFilter-chevron">
+                    {useIcon(ICONS.CHEVRON_DOWN)}
                 </div>
-            </div>
-            <div className="selectedFilter-chevron">
-                {useIcon(ICONS.CHEVRON_DOWN)}
             </div>
         </div>
     );
@@ -112,6 +113,7 @@ const FilterPanel = ({
                 selectedFilter={selectedFilter}
                 filterLabelPrefix={filterLabelPrefix}
                 buttonIcon={buttonIcon}
+                isFiltersOpen={isFiltersOpen}
                 t={t}
             />
             <div className={`filters ${isFiltersOpen ? "active" : ""}`}>
