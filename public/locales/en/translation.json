@@ -5,6 +5,7 @@
         "viewAll": "All Courses"
     },
     "courses": {
+        "viewAll": "All Courses",
         "math": "Math",
         "biology": "Biology",
         "physics": "Physics",

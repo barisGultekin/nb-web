@@ -6,17 +6,11 @@
   width: 100%;
   color: $text-light;
 
-  @include vertical-stack(
-    $align: flex-start,
-    $justify: flex-start,
-    $gap: $space-half
-  );
-
-  @include vertical-stack(
-    $align: flex-start,
-    $justify: flex-start,
-    $gap: $space-half
-  );
+  .filters {
+    @include vertical-stack($align: flex-start,
+      $justify: flex-start,
+      $gap: $space-half );
+  }
 
   .filter-button {
     width: 100%;
@@ -29,7 +23,7 @@
     transition: transform ease-in-out 0.3s;
 
     &:hover {
-        transform: translateX(4px);
+      transform: translateX(4px);
     }
 
     &.active {
@@ -38,6 +32,7 @@
 
     .filter-icon {
       font-size: $icon-large;
+
       &.math {
         color: get-color-text($course-colors, "math");
       }
@@ -52,6 +47,34 @@
 
       &.chemistry {
         color: get-color-text($course-colors, "chemistry");
+      }
+    }
+  }
+
+  .selectedFilter {
+    display: none;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    .selectedFilter {
+      @include horizontal-stack($justify: space-between);
+
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+
+      .selectedFilter-wrapper {
+        @include horizontal-stack($justify: flex-start);
+      }
+    }
+
+    .filters {
+      display: none;
+
+      &.active {
+        display: block;
       }
     }
   }

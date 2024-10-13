@@ -1,0 +1,7 @@
+@import "src/styles/variables.scss";
+
+.branchSelector {
+  @media (max-width: $breakpoint-sm) {
+    width: 100%;
+  }
+}
