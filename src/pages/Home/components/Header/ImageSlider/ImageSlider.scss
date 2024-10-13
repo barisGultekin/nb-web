@@ -15,6 +15,9 @@
     height: 100%;
     object-fit: cover;
 
+    flex-grow: 0;
+    flex-shrink: 0;
+
     transition: translate 0.3s ease-in-out;
   }
 
@@ -38,38 +41,41 @@
     height: 100%;
 
     padding: $space;
-    
+
+    @media (max-width: $breakpoint-sm) {
+        padding: $space-half;
+    }
 
     button {
-        all: unset;
+      all: unset;
 
-        @include flex-center;
+      @include flex-center;
 
-        background-color: #00000060;
-        color: #fff;
-        
-        width: 2em;
-        height: 2em;
-        border-radius: 8px;
+      background-color: #00000060;
+      color: #fff;
 
-        &:hover {
-            background-color: #00000090;
-            cursor: pointer;
-        }
+      width: 2em;
+      height: 2em;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #00000090;
+        cursor: pointer;
+      }
     }
 
     .indicators {
-        height: 100%;
-        @include horizontal-stack($align: flex-end, $gap: $space-half);
+      height: 100%;
+      @include horizontal-stack($align: flex-end, $gap: $space-half);
 
-        button {
-            height: .8em;
-            width: .8em;
+      button {
+        height: 0.8em;
+        width: 0.8em;
 
-            &.active {
-                background-color: #000;
-            }
+        &.active {
+          background-color: #000;
         }
+      }
     }
   }
 }
