@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./ImageSlider.scss";
 
 import { useIcon, ICONS } from "../../../../../hooks/useIcon";
@@ -26,6 +26,14 @@ const ImageSlider = () => {
       setImageIndex(imageIndex - 1);
     }
   };
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      handleNextImage();
+    }, 3000);
+
+    return () => clearInterval(intervalId);
+  }, [imageIndex]);
 
   return (
     <div className="image-slider">
