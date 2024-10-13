@@ -3,7 +3,7 @@
 
 .contactInfo {
   width: 100%;
-  @include vertical-stack();
+  @include vertical-stack($gap: 0);
 
   .icon {
     font-size: $icon-xlarge;
