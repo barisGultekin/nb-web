@@ -13,28 +13,51 @@ const ImageSlider = () => {
   // BUTTON HANDLERS
   const handleNextImage = () => {
     if (imageIndex === carouselImages.length - 1) {
-        setImageIndex(0);
+      setImageIndex(0);
+    } else {
+      setImageIndex(imageIndex + 1);
     }
-    else {
-        setImageIndex(imageIndex + 1);
-    }
-  }
+  };
 
   const handlePrevImage = () => {
     if (imageIndex === 0) {
-        setImageIndex(carouselImages.length - 1);
+      setImageIndex(carouselImages.length - 1);
+    } else {
+      setImageIndex(imageIndex - 1);
     }
-    else {
-        setImageIndex(imageIndex - 1);
-    }
-  }
+  };
 
   return (
     <div className="image-slider">
-      <img src={carouselImages[imageIndex].src} alt="illustration" />
+      <div className="slides">
+        {carouselImages.map((img) => (
+          <img
+            key={img.src}
+            src={img.src}
+            style={{ translate: `${-100 * imageIndex}%` }}
+            alt={img.title}
+          />
+        ))}
+      </div>
       <div className="buttons">
-        <button onClick={handlePrevImage}>{useIcon(ICONS.CHEVRON_LEFT)}</button>
-        <button onClick={handleNextImage}>{useIcon(ICONS.CHEVRON_RIGHT)}</button>
+        <button onClick={handlePrevImage} aria-label="View Previous Image">
+          {useIcon(ICONS.CHEVRON_LEFT)}
+        </button>
+        <div className="indicators">
+          {carouselImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => {
+                setImageIndex(index);
+              }}
+              className={index === imageIndex ? "active" : ""}
+              aria-label={`Go to Image: ${index + 1}`}
+            ></button>
+          ))}
+        </div>
+        <button onClick={handleNextImage} aria-label="View Next Image">
+          {useIcon(ICONS.CHEVRON_RIGHT)}
+        </button>
       </div>
     </div>
   );

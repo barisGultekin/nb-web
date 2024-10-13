@@ -14,6 +14,16 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    transition: translate 0.3s ease-in-out;
+  }
+
+  .slides {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    display: flex;
   }
 
   .buttons {
@@ -45,6 +55,20 @@
         &:hover {
             background-color: #00000090;
             cursor: pointer;
+        }
+    }
+
+    .indicators {
+        height: 100%;
+        @include horizontal-stack($align: flex-end, $gap: $space-half);
+
+        button {
+            height: .8em;
+            width: .8em;
+
+            &.active {
+                background-color: #000;
+            }
         }
     }
   }
