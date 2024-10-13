@@ -17,6 +17,8 @@ import {
     FaInstagram,
     FaLinkedinIn,
     FaTiktok,
+    FaChevronLeft,
+    FaChevronRight,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
@@ -43,6 +45,8 @@ const iconMap = {
     linkedin: <FaLinkedinIn />,
     tiktok: <FaTiktok />,
     menu: <IoMenu />,
+    chevronLeft: <FaChevronLeft />,
+    chevronRight: <FaChevronRight />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -66,6 +70,8 @@ const ICONS = {
     LINKEDIN: "linkedin",
     TIKTOK: "tiktok",
     MENU: "menu",
+    CHEVRON_LEFT: "chevronLeft",
+    CHEVRON_RIGHT: "chevronRight",
     DEFAULT: "default",
 };
 
