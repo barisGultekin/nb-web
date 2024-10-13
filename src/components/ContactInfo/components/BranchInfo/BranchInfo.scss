@@ -6,7 +6,7 @@
   @include horizontal-stack($align: stretch, $justify: flex-start);
 
   padding: $space-2 $space;
-  // gap: $space-2;
+  gap: $space-2;
   background-color: $white;
   width: 100%;
   box-shadow: $shadow;
@@ -22,5 +22,12 @@
       width: 100%;
       max-height: 512px;
     }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    @include vertical-stack();
+
+    background-color: transparent;
+    box-shadow: none;
   }
 }

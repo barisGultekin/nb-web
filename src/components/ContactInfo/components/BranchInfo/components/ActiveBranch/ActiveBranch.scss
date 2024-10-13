@@ -9,10 +9,20 @@
   .branchInfo {
     @include vertical-stack($align: flex-start);
     gap: $space;
+    width: 100%;
   }
 
   .address,
   .phone {
     @include horizontal-stack($justify: flex-start);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    width: 100%;
+    padding-top: 0;
+
+    h1 {
+      display: none;
+    }
   }
 }
