@@ -43,13 +43,13 @@ const Testimonials = () => {
           alt="Google Rating: 4.9"
         />
       </div>
-      <div className="desktop-list">
+      <div className="stack-view">
         {testimonialData.map((person) => (
           <Testimonial key={person.id} person={person} />
         ))}
       </div>
 
-      <div className="mobile-list">
+      <div className="slide-view">
         <div className="slides" style={{ translate: `${-100 * personIndex}%` }}>
           {testimonialData.map((person) => (
             <Testimonial key={person.id} person={person} />

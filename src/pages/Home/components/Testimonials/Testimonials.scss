@@ -5,23 +5,23 @@
   @include vertical-stack($gap: $space-3);
   width: 100%;
 
-  .desktop-list {
+  .stack-view {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
     grid-template-rows: auto; /* Adjust height based on content */
     gap: $space;
   }
 
-  .mobile-list {
+  .slide-view {
     display: none;
   }
 
   @media (max-width: $breakpoint-lg) {
-    .desktop-list {
+    .stack-view {
       display: none;
     }
 
-    .mobile-list {
+    .slide-view {
       @include vertical-stack;
 
       width: 100%;
