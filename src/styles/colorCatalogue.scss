@@ -8,6 +8,12 @@ $course-colors: (
   "chemistry": $chemistry,
 );
 
+$level-colors: (
+  "elementary": $elementary,
+  "highschool": $highschool,
+  "university": $university,
+);
+
 $status-colors: (
   "waiting": $waiting,
   "approved": $approved,
@@ -18,6 +24,14 @@ $button-colors: (
   "primary": $primary,
   "accent": $accent,
 );
+
+@function get-color-bg-light($map, $key) {
+  @if map-has-key($map, $key) {
+    $color: map-get($map, $key);
+    @return rgba($color, 0.08); // 20% opacity background
+  }
+  @return $gray-bg; // fallback bg
+}
 
 @function get-color-bg($map, $key) {
   @if map-has-key($map, $key) {
