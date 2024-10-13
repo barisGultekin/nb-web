@@ -31,6 +31,7 @@
       .slides {
         display: flex;
         transition: translate 0.3s ease-in-out;
+        max-width: 100%;
       }
 
       .indicators {
