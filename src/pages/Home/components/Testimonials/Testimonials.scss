@@ -7,8 +7,8 @@
 
   .stack-view {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
-    grid-template-rows: auto; /* Adjust height based on content */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
     gap: $space;
   }
 
