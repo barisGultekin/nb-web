@@ -7,6 +7,7 @@ import './styles/App.scss';
 
 import Home from "./pages/Home/Home";
 import Gallery from './pages/Gallery/Gallery';
+import Support from './pages/Support/Support';
 import Teachers from "./pages/Teachers/Teachers";
 import Courses from "./pages/Courses/Courses"
 import About from "./pages/About/About";
@@ -26,6 +27,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/support" element={<Support />} />
 
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/teachers/:selectedBranch" element={<Teachers />} />
