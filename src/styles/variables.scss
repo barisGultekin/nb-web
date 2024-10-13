@@ -7,8 +7,8 @@ $accent: #2A8B69;
 $accent-bg: #2A8B6910;
 $accent-highlight: #2A8B6950;
 
-$error: #c7422b;
-$error-bg: #c7422b20;
+$error: #C7422B;
+$error-bg: #C7422B20;
 
 $text-light: #516264;
 $text-dark: #364243;
@@ -24,16 +24,21 @@ $border: 1px solid $stroke;
 $white: #FFFFFF;
 $background: #fafaff;
 
-// Not sure if this is neccesary.
-// If we only use the $course-colors => color: map-get($course-colors, "math");
+// COURSE
 $math: #FF6347;
 $biology: #EDB13A;
 $physics: #14BBD5;
 $chemistry: #25C0AE;
 
+// LEVEL
+$elementary: #76AD30;
+$highschool: #8C26E8;
+$university: #D91515;
+
+// STATUS
 $approved: green;
 $waiting: yellow;
-$denied: red;
+$denied: #C7422B;
 
 // Shadow
 $shadow: rgba(0, 0, 64, 0.05) 0px 5px 15px 0px;
