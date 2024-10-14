@@ -18,9 +18,9 @@ function Teachers() {
   const navigate = useNavigate();
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const toggleFilters = () => {
-    setFiltersOpen(!filtersOpen);
-  };
+  //const toggleFilters = () => {
+  //  setFiltersOpen(!filtersOpen);
+  //};
 
   // Filter teachers by branch if a branch is selected
   const filteredTeachers = selectedBranch
@@ -37,7 +37,7 @@ function Teachers() {
     } else {
       navigate(`/teachers/${branch.toLowerCase()}`);
     }
-    setFiltersOpen(!filtersOpen);
+    //setFiltersOpen(!filtersOpen);
   };
 
   // Reset filter to all items
@@ -48,11 +48,8 @@ function Teachers() {
 
   return (
     <div className="teachers-page">
-      <div className="filter-toggle" onClick={toggleFilters}>
-        - {selectedBranch}
-      </div>
 
-      <div className={`filter-section ${filtersOpen ? "open" : ""}`}>
+      <div className={`filter-section `}>
         <FilterPanel
           filters={availableCourses}
           selectedFilter={selectedBranch}

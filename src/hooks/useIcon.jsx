@@ -19,6 +19,7 @@ import {
     FaTiktok,
     FaChevronLeft,
     FaChevronRight,
+    FaChevronDown,
 } from "react-icons/fa6";
 import { TbMath } from "react-icons/tb";
 import { FaSearch } from "react-icons/fa";
@@ -47,6 +48,7 @@ const iconMap = {
     menu: <IoMenu />,
     chevronLeft: <FaChevronLeft />,
     chevronRight: <FaChevronRight />,
+    chevronDown: <FaChevronDown />,
     default: <FaUnsplash />, // Fallback icon
 };
 
@@ -72,6 +74,7 @@ const ICONS = {
     MENU: "menu",
     CHEVRON_LEFT: "chevronLeft",
     CHEVRON_RIGHT: "chevronRight",
+    CHEVRON_DOWN: "chevronDown",
     DEFAULT: "default",
 };
 

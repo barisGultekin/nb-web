@@ -5,6 +5,7 @@
         "viewAll": "All Courses"
     },
     "courses": {
+        "viewAll": "All Courses",
         "math": "Math",
         "biology": "Biology",
         "physics": "Physics",
@@ -48,5 +49,15 @@
             "email": "nachhilfeboshporus@gmail.com"
         },
         "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - All Right Reserved."
+    },
+    "branch": {
+        "bremen": "Bremen",
+        "berlin": "Berlin",
+        "hannover": "Hannover",
+        "cologne": "Cologne",
+        "paris": "Paris",
+        "antwerp": "Antwerp",
+        "istanbul": "Istanbul",
+        "johannesburg": "Johannesburg"
     }
 }

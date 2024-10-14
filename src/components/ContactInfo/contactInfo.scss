@@ -3,7 +3,7 @@
 
 .contactInfo {
   width: 100%;
-  @include vertical-stack();
+  @include vertical-stack($gap: 0);
 
   .icon {
     font-size: $icon-xlarge;
@@ -17,14 +17,18 @@
     @include horizontal-stack($justify: space-evenly);
 
     padding: 0;
-    
+
     img {
       width: 100%;
       max-width: 440px;
     }
 
     .contactInfo-wrapper {
-      @include vertical-stack($align: flex-start);
+      @include vertical-stack($align: flex-start, $gap: $space-2);
+
+      .contactInfo-description {
+        @include vertical-stack($align: flex-start, $gap: $space-half);
+      }
 
       &p:first-child(1) {
         margin-top: -16px;
@@ -38,14 +42,21 @@
         @include horizontal-stack();
       }
     }
+  }
 
-    @media (max-width: $breakpoint-sm) {
+  @media (max-width: $breakpoint-sm) {
+    gap: $space-2;
+
+    .contactUs {
       @include vertical-stack();
 
       img {
         display: none;
       }
+
+      .contactInfo-wrapper {
+        width: 100%;
+      }
     }
   }
-
 }
