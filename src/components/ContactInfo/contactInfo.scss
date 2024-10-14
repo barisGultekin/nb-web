@@ -24,7 +24,11 @@
     }
 
     .contactInfo-wrapper {
-      @include vertical-stack($align: flex-start);
+      @include vertical-stack($align: flex-start, $gap: $space-2);
+
+      .contactInfo-description {
+        @include vertical-stack($align: flex-start, $gap: $space-half);
+      }
 
       &p:first-child(1) {
         margin-top: -16px;
@@ -41,13 +45,17 @@
   }
 
   @media (max-width: $breakpoint-sm) {
-    gap: $space;
+    gap: $space-2;
 
     .contactUs {
       @include vertical-stack();
 
       img {
         display: none;
+      }
+
+      .contactInfo-wrapper {
+        width: 100%;
       }
     }
   }

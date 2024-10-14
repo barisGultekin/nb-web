@@ -19,7 +19,13 @@
 
   @media (max-width: $breakpoint-sm) {
     width: 100%;
-    padding-top: 0;
+    padding-top: $space-2;
+
+    gap: $space-2;
+
+    .branchInfo {
+      gap: $space-2;
+    }
 
     h1 {
       display: none;
