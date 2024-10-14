@@ -49,7 +49,7 @@ function Teachers() {
   return (
     <div className="teachers-page">
 
-      <div className={`filter-section `}>
+      <div className="filter-section">
         <FilterPanel
           filters={availableCourses}
           selectedFilter={selectedBranch}
