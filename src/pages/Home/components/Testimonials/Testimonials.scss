@@ -1,0 +1,57 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.testimonials {
+  @include vertical-stack($gap: $space-3);
+  width: 100%;
+
+  .stack-view {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: $space;
+  }
+
+  .slide-view {
+    display: none;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    .stack-view {
+      display: none;
+    }
+
+    .slide-view {
+      @include vertical-stack;
+
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+
+      .slides {
+        display: flex;
+        transition: translate 0.3s ease-in-out;
+        max-width: 100%;
+      }
+
+      .indicators {
+        width: 100%;
+        @include horizontal-stack($gap: $space-half);
+
+        button {
+          all: unset;
+
+          height: 1.2em;
+          width: 1.2em;
+          @include border-radius($radius: 0.6em);
+
+          background-color: $gray-bg;
+
+          &.active {
+            background-color: $gray;
+          }
+        }
+      }
+    }
+  }
+}
