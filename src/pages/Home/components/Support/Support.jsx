@@ -44,7 +44,7 @@ function Support() {
 
         <div className="card">
           <div className="content">
-            <h2>Bildung and Teilhaben (BuT)</h2>
+            <h2>Bremen Pass</h2>
             <p>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
               massa mi. Aliquam in hen drerit urna

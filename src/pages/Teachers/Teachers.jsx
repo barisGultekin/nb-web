@@ -48,9 +48,6 @@ function Teachers() {
 
   return (
     <div className="teachers-page">
-      {/*<div className="course-selector" onClick={toggleFilters}>
-        - {selectedBranch}
-      </div>*/}
 
       <div className={`filter-section `}>
         <FilterPanel

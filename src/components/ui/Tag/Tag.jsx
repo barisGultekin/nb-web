@@ -1,9 +1,9 @@
 import React from 'react';
 import './Tag.scss';
 
-const Tag = ({ text, course }) => {
+const Tag = ({ text, color }) => {
   return (
-    <div className={`tag ${course}`}>
+    <div className={`tag ${color}`}>
       {text}
     </div>
   );

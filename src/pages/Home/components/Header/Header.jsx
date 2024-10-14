@@ -13,7 +13,7 @@ const Header = () => {
     <div className="header">
       <div className="header-intro">
         <div className="content">
-          <h1>Success begins here</h1>
+          <h1>Path to Success Starts Here</h1>
           <p>
             Unlock your potential with our engaging after-school
             programs. From academic support to creative exploration, we provide

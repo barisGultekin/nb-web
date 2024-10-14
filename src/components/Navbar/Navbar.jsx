@@ -22,6 +22,7 @@ const Navbar = () => {
   const navItems = [
     { path: "/", label: t("navbar.home") },
     { path: "/gallery", label: t("navbar.gallery") },
+    { path: "/support", label: t("navbar.support") },
     { path: "/courses", label: t("navbar.courses") },
     { path: "/teachers", label: t("navbar.teachers") },
     { path: "/contact", label: t("navbar.contact") },

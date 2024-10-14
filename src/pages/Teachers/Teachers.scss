@@ -5,7 +5,7 @@
   display: flex;
   gap: $space-3;
 
-  .course-selector {
+  .filter-toggle {
     display: none;
 
     @media (max-width: $breakpoint-sm) {
