@@ -9,6 +9,7 @@
 
 @mixin horizontal-stack($justify: center, $align: center, $gap: $space) {
   display: flex;
+  flex-direction: row;
   justify-content: $justify;
   align-items: $align;
   gap: $gap;
