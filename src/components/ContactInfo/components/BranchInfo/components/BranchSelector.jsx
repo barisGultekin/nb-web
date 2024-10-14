@@ -17,6 +17,7 @@ const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
                 buttonIcon={ICONS.LOCATION}
                 onFilterClick={handleFilterClick}
                 selectedFilter={selectedBranch?.name?.toLowerCase() || ""}
+                filterLabelPrefix="branch"
             />
         </div>
     );
