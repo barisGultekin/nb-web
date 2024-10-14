@@ -8,7 +8,7 @@ import { branches } from "../../../mockData.js";
 import { ICONS } from "src/hooks/useIcon.jsx";
 
 const BranchSelector = ({ selectedBranch, handleFilterClick }) => {
-    const filterNames = branches.map((branch) => branch.name);
+    const filterNames = branches.map((branch) => branch.name.toLowerCase());
 
     return (
         <div className="branchSelector">

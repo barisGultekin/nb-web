@@ -12,7 +12,9 @@ const BranchInfo = ({ scrollToMeetingForm }) => {
     const [selectedBranch, setSelectedBranch] = useState(branches[0]);
 
     const handleFilterClick = (filter) => {
-        setSelectedBranch(branches.find((branch) => branch.name === filter));
+        setSelectedBranch(
+            branches.find((branch) => branch.name.toLowerCase() === filter),
+        );
     };
 
     return (
