@@ -15,12 +15,6 @@ function Courses() {
 
   const navigate = useNavigate();
 
-  const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const toggleFilters = () => {
-    setFiltersOpen(!filtersOpen);
-  };
-
   // Filter courses by branch if a branch is selected
   const filteredCourses = selectedBranch
     ? courseData.filter(
@@ -35,22 +29,16 @@ function Courses() {
     } else {
       navigate(`/courses/${branch.toLowerCase()}`);
     }
-    setFiltersOpen(!filtersOpen);
   };
 
   // Reset filter to all items
   const handleAllFiltersClick = () => {
     navigate("/courses");
-    setFiltersOpen(!filtersOpen);
   };
 
   return (
     <div className="courses-page">
-      <div className="filter-toggle" onClick={toggleFilters}>
-        - {selectedBranch}
-      </div>
-
-      <div className={`filter-section ${filtersOpen ? "open" : ""}`}>
+      <div className="filter-section">
         <FilterPanel
           filters={availableCourses}
           selectedFilter={selectedBranch}

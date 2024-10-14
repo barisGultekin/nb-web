@@ -5,13 +5,6 @@
   display: flex;
   gap: $space-3;
 
-  .filter-toggle {
-    display: none;
-    @media (max-width: $breakpoint-sm) {
-      display: block;
-    }
-  }
-
   .filter-section {
     min-width: 200px;
 
@@ -25,14 +18,8 @@
     gap: $space-2;
 
     .filter-section {
-      display: none;
-
       max-width: none;
       width: 100%;
-
-      &.open {
-        display: block;
-      }
     }
   }
 

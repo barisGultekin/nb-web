@@ -4,7 +4,7 @@
 
 .tag {
   display: inline-block;
-  padding: .6em 1.2em;
+  padding: .4em .8em;
   @include border-radius($radius-small);
   font-weight: 500;
   white-space: nowrap;
@@ -41,14 +41,14 @@
   }
 
   &.highschool {
-    border: 1px solid inline get-color-bg-light($level-colors, "elementary");
-    background-color: get-color-bg($level-colors, "highschool");
+    border: 1px solid get-color-bg($level-colors, "highschool");
+    background-color: get-color-bg-light($level-colors, "highschool");
     color: get-color-text($level-colors, "highschool");
   }
 
   &.university {
-    border: 1px solid inline get-color-bg-light($level-colors, "university");
-    background-color: get-color-bg($level-colors, "university");
+    border: 1px solid get-color-bg($level-colors, "university");
+    background-color: get-color-bg-light($level-colors, "university");
     color: get-color-text($level-colors, "university");
   }
 

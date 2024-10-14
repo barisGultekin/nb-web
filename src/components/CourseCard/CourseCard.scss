@@ -45,4 +45,10 @@
       @include vertical-stack($align: flex-start, $gap: $space-half);
     }
   }
+
+  @media (max-width: $breakpoint-sm) {
+    p {
+      display: none;
+    }
+  }
 }
