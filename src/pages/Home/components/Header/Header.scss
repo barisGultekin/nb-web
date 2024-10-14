@@ -39,6 +39,10 @@
         max-width: 480px;
         text-align: center;
       }
+
+      h1 {
+        text-align: center;
+      }
     }
   }
 
@@ -85,11 +89,11 @@
     }
 
     @media (max-width: $breakpoint-lg) {
-        @include horizontal-stack;
-        h1 {
-            display: none;
-        }
+      @include horizontal-stack;
+      h1 {
+        display: none;
       }
+    }
   }
 
   @media (max-width: $breakpoint-md) {

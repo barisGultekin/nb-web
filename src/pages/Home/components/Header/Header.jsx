@@ -16,9 +16,7 @@ const Header = () => {
           <h1>Path to Success Starts Here</h1>
           <p>
             Unlock your potential with our engaging after-school
-            programs. From academic support to creative exploration, we provide
-            the tools and guidance to help them thrive in a fun, supportive
-            environment. Success truly begins here!
+            programs. From academic support to creative exploration.
           </p>
           <Button text="Book a Meeting" />
         </div>
