@@ -31,12 +31,18 @@
     overflow-x: scroll;
 
     .teacher-card {
-      // Fix width to 232px
-      flex: 0 0 232px;
+      // Fix width to 232px if scroll behaviour is required
+      // flex: 0 0 232px;
 
-      // Disable hover animation
-      &:hover {
-        transform: none;
+      // Override mobile styles specifically for teacher-list
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($align: flex-start, $justify: flex-start);
+        max-width: unset;
+
+        img {
+          max-width: unset;
+          max-height: unset;
+        }
       }
     }
   }
