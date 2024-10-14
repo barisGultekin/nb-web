@@ -1,34 +1,42 @@
 @import "src/styles/variables.scss";
 @import "src/styles/mixins.scss";
 
-.branchInfo-wrapper {
-  @include vertical-stack($align: flex-start, $justify: space-between);
+.activeBranch {
+  @include horizontal-stack($align: stretch);
 
-  padding-top: $space-3;
+  .branchInfo-wrapper {
+    @include vertical-stack($align: flex-start, $justify: space-between);
 
-  .branchInfo {
-    @include vertical-stack($align: flex-start);
-    gap: $space;
-    width: 100%;
-  }
+    padding-top: $space-3;
 
-  .address,
-  .phone {
-    @include horizontal-stack($justify: flex-start);
+    .branchInfo {
+      @include vertical-stack($align: flex-start);
+      gap: $space;
+      width: 100%;
+    }
+
+    .address,
+    .phone {
+      @include horizontal-stack($justify: flex-start);
+    }
   }
 
   @media (max-width: $breakpoint-sm) {
-    width: 100%;
-    padding-top: $space-2;
+    @include vertical-stack();
 
-    gap: $space-2;
+    .branchInfo-wrapper {
+      width: 100%;
+      padding-top: $space-2;
 
-    .branchInfo {
       gap: $space-2;
-    }
 
-    h1 {
-      display: none;
+      .branchInfo {
+        gap: $space-2;
+      }
+
+      h1 {
+        display: none;
+      }
     }
   }
 }

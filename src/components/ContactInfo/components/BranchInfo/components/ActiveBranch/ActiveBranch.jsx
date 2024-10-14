@@ -9,7 +9,7 @@ import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 
 const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
     return (
-        <>
+        <div className="activeBranch">
             <div className="googleMaps">
                 <img
                     src="/assets/mock/contactUsPics/googleMapsSS.png"
@@ -34,7 +34,7 @@ const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
                     onClick={scrollToMeetingForm}
                 />
             </div>
-        </>
+        </div>
     );
 };
 

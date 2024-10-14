@@ -1,6 +1,66 @@
 @import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
 
 .branchSelector {
+  @media (max-width: $breakpoint-md) {
+    width: 100%;
+
+    .filter-panel {
+      position: relative;
+
+      .selectedFilter {
+        display: block;
+        transition: none;
+
+        .selectedFilter-wrapper {
+          @include horizontal-stack($justify: space-between);
+          @include border-radius($radius: $radius-small);
+        }
+
+        &:hover {
+          transform: none;
+        }
+
+        &.filters-active {
+          @include border-radius($radius: 0, $corners: bottom);
+
+          background-color: $white;
+          box-shadow: $shadow;
+          padding: $space-half;
+
+          .selectedFilter-wrapper {
+            background-color: $gray-bg;
+            padding: $space;
+          }
+        }
+
+        .selectedFilter-context {
+          @include horizontal-stack();
+        }
+      }
+
+      .filters {
+        display: none;
+
+        @include border-radius($corners: bottom);
+        box-shadow: $shadow;
+
+        position: absolute;
+        z-index: 199;
+        width: 100%;
+
+        &.active {
+          display: block;
+          background-color: $white;
+          padding: 8px;
+
+          max-height: 238px;
+          overflow-y: scroll;
+        }
+      }
+    }
+  }
+
   @media (max-width: $breakpoint-sm) {
     width: 100%;
   }
