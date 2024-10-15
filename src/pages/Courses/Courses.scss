@@ -8,6 +8,12 @@
   .filter-section {
     min-width: 200px;
 
+    position: sticky;
+    top: 120px;
+
+    background-color: $white;
+    height: 100%;
+
     @media (max-width: $breakpoint-md) {
       min-width: 160px;
     }
@@ -20,6 +26,10 @@
     .filter-section {
       max-width: none;
       width: 100%;
+
+      top: 90px;
+      box-shadow: $shadow;
+      z-index: 10;
     }
   }
 
