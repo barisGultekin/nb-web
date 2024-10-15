@@ -2,72 +2,78 @@
 @import "src/styles/mixins.scss";
 
 .footer {
-    @include vertical-stack();
+  @include vertical-stack();
 
-    .wrapper {
-        @include horizontal-stack($justify: space-between, $align: flex-start);
+  h2 {
+    color: $text-light;
+  }
 
-        width: 100%;
-        padding: 2em 0;
+  .wrapper {
+    @include horizontal-stack($justify: space-between, $align: flex-start);
 
-        .footnote {
-            @include vertical-stack($align: flex-start);
+    width: 100%;
+    padding: 2em 0;
 
-            gap: 1.5em;
-            width: 25%;
+    .footnote {
+      @include vertical-stack($align: flex-start, $justify: flex-start);
 
-            img {
-                width: 7.3em;
-            }
-        }
+      gap: 1.5em;
+      width: 25%;
 
-        .company {
-            @include vertical-stack($align: flex-start);
-
-            width: 20%;
-            gap: 1.5em;
-            .links {
-                @include vertical-stack($align: flex-start);
-                .footer-link {
-                    transition: transform ease-in-out 0.3s;
-                    &:hover {
-                        color: $primary-highlight;
-                        transform: translateX(4px);
-                    }
-                }
-            }
-        }
-
-        .getInTouch {
-            @include vertical-stack($align: flex-start);
-
-            width: 25%;
-            gap: 1.5em;
-
-            .content {
-                @include vertical-stack($align: flex-start);
-            }
-        }
-
-        @media (max-width: $breakpoint-md) {
-            @include vertical-stack($justify: center, $align: space-between);
-
-            gap: 2em;
-
-            .company,
-            .footnote,
-            .getInTouch {
-                width: 100%;
-            }
-        }
+      img {
+        max-width: 160px;
+      }
     }
 
-    .copyright {
-        padding: 2em 0;
+    .company {
+      @include vertical-stack($align: flex-start);
 
-        border-top: 2px solid $gray;
+      width: 20%;
+      gap: 1.5em;
+      .links {
+        @include vertical-stack($align: flex-start);
+        color: $text-light;
 
-        width: 100%;
-        text-align: center;
+        .footer-link {
+          transition: transform ease-in-out 0.3s;
+          &:hover {
+            color: $primary-highlight;
+            transform: translateX(4px);
+          }
+        }
+      }
     }
+
+    .getInTouch {
+      @include vertical-stack($align: flex-start);
+
+      width: 25%;
+      gap: 1.5em;
+
+      .content {
+        @include vertical-stack($align: flex-start);
+      }
+    }
+
+    @media (max-width: $breakpoint-md) {
+      @include vertical-stack($justify: center, $align: space-between);
+
+      gap: 2em;
+
+      .company,
+      .footnote,
+      .getInTouch {
+        width: 100%;
+      }
+    }
+  }
+
+  .copyright {
+    padding: 2em 0;
+
+    border-top: 1px solid $gray-light;
+
+    width: 100%;
+    text-align: center;
+  }
 }

@@ -16,7 +16,7 @@ const Footer = () => {
                     <p>{t(T.FOOTER.DESCRIPTION)}</p>
                 </div>
                 <div className="company">
-                    <h1>{t(T.FOOTER.COMPANY.TITLE)}</h1>
+                    <h2>{t(T.FOOTER.COMPANY.TITLE)}</h2>
                     <div className="links">
                         <NavLink to={"/"} className={"footer-link"}>
                             {t(T.FOOTER.COMPANY.HOME)}
@@ -33,7 +33,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="getInTouch">
-                    <h1>{t(T.FOOTER.GETINTOUCH.TITLE)}</h1>
+                    <h2>{t(T.FOOTER.GETINTOUCH.TITLE)}</h2>
                     <div className="content">
                         <p>{t(T.FOOTER.GETINTOUCH.ADDRESS)}</p>
                         <p>{t(T.FOOTER.GETINTOUCH.PHONE)}</p>

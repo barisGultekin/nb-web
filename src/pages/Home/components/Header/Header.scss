@@ -3,7 +3,7 @@
 
 .header {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.2fr 1fr 1fr;
   grid-template-rows: 1fr;
   grid-column-gap: $space-2;
 
@@ -20,13 +20,14 @@
 
 .header-intro {
   grid-area: 1 / 1 / 2 / 2;
+  min-width: 360px;
 
   background-color: $white;
   box-shadow: $shadow;
   @include border-radius;
   overflow: hidden;
 
-  @include vertical-stack($justify: space-between);
+  @include vertical-stack($gap: 0);
 
   .content {
     padding: $space-2;
@@ -84,13 +85,13 @@
     padding: $space-2;
     @include horizontal-stack($justify: space-between);
 
-    h1 {
+    h2 {
       text-wrap: nowrap;
     }
 
     @media (max-width: $breakpoint-lg) {
       @include horizontal-stack;
-      h1 {
+      h2 {
         display: none;
       }
     }

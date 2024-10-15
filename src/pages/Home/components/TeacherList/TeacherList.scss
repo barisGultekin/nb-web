@@ -4,7 +4,7 @@
 .teacher-list {
   width: 100%;
 
-  @include vertical-stack();
+  @include vertical-stack($align: flex-start, $justify: flex-start, $gap: $space-2);
 
   .header {
     width: 100%;

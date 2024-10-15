@@ -7,12 +7,22 @@
   .branchInfo-wrapper {
     @include vertical-stack($align: flex-start, $justify: space-between);
 
-    padding-top: $space-3;
+    padding: $space-2;
 
     .branchInfo {
       @include vertical-stack($align: flex-start);
       gap: $space;
       width: 100%;
+
+      h2 {
+        color: $text-light;
+
+        padding-bottom: $space;
+        margin-bottom: $space-half;
+
+        border-bottom: 1px solid $gray-light;
+        width: 100%;
+      }
     }
 
     .address,
@@ -26,6 +36,7 @@
 
     .branchInfo-wrapper {
       width: 100%;
+      padding: 0;
       padding-top: $space-2;
 
       gap: $space-2;

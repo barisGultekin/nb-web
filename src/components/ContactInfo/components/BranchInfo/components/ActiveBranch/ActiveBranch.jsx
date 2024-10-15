@@ -18,7 +18,7 @@ const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
             </div>
             <div className="branchInfo-wrapper">
                 <div className="branchInfo">
-                    <h1>{branch?.name}</h1>
+                    <h2>{branch?.name}</h2>
                     <div className="address">
                         <div className="icon">{useIcon(ICONS.LOCATION)}</div>
                         <p>{branch?.address}</p>

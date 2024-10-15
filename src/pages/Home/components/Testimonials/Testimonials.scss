@@ -5,6 +5,20 @@
   @include vertical-stack($gap: $space-3);
   width: 100%;
 
+  .rating-img {
+    width: 20%;
+    padding-bottom: $space-2;
+
+    img {
+      width: 100%;
+    }
+
+    @media (max-width: $breakpoint-md) {
+      width: 50%;
+      padding-bottom: 0;
+    }
+  }
+
   .stack-view {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

@@ -109,6 +109,11 @@ const Navbar = () => {
         <img src="/assets/logo.svg" alt="Logo" />
       </NavLink>
 
+      <div className="contact-banner">
+        {useIcon(ICONS.PHONE)}
+        <p>Make A Free Call (09.00 - 19.00): <b>+49 03214 93023</b></p>
+      </div>
+
       <div ref={menuRef} className="toolbar">
         <div className="buttons">
           <Button

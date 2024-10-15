@@ -29,7 +29,7 @@ const Header = () => {
           <ImageSlider />
         </div>
         <div className="content">
-          <h1>Explore our space</h1>
+          <h2>Explore our space</h2>
           <Button
             text="View Gallery"
             variant={BUTTON_PROPS.VARIANT.SECONDARY}

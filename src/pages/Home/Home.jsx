@@ -11,22 +11,26 @@ import ContactInfo from "../../components/ContactInfo/ContactInfo.jsx";
 import Footer from "../../components/Footer/Footer";
 
 function Home() {
-    const meetingFormRef = useRef(null);
+  const meetingFormRef = useRef(null);
 
-    const scrollToMeetingForm = () => meetingFormRef.current.scrollIntoView();
+  const scrollToMeetingForm = () =>
+    meetingFormRef.current.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
 
-    return (
-        <div className="home">
-            <Header />
-            <TeacherList />
-            <Highlights />
-            <MeetingForm refProp={meetingFormRef} />
-            <Support />
-            <Testimonals />
-            <ContactInfo scrollToMeetingForm={scrollToMeetingForm} />
-            <Footer />
-        </div>
-    );
+  return (
+    <div className="home">
+      <Header />
+      <TeacherList />
+      <Highlights />
+      <MeetingForm refProp={meetingFormRef} />
+      <Support />
+      <Testimonals />
+      <ContactInfo scrollToMeetingForm={scrollToMeetingForm} />
+      <Footer />
+    </div>
+  );
 }
 
 export default Home;

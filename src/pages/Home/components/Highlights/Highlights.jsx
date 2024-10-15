@@ -10,11 +10,12 @@ const Highlights = () => {
         <div className="content">
           <h2>Tailored Learning (Quality)</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hen drerit urna.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde cum
+            provident ad, inventore aperiam totam alias quaerat quos earum
+            cupiditate.
           </p>
         </div>
-        <div className="image">
+        <div className="image-lg">
           <img src="/assets/mock/highlightpics/students.png" alt="Students" />
         </div>
       </div>
@@ -23,12 +24,11 @@ const Highlights = () => {
         <div className="content">
           <h2>Free Practice Sessions</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hen drerit urna.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           </p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/tracking.png" alt="Students" />
+          <img src="/assets/mock/highlightpics/practice.png" alt="Practice" />
         </div>
       </div>
 
@@ -36,32 +36,33 @@ const Highlights = () => {
         <div className="content">
           <h2>Personalized Progress Tracking</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hen drerit urna.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           </p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/tracking.png" alt="Students" />
+          <img src="/assets/mock/highlightpics/tracking.png" alt="Tracking" />
         </div>
       </div>
 
       <div className="highlight-4 highlight-box">
-      <div className="content">
+        <div className="content">
           <h2>Consultancy For Life</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hen drerit urna.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           </p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/grad.png" alt="Students" />
+          <img src="/assets/mock/highlightpics/graduate.png" alt="Graduation" />
         </div>
       </div>
 
       <div className="highlight-5 highlight-box">
         <p>500+</p>
         <h3>Students brought to succes.</h3>
-        <img src="/assets/mock/highlightpics/logo-silhouette.png" alt="Students" />
+        <img
+          src="/assets/mock/highlightpics/silhouette.svg"
+          alt="Nachhilfe Bosphorus"
+        />
       </div>
     </div>
   );
