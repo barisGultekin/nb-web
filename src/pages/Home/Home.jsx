@@ -13,15 +13,20 @@ import Footer from "../../components/Footer/Footer";
 function Home() {
   const meetingFormRef = useRef(null);
 
-  const scrollToMeetingForm = () =>
-    meetingFormRef.current.scrollIntoView({
+  const scrollToMeetingForm = () => {
+    const offset = -120; // Adjust this value based on your navbar height
+    const elementPosition = meetingFormRef.current.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset + offset;
+
+    window.scrollTo({
+      top: offsetPosition,
       behavior: "smooth",
-      block: "start",
     });
+  };
 
   return (
     <div className="home">
-      <Header />
+      <Header scrollToMeetingForm={scrollToMeetingForm}/>
       <TeacherList />
       <Highlights />
       <MeetingForm refProp={meetingFormRef} />

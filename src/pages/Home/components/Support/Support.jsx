@@ -5,10 +5,13 @@ import "./Support.scss";
 import { useTranslation } from "react-i18next";
 import { T } from "../../../../hooks/useTranslationMap";
 
+import { useNavigate } from "react-router-dom";
+
 import Button from "../../../../components/ui/Button/Button";
 import { BUTTON_PROPS } from "../../../../hooks/useNameMap";
 
 function Support() {
+  const navigate = useNavigate();
   return (
     <div className="support">
       <div className="support-header">
@@ -25,6 +28,7 @@ function Support() {
           variant={BUTTON_PROPS.VARIANT.SECONDARY}
           type={BUTTON_PROPS.TYPE.TEXT}
           text="Check Eligibility"
+          onClick={() => {navigate('/support')}}
         />
       </div>
 
