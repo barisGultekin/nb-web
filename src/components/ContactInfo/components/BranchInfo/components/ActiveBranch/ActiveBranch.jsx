@@ -20,7 +20,7 @@ const GoogleMaps = () => {
                 setIsLoaded(true);
             }}
         >
-            <div className="googleMaps" style={{ height: "500px", width: "500px" }}>
+            <div className="googleMaps" >
                 {isLoaded && (
                     <Map
                         defaultZoom={13}

@@ -2,7 +2,8 @@
 @import "src/styles/mixins.scss";
 
 .activeBranch {
-  @include horizontal-stack($align: stretch);
+  @include horizontal-stack($align: stretch, $gap: $space-2);
+  width: 100%;
 
   .branchInfo-wrapper {
     @include vertical-stack($align: flex-start, $justify: space-between);
@@ -21,6 +22,13 @@
     }
   }
 
+  .googleMaps {
+    width: 100%;
+    height: auto;
+    @include border-radius();
+    overflow: hidden;
+  }
+
   @media (max-width: $breakpoint-sm) {
     @include vertical-stack();
 
@@ -37,6 +45,10 @@
       h1 {
         display: none;
       }
+    }
+
+    .googleMaps {
+      height: 240px;
     }
   }
 }
