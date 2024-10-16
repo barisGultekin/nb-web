@@ -11,11 +11,10 @@ import { APIProvider, Map } from "@vis.gl/react-google-maps";
 
 const GoogleMaps = () => {
     const [isLoaded, setIsLoaded] = useState(false);
-    const GOOGLE_MAPS_API_KEY = "lmaoyoureallythinkiwouldpushtherealapikey";
 
     return (
         <APIProvider
-            apiKey={GOOGLE_MAPS_API_KEY}
+            apiKey={process.env.GOOGLE_MAPS_API_KEY}
             onLoad={() => {
                 console.log("Maps API is loaded", google.maps);
                 setIsLoaded(true);
