@@ -1,11 +1,28 @@
 @import "src/styles/variables.scss";
 @import "src/styles/mixins.scss";
 
+.teacher-page {
+  @include vertical-stack($align: flex-start, $gap: $space-2);
+
+  .top-bar {
+    @include horizontal-stack($gap: .2em);
+    color: $primary;
+
+    transition: transform 0.3s ease-in-out;
+    &:hover {
+      transform: translateX(-2px);
+      cursor: pointer;
+    }
+  }
+}
+
 .teacher {
   @include horizontal-stack($align: flex-start, $gap: $space-2);
 
+  margin-bottom: $space-3;
+
   .pp {
-    width: fit-content;
+    width: 25%;
     img {
       width: 100%;
       @include border-radius;
@@ -74,6 +91,19 @@
           width: 100%;
           padding-top: $space-half;
         }
+      }
+    }
+
+    .related-teachers {
+      @include vertical-stack($align: flex-start);
+      width: 100%;
+
+      .related-teachers-list {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 1fr;
+        gap: $space;
       }
     }
   }

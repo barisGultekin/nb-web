@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
 
 import "./Teacher.scss";
-import { useParams, NavLink } from "react-router-dom";
+import { useParams, useNavigate, NavLink } from "react-router-dom";
 
 import DateTimePicker from "../../components/DateTimePicker/DateTimePicker";
+import TeacherCard from "../../components/TeacherCard/TeacherCard.jsx";
 
 import Button from "../../components/ui/Button/Button.jsx";
 import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+
+import { useIcon, ICONS } from "../../hooks/useIcon.jsx";
 
 import { teachers } from "../../mockData";
 
@@ -17,6 +20,8 @@ function Teacher() {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [availableHours, setAvailableHours] = useState([]);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const dateData = teacher.availableHours.find(
@@ -35,62 +40,81 @@ function Teacher() {
     }
   };
 
+  const relatedTeachers = teachers.filter(
+    (t) => t.branch === teacher.branch && t._id !== teacherID
+  );
+
   return (
-    <div className="teacher">
-      <div className="desktop-pic pp">
-        <img src={teacher.image} alt={teacherID} />
+    <div className="teacher-page">
+      <div className="top-bar" onClick={() => {navigate(-1)}}>
+        {useIcon(ICONS.CHEVRON_LEFT)}Back
       </div>
 
-      <div className="teacher-content">
-        <div className="teacher-header">
-          <div className="mobile-pic pp">
-            <img src={teacher.image} alt={teacherID} />
-          </div>
-          <div className="title">
-            <h1>{teacher.fullName}</h1>
-            <h3>{teacher.branch}</h3>
-          </div>
+      <div className="teacher">
+        <div className="desktop-pic pp">
+          <img src={teacher.image} alt={teacherID} />
         </div>
 
-        <div className="info">
-          <h4>About Lesson Booking</h4>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien
-            fringilla, mattis ligula consectetur, ultrices mauris. Maecenas
-            vitae mattis tellus.
-          </p>
-        </div>
+        <div className="teacher-content">
+          <div className="teacher-header">
+            <div className="mobile-pic pp">
+              <img src={teacher.image} alt={teacherID} />
+            </div>
+            <div className="title">
+              <h1>{teacher.fullName}</h1>
+              <h3>{teacher.branch}</h3>
+            </div>
+          </div>
 
-        <div className="lesson-picker-wrapper">
-          <h4>Slots</h4>
-          <DateTimePicker
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-            selectedTime={selectedTime}
-            setSelectedTime={setSelectedTime}
-            availableHours={availableHours} // Pass the dynamically updated available hours
-            availabilityData={teacher.availableHours} // Pass teacher's available hours
-            dateLabel="Select a Lesson Date"
-            timeLabel="Select a Lesson Time"
-          />
-          <div className="button-bar">
-            <Button
-              onClick={handleSubmit}
-              text="Book Lesson"
-              variant={BUTTON_PROPS.VARIANT.PRIMARY}
+          <div className="info">
+            <h4>About Lesson Booking</h4>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
+              massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien
+              fringilla, mattis ligula consectetur, ultrices mauris. Maecenas
+              vitae mattis tellus.
+            </p>
+          </div>
+
+          <div className="lesson-picker-wrapper">
+            <h4>Slots</h4>
+            <DateTimePicker
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              selectedTime={selectedTime}
+              setSelectedTime={setSelectedTime}
+              availableHours={availableHours}
+              availabilityData={teacher.availableHours}
+              dateLabel="Select a Lesson Date"
+              timeLabel="Select a Lesson Time"
             />
-            <div className="meeting-warning">
-              <h2>You need a Bosphorus account to make appointments.</h2>
-              <p>
-                Contact us to become a part of the Nachhilfe Bosphorus club.
-              </p>
-              <NavLink to="/contact" className="button-wrapper">
-                <Button
-                  text="Contact Us"
-                  variant={BUTTON_PROPS.VARIANT.PRIMARY}
-                />
-              </NavLink>
+            <div className="button-bar">
+              <Button
+                onClick={handleSubmit}
+                text="Book Lesson"
+                variant={BUTTON_PROPS.VARIANT.PRIMARY}
+              />
+              <div className="meeting-warning">
+                <h2>You need a Bosphorus account to make appointments.</h2>
+                <p>
+                  Contact us to become a part of the Nachhilfe Bosphorus club.
+                </p>
+                <NavLink to="/contact" className="button-wrapper">
+                  <Button
+                    text="Contact Us"
+                    variant={BUTTON_PROPS.VARIANT.PRIMARY}
+                  />
+                </NavLink>
+              </div>
+            </div>
+          </div>
+
+          <div className="related-teachers">
+            <h2>Related Teachers</h2>
+            <div className="related-teachers-list">
+              {relatedTeachers.map((relatedTeacher) => (
+                <TeacherCard teacher={relatedTeacher} />
+              ))}
             </div>
           </div>
         </div>
