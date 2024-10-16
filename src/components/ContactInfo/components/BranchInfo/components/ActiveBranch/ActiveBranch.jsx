@@ -11,6 +11,7 @@ import { APIProvider, Map } from "@vis.gl/react-google-maps";
 
 const GoogleMaps = () => {
     const [isLoaded, setIsLoaded] = useState(false);
+    const NHB_HQ_COORDIANTES = { lat: 53.0966578, lng: 8.7902718 };
 
     return (
         <APIProvider
@@ -20,19 +21,13 @@ const GoogleMaps = () => {
                 setIsLoaded(true);
             }}
         >
-            <div className="googleMaps" >
+            <div className="googleMaps">
                 {isLoaded && (
                     <Map
-                        defaultZoom={13}
-                        defaultCenter={{ lat: -33.860664, lng: 151.208138 }}
-                        onCameraChanged={(ev) =>
-                            console.log(
-                                "camera changed:",
-                                ev.detail.center,
-                                "zoom:",
-                                ev.detail.zoom,
-                            )
-                        }
+                        defaultZoom={15}
+                        defaultCenter={NHB_HQ_COORDIANTES}
+                        mapTypeControl={false}
+                        fullscreenControl={false}
                     ></Map>
                 )}
             </div>
