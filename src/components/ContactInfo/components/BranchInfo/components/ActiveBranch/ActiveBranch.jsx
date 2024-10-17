@@ -7,7 +7,7 @@ import Button from "src/components/ui/Button/Button.jsx";
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 
-import { APIProvider, Map } from "@vis.gl/react-google-maps";
+import { APIProvider, Map, AdvancedMarker } from "@vis.gl/react-google-maps";
 
 const GoogleMaps = () => {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -24,11 +24,17 @@ const GoogleMaps = () => {
             <div className="googleMaps">
                 {isLoaded && (
                     <Map
-                        defaultZoom={15}
+                        mapId={process.env.GOOGLE_MAPS_MAP_ID}
+                        defaultZoom={16}
                         defaultCenter={NHB_HQ_COORDIANTES}
                         mapTypeControl={false}
                         fullscreenControl={false}
-                    ></Map>
+                    >
+                        <AdvancedMarker
+                            position={NHB_HQ_COORDIANTES}
+                            title={"Nachhilfe Bosphorus"}
+                        ></AdvancedMarker>
+                    </Map>
                 )}
             </div>
         </APIProvider>
