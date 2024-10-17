@@ -11,19 +11,6 @@
   width: 100%;
   box-shadow: $shadow;
 
-  .googleMaps {
-    @include border-radius();
-    @include flex-center();
-
-    max-height: 512px;
-
-    img {
-      @include border-radius();
-      width: 100%;
-      max-height: 476px;
-    }
-  }
-
   @media (max-width: $breakpoint-md) {
     @include vertical-stack();
   }

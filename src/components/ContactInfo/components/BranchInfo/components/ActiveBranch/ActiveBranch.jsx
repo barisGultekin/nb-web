@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 
 import "./ActiveBranch.scss";
 
 import Button from "src/components/ui/Button/Button.jsx";
+import GoogleMaps from "src/components/ContactInfo/components/BranchInfo/components/ActiveBranch/GoogleMaps.jsx";
 
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
@@ -10,12 +11,7 @@ import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
     return (
         <div className="activeBranch">
-            <div className="googleMaps">
-                <img
-                    src="/assets/mock/contactUsPics/googleMapsSS.png"
-                    alt="googleMaps"
-                />
-            </div>
+            <GoogleMaps />
             <div className="branchInfo-wrapper">
                 <div className="branchInfo">
                     <h2>{branch?.name}</h2>

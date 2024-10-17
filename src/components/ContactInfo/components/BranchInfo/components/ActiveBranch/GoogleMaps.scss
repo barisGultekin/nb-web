@@ -1,0 +1,15 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.googleMaps {
+  width: 100%;
+  height: auto;
+  @include border-radius();
+  overflow: hidden;
+}
+
+@media (max-width: $breakpoint-sm) {
+  .googleMaps {
+    height: 240px;
+  }
+}
