@@ -22,13 +22,6 @@
     }
   }
 
-  .googleMaps {
-    width: 100%;
-    height: auto;
-    @include border-radius();
-    overflow: hidden;
-  }
-
   @media (max-width: $breakpoint-sm) {
     @include vertical-stack();
 
@@ -45,10 +38,6 @@
       h1 {
         display: none;
       }
-    }
-
-    .googleMaps {
-      height: 240px;
     }
   }
 }
