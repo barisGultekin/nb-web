@@ -2,7 +2,7 @@
 @import "src/styles/mixins.scss";
 
 .activeBranch {
-  @include horizontal-stack($align: stretch, $gap: $space-2);
+  @include horizontal-stack($align: stretch, $gap: 0);
   width: 100%;
 
   .branchInfo-wrapper {
