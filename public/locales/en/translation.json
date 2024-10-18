@@ -2,16 +2,15 @@
     "ui": {
         "login": "Login",
         "signup": "Sign Up",
-        "viewAll": "All Courses"
-    },
-    "courses": {
         "viewAll": "All Courses",
-        "math": "Math",
-        "biology": "Biology",
-        "physics": "Physics",
-        "chemistry": "Chemistry"
+        "back": "Back"
+    },
+    "warnings": {
+        "branchNotOpen": "",
+        "youNeedAccount": ""
     },
     "navbar": {
+        "callText": "",
         "home": "Home",
         "gallery": "Gallery",
         "support": "Support",
@@ -20,26 +19,13 @@
         "contact": "Contact",
         "about": "About"
     },
-    "home": {
-        "intro": {
-            "title": "Welcome to NB",
-            "description": "This is the intro section of the Home page."
-        }
-    },
-    "teachers": {
-        "branch": "Branch",
-        "degree": "Degree",
-        "about": "About",
-        "busy": "Busy",
-        "available": "Available"
-    },
     "footer": {
         "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hen drerit urna. Pellen tesque om amet sapien fringilla.",
         "company": {
             "title": "COMPANY",
             "home": "Home",
             "aboutUs": "About Us",
-            "delivery": "Delivery",
+            "terms": "Terms of Usage",
             "privacy": "Privacy Policy"
         },
         "getInTouch": {
@@ -49,6 +35,108 @@
             "email": "nachhilfeboshporus@gmail.com"
         },
         "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - All Right Reserved."
+    },
+    "home": {
+        "intro": {
+            "title": "Welcome to NB",
+            "description": "This is the intro section of the Home page.",
+            "ctaButton": "Book a Meeting",
+            "galleryTitle": "Explore our space",
+            "galleryButton": "View Gallery"
+        },
+        "teachersList": {
+            "title": "",
+            "description": "",
+            "teacherButton": ""
+        },
+        "highlights": {
+            "title-1": "",
+            "description-1": "",
+            "title-2": "",
+            "description-2": "",
+            "title-3": "",
+            "description-3": "",
+            "title-4": "",
+            "description-4": "",
+            "title-5": "",
+            "description-5": ""
+        },
+        "support": {
+            "title": "",
+            "description": "",
+            "checkButton": "",
+            "sectionTitle-1": "",
+            "sectionDescription-1": "",
+            "sectionTitle-2": "",
+            "sectionDescription-2": ""
+        },
+        "testimonials": {
+            "name-1": "",
+            "job-1": "",
+            "comment-1": "",
+            "name-2": "",
+            "job-2": "",
+            "comment-2": "",
+            "name-3": "",
+            "job-3": "",
+            "comment-3": ""
+        }
+    },
+    "meetingForm": {
+        "title": "",
+        "description": "",
+        "steps": {
+            "location": "",
+            "dateTime": "",
+            "contactInfo": "",
+            "confirm": ""
+        },
+        "buttons": {
+            "next-date": "",
+            "back-location": "",
+            "next-contact": "",
+            "back-date": "",
+            "next-review": "",
+            "approve": "",
+            "start-new": "",
+            "notify": ""
+        },
+        "selectLocation": "",
+        "selectDate": "",
+        "selectTime": "",
+        "yourBooking": "",
+        "successTitle": "",
+        "successDescription": ""
+    },
+    "contactForm": {
+        "label-firstName": "",
+        "placeholder-firstName": "",
+        "label-lastName": "",
+        "placeholder-lastName": "",
+        "label-phone": "",
+        "placeholder-phone": "",
+        "label-email": "",
+        "placeholder-email": ""
+    },
+    "support": {
+        "title": ""
+    },
+    "courses": {
+        "viewAll": "All Courses",
+        "math": "Math",
+        "biology": "Biology",
+        "physics": "Physics",
+        "chemistry": "Chemistry"
+    },
+    "levels": {
+        "elementary": "Elementary",
+        "highschool": "",
+        "university": ""
+    },
+    "teachers": {
+        "branch": "Branch",
+        "busy": "Busy",
+        "available": "Available"
     },
     "branch": {
         "bremen": "Bremen",
