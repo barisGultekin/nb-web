@@ -4,4 +4,5 @@
 .contact-page {
     width: 100%;
     @include vertical-stack($gap: $space-3);
+    padding-bottom: $space-3;
 }
