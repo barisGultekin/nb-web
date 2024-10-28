@@ -1,148 +1,141 @@
-import React, { useState, useEffect, useRef } from "react";
-import "./MeetingForm.scss";
+import React, { useState, useEffect, useRef } from 'react'
+import './MeetingForm.scss'
 
-import { mockData } from "./mockData";
+import { mockData } from './mockData'
 
-import StepIndicator from "./components/StepIndicator/StepIndicator";
-import LocationSelector from "./components/LocationSelector/LocationSelector";
-import DateTimePicker from "../DateTimePicker/DateTimePicker.jsx";
-import ContactInfoFormBasic from "src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx";
-import ReviewStep from "./components/ReviewStep/ReviewStep";
-import FormSubmitSuccessMessage from "src/components/ui/FormSubmitSuccessMessage/FormSubmitSuccessMessage.jsx";
+import StepIndicator from './components/StepIndicator/StepIndicator'
+import LocationSelector from './components/LocationSelector/LocationSelector'
+import DateTimePicker from '../DateTimePicker/DateTimePicker.jsx'
+import ContactInfoFormBasic from 'src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx'
+import ReviewStep from './components/ReviewStep/ReviewStep'
+import FormSubmitSuccessMessage from 'src/components/ui/FormSubmitSuccessMessage/FormSubmitSuccessMessage.jsx'
 
-import Button from "../ui/Button/Button";
-import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+import Button from '../ui/Button/Button'
+import { BUTTON_PROPS } from '../../hooks/useNameMap.jsx'
+
+import { scrollToElement } from 'src/hooks/useScroll.js'
 
 const MeetingForm = ({ refProp }) => {
-  const formRef = refProp || useRef(null);
+  const formRef = refProp || useRef(null)
+  const offset = -120
 
   // INITIAL FORM STATE
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(1)
 
-  const [location, setLocation] = useState("Bremen");
-  const [selectedDate, setSelectedDate] = useState("");
-  const [availableHours, setAvailableHours] = useState([]);
-  const [selectedTime, setSelectedTime] = useState("");
+  const [location, setLocation] = useState('Bremen')
+  const [selectedDate, setSelectedDate] = useState('')
+  const [availableHours, setAvailableHours] = useState([])
+  const [selectedTime, setSelectedTime] = useState('')
   const [contactInfo, setContactInfo] = useState({
-    firstName: "",
-    lastName: "",
-    phoneNumber: "",
-    email: "",
-  });
-  const [formErrors, setFormErrors] = useState({});
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isNotifyForm, setIsNotifyForm] = useState(false);
+    firstName: '',
+    lastName: '',
+    phoneNumber: '',
+    email: '',
+  })
+  const [formErrors, setFormErrors] = useState({})
+  const [formSubmitted, setFormSubmitted] = useState(false)
+  const [isNotifyForm, setIsNotifyForm] = useState(false)
 
-  const branchData = location ? mockData.branches[location] : null;
-
-  // SCROLL TO TOP
-  const scrollToTop = () => {
-    if (formRef && formRef.current) {
-        formRef.current.scrollIntoView({ behavior: "smooth" });
-    } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-};
+  const branchData = location ? mockData.branches[location] : null
 
   // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
   useEffect(() => {
     if (location && branchData && branchData.open && selectedDate) {
       const dateData = branchData.dates.find(
         (entry) => entry.date === selectedDate
-      );
+      )
       if (dateData) {
-        setAvailableHours(dateData.hours);
+        setAvailableHours(dateData.hours)
       } else {
-        setAvailableHours([]);
+        setAvailableHours([])
       }
     }
-  }, [location, selectedDate]);
+  }, [location, selectedDate])
 
   // FORM VALIDATIONS
   // TODO: Rework form validation.
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^[0-9]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const phoneRegex = /^[0-9]+$/
 
   const validateForm = () => {
-    const errors = {};
+    const errors = {}
     if (!emailRegex.test(contactInfo.email)) {
-      errors.email = "Please enter a valid email address.";
+      errors.email = 'Please enter a valid email address.'
     }
     if (!phoneRegex.test(contactInfo.phoneNumber)) {
-      errors.phoneNumber = "Please enter a valid phone number.";
+      errors.phoneNumber = 'Please enter a valid phone number.'
     }
     if (!contactInfo.firstName.trim()) {
-      errors.firstName = "First name is required.";
+      errors.firstName = 'First name is required.'
     }
     if (!contactInfo.lastName.trim()) {
-      errors.lastName = "Last name is required.";
+      errors.lastName = 'Last name is required.'
     }
-    setFormErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
+    setFormErrors(errors)
+    return Object.keys(errors).length === 0
+  }
 
   // FORM HANDLERS
   const handleNext = () => {
     if (step === 1 && location) {
-      setStep(2); // Date & Time
+      setStep(2) // Date & Time
     } else if (step === 2 && selectedDate && selectedTime) {
-      setStep(3); // Contact Info
+      setStep(3) // Contact Info
     } else if (step === 3 && validateForm()) {
-      setStep(4); // Review
+      setStep(4) // Review
     }
-    scrollToTop();
-  };
+    scrollToElement(formRef, offset)
+  }
 
   const handleBack = () => {
-    if (step > 1) setStep(step - 1);
-    scrollToTop();
-  };
+    if (step > 1) setStep(step - 1)
+    scrollToElement(formRef, offset)
+  }
 
   const resetForm = () => {
-    setStep(1);
-    setLocation("");
-    setSelectedDate("");
-    setSelectedTime("");
+    setStep(1)
+    setLocation('')
+    setSelectedDate('')
+    setSelectedTime('')
     setContactInfo({
-      firstName: "",
-      lastName: "",
-      phoneNumber: "",
-      email: "",
-    });
-    setAvailableHours([]);
-    setFormSubmitted(false);
-    setIsNotifyForm(false);
-    setFormErrors({});
-    scrollToTop();
-  };
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+      email: '',
+    })
+    setAvailableHours([])
+    setFormSubmitted(false)
+    setIsNotifyForm(false)
+    setFormErrors({})
+  }
 
   const handleSubmit = () => {
     if (validateForm()) {
-      console.log("Meeting confirmed:", {
+      console.log('Meeting confirmed:', {
         location,
         selectedDate,
         selectedTime,
         contactInfo,
-      });
-      setFormSubmitted(true);
-      setIsNotifyForm(false);
-      scrollToTop();
+      })
+      setFormSubmitted(true)
+      setIsNotifyForm(false)
+      scrollToElement(formRef, offset)
     }
-  };
+  }
 
   const handleNotifyMe = () => {
     if (validateForm()) {
-      console.log("Notify me request:", contactInfo);
-      setFormSubmitted(true);
-      setIsNotifyForm(true);
-      scrollToTop();
+      console.log('Notify me request:', contactInfo)
+      setFormSubmitted(true)
+      setIsNotifyForm(true)
+      scrollToElement(formRef, offset)
     }
-  };
+  }
 
   const handleContactInfoChange = (event) => {
-    let { name, value } = event.target;
-    setContactInfo((prev) => ({ ...prev, [name]: value }));
-  };
+    let { name, value } = event.target
+    setContactInfo((prev) => ({ ...prev, [name]: value }))
+  }
 
   // SUCCESS MESSAGE
   if (formSubmitted) {
@@ -151,12 +144,12 @@ const MeetingForm = ({ refProp }) => {
         isNotifyMe={isNotifyForm}
         buttonOnClick={resetForm}
       />
-    );
+    )
   }
 
   // COMPONENT
   return (
-    <div className="meeting-form" ref={refProp}>
+    <div className="meeting-form" ref={formRef}>
       <div className="form-content">
         <div className="header">
           <h1>Book a meeting</h1>
@@ -278,7 +271,7 @@ const MeetingForm = ({ refProp }) => {
         )}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default MeetingForm;
+export default MeetingForm
