@@ -1,22 +1,22 @@
-import React from "react";
-import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import React from 'react'
+import { useState } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 
-import "./Teachers.scss";
+import './Teachers.scss'
 
-import { useTranslation } from "react-i18next";
+import { useTranslation } from 'react-i18next'
 
-import { teachers } from "../../mockData";
-import TeacherCard from "../../components/TeacherCard/TeacherCard";
-import FilterPanel from "../../components/FilterPanel/FilterPanel";
+import { teachers } from '../../mockData'
+import TeacherCard from '../../components/TeacherCard/TeacherCard'
+import FilterPanel from '../../components/FilterPanel/FilterPanel'
 
-const availableCourses = ["math", "biology", "physics", "chemistry"];
+const availableCourses = ['math', 'biology', 'physics', 'chemistry']
 
 function Teachers() {
-  const { t } = useTranslation();
-  const { selectedBranch } = useParams();
-  const navigate = useNavigate();
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const { t } = useTranslation()
+  const { selectedBranch } = useParams()
+  const navigate = useNavigate()
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   //const toggleFilters = () => {
   //  setFiltersOpen(!filtersOpen);
@@ -24,31 +24,31 @@ function Teachers() {
 
   // Filter teachers by branch if a branch is selected
   const filteredTeachers = selectedBranch
-    ? teachers.filter(
-        (teacher) =>
-          teacher.branch.toLowerCase() === selectedBranch.toLowerCase(),
+    ? teachers.filter((teacher) =>
+        teacher.fields.some(
+          (field) => field.toLowerCase() === selectedBranch.toLowerCase()
+        )
       )
-    : teachers;
+    : teachers
 
   // Handle filter click
   const handleFilterClick = (branch) => {
     if (selectedBranch === branch.toLowerCase()) {
-      navigate("/teachers");
+      navigate('/teachers')
     } else {
-      navigate(`/teachers/${branch.toLowerCase()}`);
+      navigate(`/teachers/${branch.toLowerCase()}`)
     }
     //setFiltersOpen(!filtersOpen);
-  };
+  }
 
   // Reset filter to all items
   const handleAllFiltersClick = () => {
-    navigate("/teachers");
-    setFiltersOpen(!filtersOpen);
-  };
+    navigate('/teachers')
+    setFiltersOpen(!filtersOpen)
+  }
 
   return (
     <div className="teachers-page">
-
       <div className="filter-section">
         <FilterPanel
           filters={availableCourses}
@@ -67,11 +67,11 @@ function Teachers() {
             <TeacherCard key={teacher._id} teacher={teacher} />
           ))
         ) : (
-          <p>{t("teachers.noTeachersAvailable")}</p>
+          <p>{t('teachers.noTeachersAvailable')}</p>
         )}
       </div>
     </div>
-  );
+  )
 }
 
-export default Teachers;
+export default Teachers

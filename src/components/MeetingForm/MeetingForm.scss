@@ -41,9 +41,6 @@
     @include vertical-stack($align: flex-start);
     width: 100%;
 
-    .form-error {
-      color: $error;
-    }
 
     .form-row {
       @include horizontal-stack($align: flex-start);
@@ -66,22 +63,3 @@
   }
 }
 
-.success-message {
-  @include vertical-stack($align: flex-start, $justify: space-between);
-
-  .success-img-wrapper {
-    width: 100%;
-    
-    @include flex-center;
-
-    img {
-      width: 100%;
-      max-width: 480px;
-    }
-
-    @media (max-width: $breakpoint-sm) {
-      min-width: none;
-      max-width: 100%;
-    }
-  }
-}

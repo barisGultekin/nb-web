@@ -1,52 +1,65 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react'
 
-import "./Teacher.scss";
-import { useParams, useNavigate, NavLink } from "react-router-dom";
+import './Teacher.scss'
+import { useParams, useNavigate, NavLink } from 'react-router-dom'
 
-import DateTimePicker from "../../components/DateTimePicker/DateTimePicker";
-import TeacherCard from "../../components/TeacherCard/TeacherCard.jsx";
+import DateTimePicker from '../../components/DateTimePicker/DateTimePicker'
+import TeacherCard from '../../components/TeacherCard/TeacherCard.jsx'
 
-import Button from "../../components/ui/Button/Button.jsx";
-import { BUTTON_PROPS } from "../../hooks/useNameMap.jsx";
+import Button from '../../components/ui/Button/Button.jsx'
+import { BUTTON_PROPS } from '../../hooks/useNameMap.jsx'
 
-import { useIcon, ICONS } from "../../hooks/useIcon.jsx";
+import { useIcon, ICONS } from '../../hooks/useIcon.jsx'
 
-import { teachers } from "../../mockData";
+import { teachers } from '../../mockData'
 
 function Teacher() {
-  const { teacherID } = useParams();
-  const teacher = teachers.find((t) => t._id === teacherID);
+  const { teacherID } = useParams()
+  const teacher = teachers.find((t) => t._id === teacherID)
 
-  const [selectedDate, setSelectedDate] = useState("");
-  const [selectedTime, setSelectedTime] = useState("");
-  const [availableHours, setAvailableHours] = useState([]);
+  const [selectedDate, setSelectedDate] = useState('')
+  const [selectedTime, setSelectedTime] = useState('')
+  const [availableHours, setAvailableHours] = useState([])
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   useEffect(() => {
     const dateData = teacher.availableHours.find(
       (entry) => entry.date === selectedDate
-    );
-    setAvailableHours(dateData ? dateData.hours : []);
-  }, [selectedDate, teacher.availableHours]);
+    )
+    setAvailableHours(dateData ? dateData.hours : [])
+  }, [selectedDate, teacher.availableHours])
 
   const handleSubmit = () => {
     if (selectedDate && selectedTime) {
       console.log(
         `Lesson booked with ${teacher.fullName} on ${selectedDate} at ${selectedTime}`
-      );
+      )
+      Teacher
     } else {
-      alert("Please select both date and time before booking.");
+      alert('Please select both date and time before booking.')
     }
-  };
+  }
 
-  const relatedTeachers = teachers.filter(
-    (t) => t.branch === teacher.branch && t._id !== teacherID
-  );
+  const getRelatedTeachers = (selectedTeacher, teachers) => {
+    return teachers.filter(
+      (teacher) =>
+        teacher.fields.some((field) =>
+          selectedTeacher.fields.some((stField) => stField === field)
+        ) && teacher._id !== selectedTeacher._id
+    )
+  }
+
+  const relatedTeachers = getRelatedTeachers(teacher, teachers)
 
   return (
     <div className="teacher-page">
-      <div className="top-bar" onClick={() => {navigate(-1)}}>
+      <div
+        className="top-bar"
+        onClick={() => {
+          navigate(-1)
+        }}
+      >
         {useIcon(ICONS.CHEVRON_LEFT)}Back
       </div>
 
@@ -120,7 +133,7 @@ function Teacher() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default Teacher;
+export default Teacher
