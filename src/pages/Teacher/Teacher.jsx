@@ -102,10 +102,12 @@ function Teacher() {
               timeLabel="Select a Lesson Time"
             />
             <div className="button-bar">
+              {/* TODO: Adjust when authentication is implemented */}
               <Button
-                onClick={handleSubmit}
+                onClick={() => {console.log("Not logged in.")}}
                 text="Book Lesson"
                 variant={BUTTON_PROPS.VARIANT.PRIMARY}
+                state={BUTTON_PROPS.STATE.INACTIVE}
               />
               <div className="meeting-warning">
                 <h2>You need a Bosphorus account to make appointments.</h2>
