@@ -15,6 +15,7 @@
 
   .img-container {
     min-width: 4em;
+    width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
     @include border-radius($radius-small);

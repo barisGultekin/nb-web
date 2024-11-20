@@ -33,6 +33,7 @@
     .teacher-card {
       // Fix width to 232px if scroll behaviour is required
       // flex: 0 0 232px;
+      width: 100%;
 
       // Override mobile styles specifically for teacher-list
       @media (max-width: $breakpoint-sm) {
