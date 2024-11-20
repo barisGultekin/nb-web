@@ -4,7 +4,7 @@ import "./Button.scss";
 import { useIcon } from "../../../hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "../../../hooks/useNameMap.jsx";
 
-const Button = React.forwardRef(({ variant, state, type, text, icon, color, onClick }, ref) => {
+const Button = React.forwardRef(({ variant, state="active", type, text, icon, color, onClick }, ref) => {
     const className = `button ${state} ${type} ${color} ${variant} `;
 
     const buttonIcon = icon || useIcon();
