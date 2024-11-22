@@ -6,7 +6,7 @@ import './Teachers.scss'
 
 import { useTranslation } from 'react-i18next'
 
-import { teachers } from '../../mockData'
+import { teachers } from "src/tempData/teachers.js";
 import TeacherCard from '../../components/TeacherCard/TeacherCard'
 import FilterPanel from '../../components/FilterPanel/FilterPanel'
 

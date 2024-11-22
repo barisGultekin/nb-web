@@ -11,7 +11,7 @@ import { BUTTON_PROPS } from '../../hooks/useNameMap.jsx'
 
 import { useIcon, ICONS } from '../../hooks/useIcon.jsx'
 
-import { teachers } from '../../mockData'
+import { teachers } from "src/tempData/teachers.js";
 
 function Teacher() {
   const { teacherID } = useParams()
