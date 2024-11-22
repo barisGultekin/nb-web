@@ -1,19 +1,18 @@
-import React from "react";
-import "./Highlights.scss";
+import React from 'react'
+import './Highlights.scss'
 
-//TODO: Add language support and content
+import { useTranslation } from 'react-i18next'
+import { T } from '../../../../hooks/useTranslationMap'
 
 const Highlights = () => {
+  const { t } = useTranslation()
+
   return (
     <div className="highlights">
       <div className="highlight-1 highlight-box">
         <div className="content">
-          <h2>Tailored Learning (Quality)</h2>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde cum
-            provident ad, inventore aperiam totam alias quaerat quos earum
-            cupiditate.
-          </p>
+          <h2>{t(T.HOME.HIGHLIGHTS.TITLE_1)}</h2>
+          <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_1)}</p>
         </div>
         <div className="image-lg">
           <img src="/assets/mock/highlightpics/students.png" alt="Students" />
@@ -22,10 +21,8 @@ const Highlights = () => {
 
       <div className="highlight-2 highlight-box">
         <div className="content">
-          <h2>Free Practice Sessions</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </p>
+          <h2>{t(T.HOME.HIGHLIGHTS.TITLE_2)}</h2>
+          <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_2)}</p>
         </div>
         <div className="image">
           <img src="/assets/mock/highlightpics/practice.png" alt="Practice" />
@@ -34,10 +31,8 @@ const Highlights = () => {
 
       <div className="highlight-3 highlight-box">
         <div className="content">
-          <h2>Personalized Progress Tracking</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </p>
+          <h2>{t(T.HOME.HIGHLIGHTS.TITLE_3)}</h2>
+          <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_3)}</p>
         </div>
         <div className="image">
           <img src="/assets/mock/highlightpics/tracking.png" alt="Tracking" />
@@ -46,10 +41,8 @@ const Highlights = () => {
 
       <div className="highlight-4 highlight-box">
         <div className="content">
-          <h2>Consultancy For Life</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </p>
+          <h2>{t(T.HOME.HIGHLIGHTS.TITLE_4)}</h2>
+          <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_4)}</p>
         </div>
         <div className="image">
           <img src="/assets/mock/highlightpics/graduate.png" alt="Graduation" />
@@ -57,15 +50,15 @@ const Highlights = () => {
       </div>
 
       <div className="highlight-5 highlight-box">
-        <p>500+</p>
-        <h3>Students brought to succes.</h3>
+        <p>{t(T.HOME.HIGHLIGHTS.TITLE_5)}</p>
+        <h3>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_5)}</h3>
         <img
           src="/assets/mock/highlightpics/silhouette.svg"
           alt="Nachhilfe Bosphorus"
         />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Highlights;
+export default Highlights

@@ -22,10 +22,10 @@ const Footer = () => {
                             {t(T.FOOTER.COMPANY.HOME)}
                         </NavLink>
                         <NavLink to={"/about"} className={"footer-link"}>
-                            {t(T.FOOTER.COMPANY.ABOUTUS)}
+                            {t(T.FOOTER.COMPANY.ABOUT_US)}
                         </NavLink>
-                        <NavLink to={"/delivery"} className={"footer-link"}>
-                            {t(T.FOOTER.COMPANY.DELIVERY)}
+                        <NavLink to={"/terms"} className={"footer-link"}>
+                            {t(T.FOOTER.COMPANY.TERMS)}
                         </NavLink>
                         <NavLink to={"/privacy"} className={"footer-link"}>
                             {t(T.FOOTER.COMPANY.PRIVACY)}
@@ -33,11 +33,11 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="getInTouch">
-                    <h2>{t(T.FOOTER.GETINTOUCH.TITLE)}</h2>
+                    <h2>{t(T.FOOTER.GET_IN_TOUCH.TITLE)}</h2>
                     <div className="content">
-                        <p>{t(T.FOOTER.GETINTOUCH.ADDRESS)}</p>
-                        <p>{t(T.FOOTER.GETINTOUCH.PHONE)}</p>
-                        <p>{t(T.FOOTER.GETINTOUCH.EMAIL)}</p>
+                        <p>{t(T.FOOTER.GET_IN_TOUCH.ADDRESS)}</p>
+                        <p>{t(T.FOOTER.GET_IN_TOUCH.PHONE)}</p>
+                        <p>{t(T.FOOTER.GET_IN_TOUCH.EMAIL)}</p>
                     </div>
                 </div>
             </div>
