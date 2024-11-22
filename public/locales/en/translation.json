@@ -2,15 +2,47 @@
     "ui": {
         "login": "Login",
         "signup": "Sign Up",
-        "viewAll": "All Courses",
-        "back": "Back"
+        "viewAll": "View All",
+        "back": "Back",
+        "logoAlt": "Logo",
+        "months": {
+            "jan": "Jan",
+            "feb": "Feb",
+            "mar": "Mar",
+            "apr": "Apr",
+            "may": "May",
+            "jun": "Jun",
+            "jul": "Jul",
+            "aug": "Aug",
+            "sep": "Sep",
+            "oct": "Oct",
+            "nov": "Nov",
+            "dec": "Dec"
+        },
+        "languages": {
+            "en": "English",
+            "tr": "Türkçe",
+            "de": "Deutsch"
+        }
     },
     "warnings": {
-        "branchNotOpen": "",
-        "youNeedAccount": ""
+        "youNeedAccount": {
+            "title": "",
+            "description": "",
+            "button": ""
+        }
+    },
+    "loginForm": {
+        "title": "",
+        "description": "",
+        "email": "",
+        "password": "",
+        "button": "",
+        "forgotText": "",
+        "forgotLink": ""
     },
     "navbar": {
-        "callText": "",
+        "callText": "Make A Free Call (09.00 - 19.00):",
         "home": "Home",
         "gallery": "Gallery",
         "support": "Support",
@@ -19,110 +51,128 @@
         "contact": "Contact",
         "about": "About"
     },
+    "about": "",
+    "privacy": "",
+    "terms": "",
     "footer": {
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hen drerit urna. Pellen tesque om amet sapien fringilla.",
+        "description": "",
         "company": {
-            "title": "COMPANY",
-            "home": "Home",
-            "aboutUs": "About Us",
-            "terms": "Terms of Usage",
-            "privacy": "Privacy Policy"
+            "title": "",
+            "home": "",
+            "aboutUs": "",
+            "terms": "",
+            "privacy": ""
         },
         "getInTouch": {
-            "title": "GET IN TOUCH",
-            "address": "Waller Heerstraße 1-3, 28217 Bremen, Germany",
-            "phone": "+49 1514 5968383",
-            "email": "nachhilfeboshporus@gmail.com"
+            "title": "",
+            "address": "",
+            "phone": "",
+            "email": ""
         },
-        "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - All Right Reserved."
+        "copyright": ""
     },
     "home": {
         "intro": {
-            "title": "Welcome to NB",
-            "description": "This is the intro section of the Home page.",
+            "title": "Welcome to Nachhilfe Bosphorus",
+            "description": "This is the introduction text for our website. Users will read this right after the title above",
             "ctaButton": "Book a Meeting",
-            "galleryTitle": "Explore our space",
+            "galleryTitle": "Explore our place",
             "galleryButton": "View Gallery"
         },
         "teachersList": {
-            "title": "",
-            "description": "",
+            "title": "Our Team",
+            "description": "Meet the teachers of Nachhilfe Bosphrous. Our well-equipped team are all professionals.",
             "teacherButton": ""
         },
         "highlights": {
-            "title-1": "",
-            "description-1": "",
-            "title-2": "",
-            "description-2": "",
-            "title-3": "",
-            "description-3": "",
-            "title-4": "",
-            "description-4": "",
-            "title-5": "",
-            "description-5": ""
+            "title1": "Tailored Learning Methods",
+            "description1": "1",
+            "title2": "Free Practice Sessions",
+            "description2": "2",
+            "title3": "Personalized Progress Tracking",
+            "description3": "3",
+            "title4": "Consultancy For Life",
+            "description4": "4",
+            "title5": "500+",
+            "description5": "Students brought to succes."
         },
-        "support": {
+        "meetingForm": {
             "title": "",
             "description": "",
-            "checkButton": "",
-            "sectionTitle-1": "",
-            "sectionDescription-1": "",
-            "sectionTitle-2": "",
-            "sectionDescription-2": ""
+            "steps": {
+                "location": "",
+                "dateTime": "",
+                "contactInfo": "",
+                "confirm": ""
+            },
+            "buttons": {
+                "nextDate": "",
+                "backLocation": "",
+                "nextContact": "",
+                "backDate": "",
+                "nextReview": "",
+                "approve": "",
+                "startNew": "",
+                "notify": ""
+            },
+            "selectLocation": "",
+            "selectDate": "",
+            "selectTime": "",
+            "yourBooking": "",
+            "successTitle": "",
+            "successDescription": ""
+        },
+        "support": {
+            "title": "Success is for everyone!",
+            "description": "You can enroll in tutoring with national and city financial supports.",
+            "checkButton": "Check Eligibility",
+            "sectionTitle1": "Bildung und Teilhabe (BuT)",
+            "sectionDescription1": "The various services for education and participation (BuT), also called the education package, support children and adolescents and young adults from families who have little money.",
+            "sectionTitle2": "Bremen Pass",
+            "sectionDescription2": "The Bremen Pass is intended to enable Bremen residents with little money to participate in social and cultural life. Get the Bremen-Pass."
         },
         "testimonials": {
-            "name-1": "",
-            "job-1": "",
-            "comment-1": "",
-            "name-2": "",
-            "job-2": "",
-            "comment-2": "",
-            "name-3": "",
-            "job-3": "",
-            "comment-3": ""
+            "name1": "Hevi Adi",
+            "job1": "Job Title 1",
+            "comment1": "If you are looking for professional, warm and effective support in everyday school life, you have come to the right place. Absolutely recommended!",
+            "name2": "Irem Bozkurt",
+            "job2": "Job Title 2",
+            "comment2": "I'm thrilled about the tutoring! The teachers are motivated and help me understand everything better. My grades have improved significantly. Highly recommended!",
+            "name3": "Farah Youssef",
+            "job3": "Job Title 3",
+            "comment3": "The intensive course for the 10th grade at Nachilfe Bosphorus is well organized. I'm currently taking part and am very satisfied. Competent teachers and great support!"
         }
     },
-    "meetingForm": {
+    "contactUs": {
         "title": "",
-        "description": "",
-        "steps": {
-            "location": "",
-            "dateTime": "",
-            "contactInfo": "",
-            "confirm": ""
-        },
-        "buttons": {
-            "next-date": "",
-            "back-location": "",
-            "next-contact": "",
-            "back-date": "",
-            "next-review": "",
-            "approve": "",
-            "start-new": "",
-            "notify": ""
-        },
-        "selectLocation": "",
-        "selectDate": "",
-        "selectTime": "",
-        "yourBooking": "",
-        "successTitle": "",
-        "successDescription": ""
+        "description": ""
     },
     "contactForm": {
-        "label-firstName": "",
-        "placeholder-firstName": "",
-        "label-lastName": "",
-        "placeholder-lastName": "",
-        "label-phone": "",
-        "placeholder-phone": "",
-        "label-email": "",
-        "placeholder-email": ""
+        "title": "Coming Soon!",
+        "description": "This branch is not open yet. Please leave your contact information to be notified when it opens!",
+        "notifyButton": "",
+        "labelFirstName": "",
+        "placeholderFirstName": "",
+        "labelLastName": "",
+        "placeholderLastName": "",
+        "labelPhone": "",
+        "placeholderPhone": "",
+        "labelEmail": "",
+        "placeholderEmail": ""
     },
     "support": {
-        "title": ""
+        "title": "",
+        "description": "",
+        "but": {
+            "title": "",
+            "description": ""
+        },
+        "bremenPass": {
+            "title": "",
+            "description": ""
+        }
     },
-    "courses": {
-        "viewAll": "All Courses",
+    "courseCategories": {
         "math": "Math",
         "biology": "Biology",
         "physics": "Physics",
@@ -130,22 +180,21 @@
     },
     "levels": {
         "elementary": "Elementary",
-        "highschool": "",
-        "university": ""
+        "highschool": "High School",
+        "university": "University"
     },
-    "teachers": {
+    "teacher": {
         "branch": "Branch",
         "busy": "Busy",
-        "available": "Available"
-    },
-    "branch": {
-        "bremen": "Bremen",
-        "berlin": "Berlin",
-        "hannover": "Hannover",
-        "cologne": "Cologne",
-        "paris": "Paris",
-        "antwerp": "Antwerp",
-        "istanbul": "Istanbul",
-        "johannesburg": "Johannesburg"
+        "available": "Available",
+        "lessonPicker": {
+            "title": "",
+            "description": "",
+            "slots": "",
+            "date": "",
+            "time": "",
+            "bookButton": "",
+            "relatedTeachers": ""
+        }
     }
 }

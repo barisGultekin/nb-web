@@ -1,50 +1,194 @@
 {
     "ui": {
-        "login": "Anmelden",
-        "signup": "Registrieren",
-        "viewAll": "Alle Kurse"
+        "login": "Login",
+        "signup": "Sign Up",
+        "viewAll": "View All",
+        "back": "Back",
+        "months": {
+            "jan": "Jan",
+            "feb": "Feb",
+            "mar": "Mar",
+            "apr": "Apr",
+            "may": "May",
+            "jun": "Jun",
+            "jul": "Jul",
+            "aug": "Aug",
+            "sep": "Sep",
+            "oct": "Oct",
+            "nov": "Nov",
+            "dec": "Dec"
+        }
     },
-    "courses": {
-        "math": "Mathematik",
-        "biology": "Biologie",
-        "physics": "Physik",
-        "chemistry": "Chemie"
+    "warnings": {
+        "youNeedAccount": {
+            "title": "",
+            "description": "",
+            "button": ""
+        }
+    },
+    "loginForm": {
+        "title": "",
+        "description": "",
+        "email": "",
+        "password": "",
+        "button": "",
+        "forgotText": "",
+        "forgotLink": ""
     },
     "navbar": {
-        "home": "Startseite",
-        "courses": "Kurse",
-        "teachers": "Lehrer",
-        "contact": "Kontakt",
-        "about": "Über"
+        "callText": "",
+        "home": "",
+        "gallery": "",
+        "support": "",
+        "courses": "",
+        "teachers": "",
+        "contact": "",
+        "about": ""
+    },
+    "about": "",
+    "privacy": "",
+    "terms": "",
+    "footer": {
+        "description": "",
+        "company": {
+            "title": "",
+            "home": "",
+            "aboutUs": "",
+            "terms": "",
+            "privacy": ""
+        },
+        "getInTouch": {
+            "title": "",
+            "address": "",
+            "phone": "",
+            "email": ""
+        },
+        "copyright": ""
     },
     "home": {
         "intro": {
-            "title": "Willkommen bei NB",
-            "description": "Dies ist der Einführungsabschnitt der Startseite."
+            "title": "",
+            "description": "",
+            "ctaButton": "",
+            "galleryTitle": "",
+            "galleryButton": ""
+        },
+        "teachersList": {
+            "title": "",
+            "description": "",
+            "teacherButton": ""
+        },
+        "highlights": {
+            "title1": "",
+            "description1": "",
+            "title2": "",
+            "description2": "",
+            "title3": "",
+            "description3": "",
+            "title4": "",
+            "description4": "",
+            "title5": "",
+            "description5": ""
+        },
+        "meetingForm": {
+            "title": "",
+            "description": "",
+            "steps": {
+                "location": "",
+                "dateTime": "",
+                "contactInfo": "",
+                "confirm": ""
+            },
+            "buttons": {
+                "nextDate": "",
+                "backLocation": "",
+                "nextContact": "",
+                "backDate": "",
+                "nextReview": "",
+                "approve": "",
+                "startNew": "",
+                "notify": ""
+            },
+            "selectLocation": "",
+            "selectDate": "",
+            "selectTime": "",
+            "yourBooking": "",
+            "successTitle": "",
+            "successDescription": ""
+        },
+        "support": {
+            "title": "",
+            "description": "",
+            "checkButton": "",
+            "sectionTitle1": "",
+            "sectionDescription1": "",
+            "sectionTitle2": "",
+            "sectionDescription2": ""
+        },
+        "testimonials": {
+            "name1": "",
+            "job1": "",
+            "comment1": "",
+            "name2": "",
+            "job2": "",
+            "comment2": "",
+            "name3": "",
+            "job3": "",
+            "comment3": ""
         }
     },
-    "teachers": {
-        "branch": "Fachbereich",
-        "degree": "Abschluss",
-        "about": "Über",
-        "busy": "Beschäftigt",
-        "available": "Verfügbar"
+    "contactUs": {
+        "title": "",
+        "description": ""
     },
-    "footer": {
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque at sapien fringilla.",
-        "company": {
-            "title": "UNTERNEHMEN",
-            "home": "Startseite",
-            "aboutUs": "Über uns",
-            "delivery": "Lieferung",
-            "privacy": "Datenschutzrichtlinie"
+    "contactForm": {
+        "title": "Coming Soon!",
+        "description": "This branch is not open yet. Please leave your contact information to be notified when it opens!",
+        "notifyButton": "",
+        "labelFirstName": "",
+        "placeholderFirstName": "",
+        "labelLastName": "",
+        "placeholderLastName": "",
+        "labelPhone": "",
+        "placeholderPhone": "",
+        "labelEmail": "",
+        "placeholderEmail": ""
+    },
+    "support": {
+        "title": "",
+        "description": "",
+        "but": {
+            "title": "",
+            "description": ""
         },
-        "getInTouch": {
-            "title": "KONTAKT",
-            "address": "Waller Heerstraße 1-3, 28217 Bremen, Deutschland",
-            "phone": "+49 1514 5968383",
-            "email": "nachhilfeboshporus@gmail.com"
-        },
-        "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - Alle Rechte vorbehalten."
+        "bremenPass": {
+            "title": "",
+            "description": ""
+        }
+    },
+    "courseCategories": {
+        "math": "Math",
+        "biology": "Biology",
+        "physics": "Physics",
+        "chemistry": "Chemistry"
+    },
+    "levels": {
+        "elementary": "Elementary",
+        "highschool": "High School",
+        "university": "University"
+    },
+    "teacher": {
+        "branch": "Branch",
+        "busy": "Busy",
+        "available": "Available",
+        "lessonPicker": {
+            "title": "",
+            "description": "",
+            "slots": "",
+            "date": "",
+            "time": "",
+            "bookButton": "",
+            "relatedTeachers": ""
+        }
     }
 }
