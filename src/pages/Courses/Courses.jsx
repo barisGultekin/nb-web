@@ -44,7 +44,6 @@ function Courses() {
           selectedFilter={selectedBranch}
           onFilterClick={handleFilterClick}
           onAllFiltersClick={handleAllFiltersClick}
-          filterLabelPrefix="courses"
           showAllSelector={true}
         />
       </div>
