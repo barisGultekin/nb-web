@@ -8,7 +8,12 @@ import GoogleMaps from "src/components/ContactInfo/components/BranchInfo/compone
 import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../../../hooks/useTranslationMap";
+
 const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
+    const { t } = useTranslation();
+
     return (
         <div className="activeBranch">
             <GoogleMaps />
@@ -21,11 +26,11 @@ const ActiveBranch = ({ branch, scrollToMeetingForm }) => {
                     </div>
                     <div className="phone">
                         <div className="icon">{useIcon(ICONS.PHONE)}</div>
-                        <p>{branch?.phone}</p>
+                        <p>{branch?.phoneNumber}</p>
                     </div>
                 </div>
                 <Button
-                    text="Book a Meeting"
+                    text={t(T.UI.BOOK_MEETING_CTA)}
                     variant={BUTTON_PROPS.VARIANT.PRIMARY}
                     onClick={scrollToMeetingForm}
                 />

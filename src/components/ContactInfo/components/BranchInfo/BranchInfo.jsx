@@ -6,15 +6,18 @@ import BranchSelector from "./components/BranchSelector.jsx";
 import ActiveBranch from "./components/ActiveBranch/ActiveBranch.jsx";
 import UpcomingBranch from "./components/UpcomingBranch.jsx";
 
-import { branches } from "../../mockData.js";
+import { branches } from "../../../../tempData/branches.js";
 
 const BranchInfo = ({ scrollToMeetingForm }) => {
-    const [selectedBranch, setSelectedBranch] = useState(branches[0]);
+    const [selectedBranch, setSelectedBranch] = useState(branches.Waller);
+
+    console.log("selected branch:", selectedBranch);
 
     const handleFilterClick = (filter) => {
-        setSelectedBranch(
-            branches.find((branch) => branch.name.toLowerCase() === filter),
-        );
+        const branch = Object.values(branches).find((branch) => branch.name === filter);
+        if (branch) {
+            setSelectedBranch(branch);
+        }
     };
 
     return (
@@ -23,7 +26,7 @@ const BranchInfo = ({ scrollToMeetingForm }) => {
                 selectedBranch={selectedBranch}
                 handleFilterClick={handleFilterClick}
             />
-            {selectedBranch.active ? (
+            {selectedBranch.open ? (
                 <ActiveBranch
                     branch={selectedBranch}
                     scrollToMeetingForm={scrollToMeetingForm}

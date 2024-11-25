@@ -3,9 +3,13 @@ import { ICONS, useIcon } from "src/hooks/useIcon.jsx";
 import "./contactInfo.scss";
 
 import BranchInfo from "src/components/ContactInfo/components/BranchInfo/BranchInfo.jsx";
-// TODO: Language support
+
+import { useTranslation } from "react-i18next";
+import { T } from "../../hooks/useTranslationMap";
 
 const ContactInfo = ({ scrollToMeetingForm }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="contactInfo">
       <div className="contactUs">
@@ -15,8 +19,8 @@ const ContactInfo = ({ scrollToMeetingForm }) => {
 
         <div className="contactInfo-wrapper">
           <div className="contactInfo-description">
-            <h1>Contact Us</h1>
-            <p>Lorem ipsum dolor sit amet, consectet adipiscing elit.</p>
+            <h1>{t(T.CONTACT_US.TITLE)}</h1>
+            <p>{t(T.CONTACT_US.DESCRIPTION)}</p>
           </div>
           <div className="email">
             <div className="icon"> {useIcon(ICONS.EMAIL_OUTLINED)} </div>
