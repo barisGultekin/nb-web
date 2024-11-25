@@ -5,6 +5,7 @@ const T = {
         VIEWALL: "ui.viewAll",
         BACK: "ui.back",
         LOGO_ALT: "ui.logoAlt",
+        BOOK_MEETING_CTA: "ui.bookMeetingCTA",
         MONTHS: {
             JAN: "ui.months.jan",
             FEB: "ui.months.feb",
@@ -52,7 +53,10 @@ const T = {
         CONTACT: "navbar.contact",
         ABOUT: "navbar.about",
     },
-    ABOUT: "about",
+    ABOUT: {
+        TITLE: "about.title",
+        DESCRIPTION: "about.description"
+    },
     PRIVACY: "privacy",
     TERMS: "terms",
     FOOTER: {
@@ -204,8 +208,6 @@ const T = {
             TITLE: "teacher.lessonPicker.title",
             DESCRIPTION: "teacher.lessonPicker.description",
             SLOTS: "teacher.lessonPicker.slots",
-            DATE: "teacher.lessonPicker.date",
-            TIME: "teacher.lessonPicker.time",
             BOOK_BUTTON: "teacher.lessonPicker.bookButton",
             RELATED_TEACHERS: "teacher.lessonPicker.relatedTeachers",
         },
