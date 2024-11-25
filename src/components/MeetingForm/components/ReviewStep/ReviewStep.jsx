@@ -3,10 +3,15 @@ import "./ReviewStep.scss";
 
 import { useIcon, ICONS } from "../../../../hooks/useIcon";
 
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
+
 const ReviewStep = ({ location, selectedDate, selectedTime, contactInfo }) => {
+  const { t } = useTranslation();
+  
   return (
     <div className="step review-step">
-      <p>Your Booking</p>
+      <p>{t(T.MEETING_FORM.YOUR_BOOKING)}</p>
       <div className="review-list">
         <div className="review-column">
           <div className="review-item">

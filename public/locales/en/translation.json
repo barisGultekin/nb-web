@@ -23,6 +23,9 @@
             "en": "English",
             "tr": "Türkçe",
             "de": "Deutsch"
+        },
+        "form": {
+            "selectPlaceholder": "Choose"
         }
     },
     "warnings": {
@@ -96,32 +99,6 @@
             "title5": "500+",
             "description5": "Students brought to succes."
         },
-        "meetingForm": {
-            "title": "",
-            "description": "",
-            "steps": {
-                "location": "",
-                "dateTime": "",
-                "contactInfo": "",
-                "confirm": ""
-            },
-            "buttons": {
-                "nextDate": "",
-                "backLocation": "",
-                "nextContact": "",
-                "backDate": "",
-                "nextReview": "",
-                "approve": "",
-                "startNew": "",
-                "notify": ""
-            },
-            "selectLocation": "",
-            "selectDate": "",
-            "selectTime": "",
-            "yourBooking": "",
-            "successTitle": "",
-            "successDescription": ""
-        },
         "support": {
             "title": "Success is for everyone!",
             "description": "You can enroll in tutoring with national and city financial supports.",
@@ -147,18 +124,56 @@
         "title": "",
         "description": ""
     },
+    "meetingForm": {
+        "title": "Book a Meeting",
+        "description": "Book a meeting now to meet with us.",
+        "steps": {
+            "location": "Location",
+            "dateTime": "Date & Time",
+            "contactInfo": "Contact Info",
+            "confirm": "Confirm Booking"
+        },
+        "buttons": {
+            "nextDate": "Next: Date & Time",
+            "backLocation": "Back: Location",
+            "nextContact": "Next: Contact Info",
+            "backDate": "Back: Date & Time",
+            "nextReview": "Next: Review",
+            "approve": "Approve Meeting",
+            "startNew": "",
+            "notify": ""
+        },
+        "selectLocation": "Select a location",
+        "bookingPersonInfo": "When you make the booking. You will meet with:",
+        "selectDate": "Select the date",
+        "selectTime": "Select the time",
+        "yourBooking": "Your Booking",
+        "successTitle": "Your booking request is sent.",
+        "successDescription": "We will be in contact with you very soon to confirm your booking request."
+    },
     "contactForm": {
         "title": "Coming Soon!",
         "description": "This branch is not open yet. Please leave your contact information to be notified when it opens!",
-        "notifyButton": "",
-        "labelFirstName": "",
-        "placeholderFirstName": "",
-        "labelLastName": "",
-        "placeholderLastName": "",
-        "labelPhone": "",
-        "placeholderPhone": "",
-        "labelEmail": "",
-        "placeholderEmail": ""
+        "notifyButton": "Notify Me",
+
+        "labelFirstName": "First Name",
+        "placeholderFirstName": "Your first name.",
+        "errorFirstName": "Please enter a valid email address.",
+
+        "labelLastName": "Last Name",
+        "placeholderLastName": "Your last name.",
+        "errorLastName": "Please enter a valid phone number.",
+
+        "labelPhone": "Phone Number",
+        "placeholderPhone": "+49 XXX XXXXXX",
+        "errorPhone": "First name is required.",
+
+        "labelEmail": "Email",
+        "placeholderEmail": "youraddress@example.com",
+        "errorEmail": "Last name is required.",
+
+        "notifySuccessTitle": "Your request is sent.",
+        "notifySuccessDescription": "When this branch is set to open you will be notified beforehand and will be able to benefit from promotions."
     },
     "support": {
         "title": "",

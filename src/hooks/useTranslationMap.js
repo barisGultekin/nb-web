@@ -23,7 +23,10 @@ const T = {
             EN: "ui.languages.en",
             TR: "ui.languages.tr",
             DE: "ui.languages.de",
-          },
+        },
+        FORM: {
+            SELECT_PLACEHOLDER: "ui.form.selectPlaceholder",
+        }
     },
     WARNINGS: {
         YOU_NEED_ACCOUNT_TITLE: "warnings.youNeedAccount.title",
@@ -94,32 +97,6 @@ const T = {
             TITLE_5: "home.highlights.title5",
             DESCRIPTION_5: "home.highlights.description5",
         },
-        MEETING_FORM: {
-            TITLE: "home.meetingForm.title",
-            DESCRIPTION: "home.meetingForm.description",
-            STEPS: {
-                LOCATION: "home.meetingForm.steps.location",
-                DATE_TIME: "home.meetingForm.steps.dateTime",
-                CONTACT_INFO: "home.meetingForm.steps.contactInfo",
-                CONFIRM: "home.meetingForm.steps.confirm",
-            },
-            BUTTONS: {
-                NEXT_DATE: "home.meetingForm.buttons.nextDate",
-                BACK_LOCATION: "home.meetingForm.buttons.backLocation",
-                NEXT_CONTACT: "home.meetingForm.buttons.nextContact",
-                BACK_DATE: "home.meetingForm.buttons.backDate",
-                NEXT_REVIEW: "home.meetingForm.buttons.nextReview",
-                APPROVE: "home.meetingForm.buttons.approve",
-                START_NEW: "home.meetingForm.buttons.startNew",
-                NOTIFY: "home.meetingForm.buttons.notify",
-            },
-            SELECT_LOCATION: "home.meetingForm.selectLocation",
-            SELECT_DATE: "home.meetingForm.selectDate",
-            SELECT_TIME: "home.meetingForm.selectTime",
-            YOUR_BOOKING: "home.meetingForm.yourBooking",
-            SUCCESS_TITLE: "home.meetingForm.successTitle",
-            SUCCESS_DESCRIPTION: "home.meetingForm.successDescription",
-        },
         SUPPORT: {
             TITLE: "home.support.title",
             DESCRIPTION: "home.support.description",
@@ -145,18 +122,56 @@ const T = {
         TITLE: "contactUs.title",
         DESCRIPTION: "contactUs.description",
     },
+    MEETING_FORM: {
+        TITLE: "meetingForm.title",
+        DESCRIPTION: "meetingForm.description",
+        STEPS: {
+            LOCATION: "meetingForm.steps.location",
+            DATE_TIME: "meetingForm.steps.dateTime",
+            CONTACT_INFO: "meetingForm.steps.contactInfo",
+            CONFIRM: "meetingForm.steps.confirm",
+        },
+        BUTTONS: {
+            NEXT_DATE: "meetingForm.buttons.nextDate",
+            BACK_LOCATION: "meetingForm.buttons.backLocation",
+            NEXT_CONTACT: "meetingForm.buttons.nextContact",
+            BACK_DATE: "meetingForm.buttons.backDate",
+            NEXT_REVIEW: "meetingForm.buttons.nextReview",
+            APPROVE: "meetingForm.buttons.approve",
+            START_NEW: "meetingForm.buttons.startNew",
+            NOTIFY: "meetingForm.buttons.notify",
+        },
+        SELECT_LOCATION: "meetingForm.selectLocation",
+        BOOKING_PERSON_INFO: "meetingForm.bookingPersonInfo",
+        SELECT_DATE: "meetingForm.selectDate",
+        SELECT_TIME: "meetingForm.selectTime",
+        YOUR_BOOKING: "meetingForm.yourBooking",
+        SUCCESS_TITLE: "meetingForm.successTitle",
+        SUCCESS_DESCRIPTION: "meetingForm.successDescription",
+    },
     CONTACT_FORM: {
         TITLE: "contactForm.title",
         DESCRIPTION: "contactForm.description",
         NOTIFY_BUTTON: "contactForm.notifyButton",
+
         LABEL_FIRST_NAME: "contactForm.labelFirstName",
         PLACEHOLDER_FIRST_NAME: "contactForm.placeholderFirstName",
+        ERROR_FIRST_NAME: "contactForm.errorFirstName",
+
         LABEL_LAST_NAME: "contactForm.labelLastName",
         PLACEHOLDER_LAST_NAME: "contactForm.placeholderLastName",
+        ERROR_LAST_NAME: "contactForm.errorLastName",
+
         LABEL_PHONE: "contactForm.labelPhone",
         PLACEHOLDER_PHONE: "contactForm.placeholderPhone",
+        ERROR_PHONE: "contactForm.errorPhone",
+
         LABEL_EMAIL: "contactForm.labelEmail",
         PLACEHOLDER_EMAIL: "contactForm.placeholderEmail",
+        ERROR_EMAIL: "contactForm.errorEmail",
+
+        NOTIFY_SUCCESS_TITLE: "contactForm.notifySuccessTitle",
+        NOTIFY_SUCCESS_DESCRIPTION: "contactForm.notifySuccessDescription",
     },
     SUPPORT: {
         TITLE: "support.title",
