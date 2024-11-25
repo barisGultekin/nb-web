@@ -5,6 +5,7 @@
         "viewAll": "View All",
         "back": "Back",
         "logoAlt": "Logo",
+        "bookMeetingCTA": "Book a Meeting",
         "months": {
             "jan": "Jan",
             "feb": "Feb",
@@ -30,9 +31,9 @@
     },
     "warnings": {
         "youNeedAccount": {
-            "title": "",
-            "description": "",
-            "button": ""
+            "title": "You need a Bosphorus account to make appointments.",
+            "description": "Contact us to become a part of the Nachhilfe Bosphorus club.",
+            "button": "Contact Us"
         }
     },
     "loginForm": {
@@ -54,7 +55,10 @@
         "contact": "Contact",
         "about": "About"
     },
-    "about": "",
+    "about": {
+        "title": "About Us",
+        "description": "We are a great institution."
+    },
     "privacy": "",
     "terms": "",
     "footer": {
@@ -121,8 +125,8 @@
         }
     },
     "contactUs": {
-        "title": "",
-        "description": ""
+        "title": "Contact Us",
+        "description": "Feel free to reach out to us by any means. We would love to talk."
     },
     "meetingForm": {
         "title": "Book a Meeting",
@@ -203,13 +207,11 @@
         "busy": "Busy",
         "available": "Available",
         "lessonPicker": {
-            "title": "",
-            "description": "",
-            "slots": "",
-            "date": "",
-            "time": "",
-            "bookButton": "",
-            "relatedTeachers": ""
+            "title": "About lesson booking",
+            "description": "You must attend the meeting you pick on time.",
+            "slots": "Time Slots",
+            "bookButton": "Book Lesson",
+            "relatedTeachers": "Related Teachers"
         }
     }
 }
