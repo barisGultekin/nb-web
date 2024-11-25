@@ -37,7 +37,15 @@ export const branches = {
     Duisburg: {
         id: 2,
         open: false,
-        name: "",
+        name: "Second Branch",
+        address: "",
+        phoneNumber: "",
+        dates: [],
+    },
+    Other: {
+        id: 3,
+        open: false,
+        name: "Third Branch",
         address: "",
         phoneNumber: "",
         dates: [],
