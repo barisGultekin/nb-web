@@ -1,50 +1,268 @@
 {
     "ui": {
-        "login": "Giriş",
+        "login": "Giriş Yap",
         "signup": "Kayıt Ol",
-        "viewAll": "Tüm Dersler"
+        "viewAll": "Tümünü Görüntüle",
+        "back": "Geri",
+        "logoAlt": "Logo",
+        "bookMeetingCTA": "Toplantı Ayarla",
+        "months": {
+            "jan": "Oca",
+            "feb": "Şub",
+            "mar": "Mar",
+            "apr": "Nis",
+            "may": "May",
+            "jun": "Haz",
+            "jul": "Tem",
+            "aug": "Ağu",
+            "sep": "Eyl",
+            "oct": "Eki",
+            "nov": "Kas",
+            "dec": "Ara"
+        },
+        "languages": {
+            "en": "English",
+            "tr": "Türkçe",
+            "de": "Deutsch"
+        },
+        "form": {
+            "selectPlaceholder": "Seçiniz"
+        }
     },
-    "courses": {
+    "warnings": {
+        "youNeedAccount": {
+            "title": "Randevu oluşturmak için bir Bosphorus hesabına ihtiyacınız var.",
+            "description": "Nachhilfe Bosphorus ailesine katılmak için bizimle iletişime geçin.",
+            "button": "İletişime Geç"
+        }
+    },
+    "loginForm": {
+        "title": "Giriş Yap",
+        "description": "Bosphorus hesabınıza giriş yapın.",
+        "email": "E-posta",
+        "emailPlaceholder": "E-posta adresinizi giriniz.",
+        "password": "Şifre",
+        "passwordPlaceholder": "Şifrenizi giriniz.",
+        "button": "Giriş Yap",
+        "forgotText": "Şifrenizi mi unuttunuz? ",
+        "forgotLink": "Buraya tıklayın.",
+        "user": {
+            "student": "Öğrenci",
+            "teacher": "Eğitmen",
+            "admin": "Yönetici"
+        }
+    },
+    "navbar": {
+        "callText": "Ücretsiz Arayın (09.00 - 19.00):",
+        "home": "Ana Sayfa",
+        "gallery": "Galeri",
+        "support": "Destek",
+        "courses": "Dersler",
+        "teachers": "Eğitmenler",
+        "contact": "İletişim",
+        "about": "Hakkımızda"
+    },
+    "about": {
+        "title": "Hakkımızda",
+        "description": "Biz harika bir eğitim kurumu olarak hizmet veriyoruz."
+    },
+    "privacy": {
+        "title": "Gizlilik Politikası",
+        "description": "Lorem."
+    },
+    "terms": {
+        "title": "Kullanım Koşulları",
+        "description": "Lorem."
+    },
+    "footer": {
+        "description": "Şirketinizin hakkımızda bölümünün kısa bir versiyonu burada yer alacak.",
+        "company": {
+            "title": "Şirket",
+            "home": "Ana Sayfa",
+            "aboutUs": "Hakkımızda",
+            "terms": "Kullanım Koşulları",
+            "privacy": "Gizlilik Politikası"
+        },
+        "getInTouch": {
+            "title": "İletişim Bilgileri",
+            "address": "Waller Heerstraße 1-3, 28217 Bremen, Almanya",
+            "phone": "+49 1514 5968383",
+            "email": "info@nachhilfebosphorus.com"
+        },
+        "copyright": "© 2024 Nachhilfe Bosphorus Bremen. Tüm hakları saklıdır."
+    },
+    "home": {
+        "intro": {
+            "title": "Nachhilfe Bosphorus'a Hoş Geldiniz",
+            "description": "Bu, web sitemizin giriş metnidir. Kullanıcılar yukarıdaki başlıktan hemen sonra bunu okuyacaktır.",
+            "ctaButton": "Toplantı Ayarla",
+            "galleryTitle": "Yerimizi Keşfedin",
+            "galleryButton": "Galeriyi Görüntüle"
+        },
+        "teachersList": {
+            "title": "Ekibimiz",
+            "description": "Nachhilfe Bosphorus'un eğitmenleriyle tanışın. Deneyimli ve alanında uzman bir ekibe sahibiz.",
+            "teacherButton": "Bir Ders Ayarla"
+        },
+        "highlights": {
+            "title1": "Kişiye Özel Öğrenme Yöntemleri",
+            "description1": "Öğrenim yöntemlerimiz her öğrencinin kendine özgü öğrenme tarzına göre uyarlanır ve böylece etkili bir şekilde başarılı olmalarını sağlar.",
+            "title2": "Ücretsiz Pratik Seansları",
+            "description2": "Öğrenilen bilgileri pekiştirmek ve öğrencileri sınavlara hazırlamak için ücretsiz pratik seansları sunuyoruz.",
+            "title3": "Kişiselleştirilmiş İlerleme Takibi",
+            "description3": "Akademik ilerlemenizi ayrıntılı geri bildirimlerle izleyin ve hedeflerinize ulaşın.",
+            "title4": "Ömür Boyu Danışmanlık",
+            "description4": "Eğitmenlerimiz, öğrencilerin bilinçli eğitim ve kariyer kararları almasına yardımcı olmak için ömür boyu rehberlik sunar.",
+            "title5": "500+",
+            "description5": "Başarıya ulaştırdığımız öğrenci sayısı."
+        },
+        "support": {
+            "title": "Başarı Herkes İçin!",
+            "description": "Ulusal ve şehir bazlı desteklerle Nachhilfe kurslarına kaydolabilirsiniz.",
+            "checkButton": "Uygunluğu Kontrol Et",
+            "sectionTitle1": "Bildung und Teilhabe (BuT)",
+            "sectionDescription1": "'Bildung und Teilhabe' (BuT), düşük gelirli ailelerin çocuklarının eğitim ve sosyal faaliyetlere katılımını destekler. Bu destek ile kurs ücretlerinizi karşılayabilirsiniz.",
+            "sectionTitle2": "Bremen Pass",
+            "sectionDescription2": "Bremen Pass, Bremen bölgesindeki düşük gelirli bireylerin eğitim, spor ve kültürel etkinliklere erişimini destekler. Eğer uygunsanız, Bremen Pass yardımıyla kurs ücretlerini karşılayabilirsiniz."
+        },
+        "testimonials": {
+            "name1": "Hevi Adi",
+            "job1": "Meslek Ünvanı 1",
+            "comment1": "Okul hayatında profesyonel, samimi ve etkili bir destek arıyorsanız, doğru yerdesiniz. Kesinlikle tavsiye ederim!",
+            "name2": "İrem Bozkurt",
+            "job2": "Meslek Ünvanı 2",
+            "comment2": "Bu kurslardan çok memnunum! Eğitmenler çok motive ve bana her şeyi daha iyi anlamamda yardımcı oluyor. Notlarım önemli ölçüde yükseldi. Şiddetle tavsiye ediyorum!",
+            "name3": "Farah Youssef",
+            "job3": "Meslek Ünvanı 3",
+            "comment3": "Nachhilfe Bosphorus'taki 10. sınıf yoğun kursu çok iyi organize edilmiş. Şu anda katılıyorum ve çok memnunum. Uzman eğitmenler ve harika destek!"
+        }
+    },
+    "contactUs": {
+        "title": "Bize Ulaşın",
+        "description": "Bizimle herhangi bir şekilde iletişime geçmekten çekinmeyin. Sizinle konuşmayı çok isteriz."
+    },
+    "meetingForm": {
+        "title": "Toplantı Ayarla",
+        "description": "Bizimle tanışmak için hemen bir toplantı ayarlayın.",
+        "steps": {
+            "location": "Konum",
+            "dateTime": "Tarih ve Saat",
+            "contactInfo": "İletişim Bilgileri",
+            "confirm": "Randevuyu Onayla"
+        },
+        "buttons": {
+            "nextDate": "Sonraki: Tarih ve Saat",
+            "backLocation": "Geri: Konum",
+            "nextContact": "Sonraki: İletişim Bilgileri",
+            "backDate": "Geri: Tarih ve Saat",
+            "nextReview": "Sonraki: Gözden Geçir",
+            "approve": "Toplantıyı Onayla",
+            "startNew": "Yeni Talep",
+            "notify": "Bana Hatırlat"
+        },
+        "selectLocation": "Bir konum seçin",
+        "bookingPersonInfo": "Randevu aldığınızda şunlarla görüşeceksiniz:",
+        "selectDate": "Tarihi seçin",
+        "selectTime": "Saati seçin",
+        "yourBooking": "Randevunuz",
+        "successTitle": "Randevu talebiniz gönderildi.",
+        "successDescription": "Randevu talebinizi onaylamak için çok yakında sizinle iletişime geçeceğiz."
+    },
+    "contactForm": {
+        "title": "Çok Yakında!",
+        "description": "Bu şube henüz açık değil. Açıldığında haberdar olmak için iletişim bilgilerinizi bırakın!",
+        "notifyButton": "Beni Bilgilendir",
+        "labelFirstName": "Ad",
+        "placeholderFirstName": "Adınızı girin.",
+        "errorFirstName": "Geçerli bir e-posta adresi girin.",
+        "labelLastName": "Soyad",
+        "placeholderLastName": "Soyadınızı girin.",
+        "errorLastName": "Geçerli bir telefon numarası girin.",
+        "labelPhone": "Telefon Numarası",
+        "placeholderPhone": "+49 XXX XXXXXX",
+        "errorPhone": "Ad girilmesi zorunludur.",
+        "labelEmail": "E-posta",
+        "placeholderEmail": "adresiniz@ornek.com",
+        "errorEmail": "Soyad girilmesi zorunludur.",
+        "notifySuccessTitle": "Talebiniz gönderildi.",
+        "notifySuccessDescription": "Bu şube açıldığında önceden bilgilendirilecek ve kampanyalardan yararlanabileceksiniz."
+    },
+    "support": {
+        "title": "Eğitim Desteği",
+        "description": "Devlet veya şehir destekleriyle, çocuğunuzun okul sonrası kurs ücretlerini karşılayarak eşit eğitim fırsatlarından faydalanabilirsiniz.",
+        "but": {
+            "title": "BuT (Eğitim ve Katılım Paketi)",
+            "description": "'Bildung und Teilhabe' (BuT) programı, maddi durumu kısıtlı olan ailelerin çocuklarının eğitim ve sosyal etkinliklere erişimini destekler. Bu destek sayesinde, çocuğunuzun kurs ücretleri kısmen veya tamamen karşılanabilir. BuT, her çocuğun akademik ve sosyal olarak gelişme şansını garanti eder."
+        },
+        "bremenPass": {
+            "title": "Bremen Pass",
+            "description": "Bremen Pass, Bremen bölgesindeki ailelere mali destek sunarak eğitim programları, spor ve kültürel etkinlikler için indirimler veya ücret karşılamaları sağlar. Uygunluk durumunda, bu pass çocuğunuzun okul sonrası eğitim desteğini ulaşılabilir ve uygun maliyetli hale getirebilir."
+        }
+    },
+    "courseCategories": {
+        "viewAll": "Tümünü Gör",
         "math": "Matematik",
         "biology": "Biyoloji",
         "physics": "Fizik",
         "chemistry": "Kimya"
     },
-    "navbar": {
-        "home": "Ana Sayfa",
-        "courses": "Dersler",
-        "teachers": "Ekip",
-        "contact": "İletişim",
-        "about": "Hakkında"
+    "levels": {
+        "elementary": "İlkokul",
+        "highschool": "Lise",
+        "university": "Üniversite"
     },
-    "home": {
-        "intro": {
-            "title": "NB'ye Hoş Geldiniz",
-            "description": "Bu, Ana Sayfa'nın giriş bölümüdür."
+    "teacher": {
+        "branch": "Şube",
+        "busy": "Meşgul",
+        "available": "Müsait",
+        "lessonPicker": {
+            "title": "Ders rezervasyonu hakkında",
+            "description": "Seçtiğiniz toplantıya zamanında katılmanız gerekmektedir.",
+            "slots": "Zaman Aralıkları",
+            "bookButton": "Ders Ayarla",
+            "relatedTeachers": "İlgili Eğitmenler"
         }
     },
-    "teachers": {
-        "branch": "Branş",
-        "degree": "Derece",
-        "about": "Hakkında",
-        "busy": "Dolu",
-        "available": "Müsait"
-    },
-    "footer": {
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hen drerit urna. Pellen tesque om amet sapien fringilla.",
-        "company": {
-            "title": "ŞİRKET",
-            "home": "Ana Sayfa",
-            "aboutUs": "Hakkımızda",
-            "delivery": "?",
-            "privacy": "Gizlilik Politikası"
+    "courses": {
+        "1": {
+            "title": "Cebir Temelleri",
+            "description": "Cebirsel ifadeler ve denklemlerin temellerine giriş."
         },
-        "getInTouch": {
-            "title": "BİZE ULAŞIN",
-            "address": "Waller Heerstraße 1-3, 28217 Bremen, Almanya",
-            "phone": "+49 1514 5968383",
-            "email": "nachhilfeboshporus@gmail.com"
+        "2": {
+            "title": "Biyoloji 101",
+            "description": "Hücre yapısı ve genetik dahil biyolojinin temellerini keşfedin."
         },
-        "copyright": "Telif Hakkı 2024 @ Nachhilfe Bosphorus Edu. Co. - Tüm Hakları Saklıdır."
+        "3": {
+            "title": "Organik Kimya",
+            "description": "Organik bileşiklerin yapısını, özelliklerini ve tepkimelerini anlayın."
+        },
+        "4": {
+            "title": "Başlangıç Seviyesi Fizik",
+            "description": "Hareket, kuvvetler ve enerji ile ilgili temel kavramları öğrenin."
+        },
+        "5": {
+            "title": "Türev ve İntegral Hesaplama",
+            "description": "Limitler, türevler ve integraller üzerinde derinleşin."
+        },
+        "6": {
+            "title": "İnsan Anatomisi",
+            "description": "İnsan vücudunun yapısını ve sistemlerini inceleyin."
+        },
+        "7": {
+            "title": "Kimyasal Tepkimeler",
+            "description": "Farklı kimyasal tepkime türlerini ve bunların uygulamalarını öğrenin."
+        },
+        "8": {
+            "title": "İleri Düzey Fizik",
+            "description": "Elektromanyetizma ve kuantum mekaniği gibi karmaşık fizik konularını keşfedin."
+        },
+        "9": {
+            "title": "Geometri Temelleri",
+            "description": "Şekiller, boyutlar ve uzayın özellikleri hakkında bilgi edinin."
+        },
+        "10": {
+            "title": "Moleküler Biyoloji",
+            "description": "Hücrelerdeki biyolojik aktivitelerin moleküler temelini inceleyin."
+        }
     }
 }

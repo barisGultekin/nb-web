@@ -37,13 +37,20 @@
         }
     },
     "loginForm": {
-        "title": "",
-        "description": "",
-        "email": "",
-        "password": "",
-        "button": "",
-        "forgotText": "",
-        "forgotLink": ""
+        "title": "Login",
+        "description": "Login to your Bosphorus account.",
+        "email": "Email",
+        "emailPlaceholder": "Enter your mail address.",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password.",
+        "button": "Login",
+        "forgotText": "Forgot password? ",
+        "forgotLink": "Click here.",
+        "user": {
+            "student": "Student",
+            "teacher": "Teacher",
+            "admin": "Admin"
+        }
     },
     "navbar": {
         "callText": "Make A Free Call (09.00 - 19.00):",
@@ -59,24 +66,30 @@
         "title": "About Us",
         "description": "We are a great institution."
     },
-    "privacy": "",
-    "terms": "",
+    "privacy": {
+        "title": "Privacy Terms",
+        "description": "Lorem."
+    },
+    "terms": {
+        "title": "Terms of Usage",
+        "description": "Lorem."
+    },
     "footer": {
-        "description": "",
+        "description": "This will be a shorter version of your company's about us section.",
         "company": {
-            "title": "",
-            "home": "",
-            "aboutUs": "",
-            "terms": "",
-            "privacy": ""
+            "title": "Company",
+            "home": "Home",
+            "aboutUs": "About Us",
+            "terms": "Terms of Usage",
+            "privacy": "Privacy Policies"
         },
         "getInTouch": {
-            "title": "",
-            "address": "",
-            "phone": "",
-            "email": ""
+            "title": "Contact Info",
+            "address": "Waller Heerstraße 1-3, 28217 Bremen, Germany",
+            "phone": "+49 1514 5968383",
+            "email": "info@nachhilfebosphorus.com"
         },
-        "copyright": ""
+        "copyright": "© 2024 Nachhilfe Bosphorus Bremen. All rights reserved."
     },
     "home": {
         "intro": {
@@ -89,19 +102,19 @@
         "teachersList": {
             "title": "Our Team",
             "description": "Meet the teachers of Nachhilfe Bosphrous. Our well-equipped team are all professionals.",
-            "teacherButton": ""
+            "teacherButton": "Book a session"
         },
         "highlights": {
             "title1": "Tailored Learning Methods",
-            "description1": "1",
+            "description1": "Our teaching methods are customized to match each student's unique learning style, ensuring they grasp concepts effectively and excel academically.",
             "title2": "Free Practice Sessions",
-            "description2": "2",
+            "description2": "We offer complimentary practice sessions to reinforce learning, helping students prepare for exams with confidence and ease.",
             "title3": "Personalized Progress Tracking",
-            "description3": "3",
+            "description3": "Track your academic growth with detailed feedback and insights, helping you stay on track and achieve your goals.",
             "title4": "Consultancy For Life",
-            "description4": "4",
+            "description4": "Our tutors provide lifelong guidance to help students make informed academic and career decisions for a successful future.",
             "title5": "500+",
-            "description5": "Students brought to succes."
+            "description5": "Students brought to success."
         },
         "support": {
             "title": "Success is for everyone!",
@@ -144,8 +157,8 @@
             "backDate": "Back: Date & Time",
             "nextReview": "Next: Review",
             "approve": "Approve Meeting",
-            "startNew": "",
-            "notify": ""
+            "startNew": "Start a new request",
+            "notify": "Notify Me"
         },
         "selectLocation": "Select a location",
         "bookingPersonInfo": "When you make the booking. You will meet with:",
@@ -159,39 +172,35 @@
         "title": "Coming Soon!",
         "description": "This branch is not open yet. Please leave your contact information to be notified when it opens!",
         "notifyButton": "Notify Me",
-
         "labelFirstName": "First Name",
         "placeholderFirstName": "Your first name.",
         "errorFirstName": "Please enter a valid email address.",
-
         "labelLastName": "Last Name",
         "placeholderLastName": "Your last name.",
         "errorLastName": "Please enter a valid phone number.",
-
         "labelPhone": "Phone Number",
         "placeholderPhone": "+49 XXX XXXXXX",
         "errorPhone": "First name is required.",
-
         "labelEmail": "Email",
         "placeholderEmail": "youraddress@example.com",
         "errorEmail": "Last name is required.",
-
         "notifySuccessTitle": "Your request is sent.",
         "notifySuccessDescription": "When this branch is set to open you will be notified beforehand and will be able to benefit from promotions."
     },
     "support": {
-        "title": "",
-        "description": "",
+        "title": "Learning Support",
+        "description": "With government or city-supplied supports, you can cover your child's fees for after-school courses, ensuring equal opportunities for education and growth.",
         "but": {
-            "title": "",
-            "description": ""
+            "title": "BuT (Education and Participation Package)",
+            "description": "The 'Bildung und Teilhabe' (BuT) program helps families with limited financial resources access educational and extracurricular opportunities for their children. Through this support, your child’s after-school course fees can be partially or fully covered. BuT ensures that every child has the chance to thrive academically and socially."
         },
         "bremenPass": {
-            "title": "",
-            "description": ""
+            "title": "Bremen Pass",
+            "description": "The Bremen Pass provides financial assistance to families in the Bremen region, offering discounts or coverage for educational programs, sports, and cultural activities. If you qualify, this pass can help make after-school learning support accessible and affordable for your child."
         }
     },
     "courseCategories": {
+        "viewAll": "View All",
         "math": "Math",
         "biology": "Biology",
         "physics": "Physics",
@@ -212,6 +221,48 @@
             "slots": "Time Slots",
             "bookButton": "Book Lesson",
             "relatedTeachers": "Related Teachers"
+        }
+    },
+    "courses": {
+        "1": {
+            "title": "Algebra Basics",
+            "description": "An introduction to the fundamentals of algebraic expressions and equations."
+        },
+        "2": {
+            "title": "Biology 101",
+            "description": "Explore the basics of biology including cell structure and genetics."
+        },
+        "3": {
+            "title": "Organic Chemistry",
+            "description": "Understand the structure, properties, and reactions of organic compounds."
+        },
+        "4": {
+            "title": "Physics for Beginners",
+            "description": "Learn the fundamental concepts of motion, forces, and energy."
+        },
+        "5": {
+            "title": "Calculus",
+            "description": "Dive into limits, derivatives, and integrals in calculus."
+        },
+        "6": {
+            "title": "Human Anatomy",
+            "description": "Study the structure and systems of the human body."
+        },
+        "7": {
+            "title": "Chemical Reactions",
+            "description": "Learn about different types of chemical reactions and their applications."
+        },
+        "8": {
+            "title": "Advanced Physics",
+            "description": "Explore complex topics in physics such as electromagnetism and quantum mechanics."
+        },
+        "9": {
+            "title": "Geometry Fundamentals",
+            "description": "Learn about shapes, sizes, relative positions, and properties of space."
+        },
+        "10": {
+            "title": "Molecular Biology",
+            "description": "Study the molecular basis of biological activity in cells."
         }
     }
 }
