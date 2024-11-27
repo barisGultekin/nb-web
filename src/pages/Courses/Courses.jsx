@@ -45,13 +45,14 @@ function Courses() {
           onFilterClick={handleFilterClick}
           onAllFiltersClick={handleAllFiltersClick}
           showAllSelector={true}
+          filterLabelPrefix={"courseCategories"}
         />
       </div>
 
       <div className="courses-list">
         {filteredCourses.length > 0 ? (
           filteredCourses.map((course) => (
-            <CourseCard key={course.name} course={course} />
+            <CourseCard key={course.id} course={course} />
           ))
         ) : (
           <p>no courses</p>

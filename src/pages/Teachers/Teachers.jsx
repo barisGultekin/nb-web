@@ -55,7 +55,7 @@ function Teachers() {
           selectedFilter={selectedBranch}
           onFilterClick={handleFilterClick}
           onAllFiltersClick={handleAllFiltersClick}
-          filterLabelPrefix="courses"
+          filterLabelPrefix="courseCategories"
           showAllSelector={true}
         />
       </div>

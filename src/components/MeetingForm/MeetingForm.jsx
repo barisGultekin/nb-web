@@ -30,7 +30,7 @@ const MeetingForm = ({ refProp }) => {
   // INITIAL FORM STATE
   const [step, setStep] = useState(1)
 
-  const [location, setLocation] = useState('Waller')
+  const [location, setLocation] = useState(0)
   const [selectedDate, setSelectedDate] = useState('')
   const [availableHours, setAvailableHours] = useState([])
   const [selectedTime, setSelectedTime] = useState('')
@@ -44,11 +44,11 @@ const MeetingForm = ({ refProp }) => {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [isNotifyForm, setIsNotifyForm] = useState(false)
 
-  const branchData = location ? branches[location] : null
+  const branchData = location >= 0 ? branches[location] : null
 
   // SET AVAILABLE HOURS DEPENDING ON LOCATION AND DATE
   useEffect(() => {
-    if (location && branchData && branchData.open && selectedDate) {
+    if (location >= 0 && branchData && branchData.open && selectedDate) {
       const dateData = branchData.dates.find(
         (entry) => entry.date === selectedDate
       )
@@ -85,7 +85,7 @@ const MeetingForm = ({ refProp }) => {
 
   // FORM HANDLERS
   const handleNext = () => {
-    if (step === 1 && location) {
+    if (step === 1 && location >= 0) {
       setStep(2) // Date & Time
     } else if (step === 2 && selectedDate && selectedTime) {
       setStep(3) // Contact Info
@@ -102,7 +102,7 @@ const MeetingForm = ({ refProp }) => {
 
   const resetForm = () => {
     setStep(1)
-    setLocation('')
+    setLocation(0)
     setSelectedDate('')
     setSelectedTime('')
     setContactInfo({
@@ -202,7 +202,7 @@ const MeetingForm = ({ refProp }) => {
 
           {step === 4 && (
             <ReviewStep
-              location={location}
+              location={branches[location].name}
               selectedDate={selectedDate}
               selectedTime={selectedTime}
               contactInfo={contactInfo}
