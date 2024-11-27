@@ -38,10 +38,17 @@ const T = {
         TITLE: "loginForm.title",
         DESCRIPTION: "loginForm.description",
         EMAIL: "loginForm.email",
+        EMAIL_PLACEHOLDER: "loginForm.emailPlaceholder",
         PASSWORD: "loginForm.password",
+        PASSWORD_PLACEHOLDER: "loginForm.passwordPlaceholder",
         BUTTON: "loginForm.button",
         FORGOT_TEXT: "loginForm.forgotText",
         FORGOT_LINK: "loginForm.forgotLink",
+        USER: {
+            STUDENT: "loginForm.user.student",
+            TEACHER: "loginForm.user.teacher",
+            ADMIN: "loginForm.user.admin",
+        }
     },
     NAVBAR: {
         CALL_TEXT: "navbar.callText",
@@ -57,8 +64,14 @@ const T = {
         TITLE: "about.title",
         DESCRIPTION: "about.description"
     },
-    PRIVACY: "privacy",
-    TERMS: "terms",
+    PRIVACY: {
+        TITLE: "privacy.title",
+        DESCRIPTION: "privacy.description"
+    },
+    TERMS: {
+        TITLE: "terms.title",
+        DESCRIPTION: "terms.description"
+    },
     FOOTER: {
         DESCRIPTION: "footer.description",
         COMPANY: {
@@ -212,6 +225,48 @@ const T = {
             RELATED_TEACHERS: "teacher.lessonPicker.relatedTeachers",
         },
     },
+    COURSES: {
+        1: {
+            TITLE: "courses.1.title",
+            DESCRIPTION: "courses.1.description"
+        },
+        2: {
+            TITLE: "courses.2.title",
+            DESCRIPTION: "courses.2.description"
+        },
+        3: {
+            TITLE: "courses.3.title",
+            DESCRIPTION: "courses.3.description"
+        },
+        4: {
+            TITLE: "courses.4.title",
+            DESCRIPTION: "courses.4.description"
+        },
+        5: {
+            TITLE: "courses.5.title",
+            DESCRIPTION: "courses.5.description"
+        },
+        6: {
+            TITLE: "courses.6.title",
+            DESCRIPTION: "courses.6.description"
+        },
+        7: {
+            TITLE: "courses.7.title",
+            DESCRIPTION: "courses.7.description"
+        },
+        8: {
+            TITLE: "courses.8.title",
+            DESCRIPTION: "courses.8.description"
+        },
+        9: {
+            TITLE: "courses.9.title",
+            DESCRIPTION: "courses.9.description"
+        },
+        10: {
+            TITLE: "courses.10.title",
+            DESCRIPTION: "courses.10.description"
+        }
+    }
 };
 
 export { T };
