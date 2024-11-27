@@ -7,6 +7,8 @@ import BranchInfo from "src/components/ContactInfo/components/BranchInfo/BranchI
 import { useTranslation } from "react-i18next";
 import { T } from "../../hooks/useTranslationMap";
 
+import getImageUrl from "../../utils/getImgUrl";
+
 const ContactInfo = ({ scrollToMeetingForm }) => {
   const { t } = useTranslation();
 
@@ -14,7 +16,7 @@ const ContactInfo = ({ scrollToMeetingForm }) => {
     <div className="contactInfo">
       <div className="contactUs">
         <div className="img-wrapper">
-          <img src="/assets/mock/contactUsPics/contactUs.png" alt="contactUs" />
+          <img src={getImageUrl("site/contactUs.png")} alt="contactUs" />
         </div>
 
         <div className="contactInfo-wrapper">

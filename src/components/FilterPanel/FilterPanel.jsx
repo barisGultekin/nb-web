@@ -57,7 +57,7 @@ const FilterOption = ({
     return (
         <div
             key={filter}
-            className={`filter-button ${selectedFilter === filter.toLowerCase() ? "active" : ""
+            className={`filter-button ${selectedFilter === filter ? "active" : ""
                 }`}
             onClick={handleClick}
         >

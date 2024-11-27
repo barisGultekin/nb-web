@@ -9,12 +9,10 @@ import UpcomingBranch from "./components/UpcomingBranch.jsx";
 import { branches } from "../../../../tempData/branches.js";
 
 const BranchInfo = ({ scrollToMeetingForm }) => {
-    const [selectedBranch, setSelectedBranch] = useState(branches.Waller);
-
-    console.log("selected branch:", selectedBranch);
+    const [selectedBranch, setSelectedBranch] = useState(branches[0]);
 
     const handleFilterClick = (filter) => {
-        const branch = Object.values(branches).find((branch) => branch.name === filter);
+        const branch = branches.find((branch) => branch.name === filter);
         if (branch) {
             setSelectedBranch(branch);
         }

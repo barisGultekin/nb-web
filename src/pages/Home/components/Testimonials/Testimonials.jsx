@@ -6,6 +6,8 @@ import { T } from "../../../../hooks/useTranslationMap";
 
 import Testimonial from "./Testimonial/Testimonial";
 
+import getImageUrl from "../../../../utils/getImgUrl";
+
 const Testimonials = () => {
   const { t } = useTranslation();
   const [personIndex, setPersonIndex] = useState(0);
@@ -16,21 +18,21 @@ const Testimonials = () => {
       name: t(T.HOME.TESTIMONIALS.NAME_1),
       job: t(T.HOME.TESTIMONIALS.JOB_1),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_1),
-      url: "/assets/mock/testimonialPics/t1.png",
+      url: getImageUrl("ui/pp-placeholder.png"),
     },
     {
       id: 2,
       name: t(T.HOME.TESTIMONIALS.NAME_2),
       job: t(T.HOME.TESTIMONIALS.JOB_2),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_2),
-      url: "/assets/mock/testimonialPics/t2.png",
+      url: getImageUrl("ui/pp-placeholder.png"),
     },
     {
       id: 3,
       name: t(T.HOME.TESTIMONIALS.NAME_3),
       job: t(T.HOME.TESTIMONIALS.JOB_3),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_3),
-      url: "/assets/mock/testimonialPics/t3.png",
+      url: getImageUrl("ui/pp-placeholder.png"),
     },
   ];
 
@@ -57,7 +59,7 @@ const Testimonials = () => {
     <div className="testimonials">
       <div className="rating-img">
         <img
-          src="/assets/mock/testimonialPics/rating.png"
+          src={getImageUrl("site/rating.png")}
           alt="Google Rating: 4.9"
         />
       </div>

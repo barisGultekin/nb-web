@@ -53,6 +53,8 @@ $side-padding: 0.8em;
       margin-left: auto;
       font-size: 0.9em;
       color: $text-inactive;
+
+      @include flex-center;
     }
   }
 
@@ -78,6 +80,8 @@ $side-padding: 0.8em;
     display: none;
     z-index: 10;
 
+    overflow: hidden;
+
     .dropdown-option {
       padding: 0.8em;
       cursor: pointer;
@@ -86,8 +90,9 @@ $side-padding: 0.8em;
       }
 
       &.selected {
-        background-color: $primary;
-        color: white;
+        background-color: $primary-bg;
+        color: $primary;
+        border: 0;
       }
     }
   }

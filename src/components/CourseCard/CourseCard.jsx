@@ -17,8 +17,8 @@ const CourseCard = ({ course }) => {
       <div className="course-info">
         <div className={`field-bar ${course.field}`} />
         <div className="content">
-          <h2>{course.title}</h2>
-          <p>{course.description}</p>
+          <h2>{t(T.COURSES[course.id].TITLE)}</h2>
+          <p>{t(T.COURSES[course.id].DESCRIPTION)}</p>
         </div>
       </div>
       <Tag text={t(courseLevelText)} color={course.level} />

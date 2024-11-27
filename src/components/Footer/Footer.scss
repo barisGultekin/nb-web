@@ -3,6 +3,7 @@
 
 .footer {
   @include vertical-stack();
+  width: 100%;
 
   h2 {
     color: $text-light;

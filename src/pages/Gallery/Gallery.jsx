@@ -1,41 +1,42 @@
-import React, { useState } from "react";
-import "./Gallery.scss";
+import React, { useState } from 'react'
+import './Gallery.scss'
 
-import Lightbox from "yet-another-react-lightbox";
-import Counter from "yet-another-react-lightbox/plugins/counter";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/counter.css";
+import Lightbox from 'yet-another-react-lightbox'
+import Counter from 'yet-another-react-lightbox/plugins/counter'
+import 'yet-another-react-lightbox/styles.css'
+import 'yet-another-react-lightbox/plugins/counter.css'
 
-import SkeletonLoader from "../../components/SkeletonLoader/SkeletonLoader";
+import SkeletonLoader from '../../components/SkeletonLoader/SkeletonLoader'
 
-import { gallery } from "./galleryData";
+import { gallery } from './galleryData'
+
+import { useTranslation } from 'react-i18next';
+import { T } from '../../hooks/useTranslationMap'
 
 function Gallery() {
-  const [index, setIndex] = useState(-1);
+  const { t } = useTranslation();
+
+  const [index, setIndex] = useState(-1)
 
   const [loadingImages, setLoadingImages] = useState(
     Array(gallery.length).fill(true)
-  );
+  )
 
-  // TODO: REMOVE TIMEOUT IN PRODUCTION
   const handleImageLoad = (imageIndex) => {
-    setTimeout(() => {
-      setLoadingImages((prevState) => {
-        const newLoadingState = [...prevState];
-        newLoadingState[imageIndex] = false;
-        return newLoadingState;
-      });
-    }, 1000); // simulated delay
-  };
+    setLoadingImages((prevState) => {
+      const newLoadingState = [...prevState]
+      newLoadingState[imageIndex] = false
+      return newLoadingState
+    })
+  }
 
   const handleClickImage = (index) => {
-    setIndex(index);
-    console.log(index);
-  };
+    setIndex(index)
+  }
 
   return (
     <div className="gallery">
-      <h1>Gallery</h1>
+      <h1>{t(T.NAVBAR.GALLERY)}</h1>
 
       <div className="images-list">
         {gallery.map((image, index) => (
@@ -43,13 +44,13 @@ function Gallery() {
             {loadingImages[index] && <SkeletonLoader />}
             <img
               src={image.src}
-              alt={image.data}
-              loading="lazy" 
+              alt={image.title}
+              loading="lazy"
               onClick={() => {
-                handleClickImage(index);
+                handleClickImage(index)
               }}
               onLoad={() => handleImageLoad(index)}
-              style={{ display: loadingImages[index] ? "none" : "block" }}
+              style={{ display: loadingImages[index] ? 'none' : 'block' }}
             />
           </div>
         ))}
@@ -58,15 +59,15 @@ function Gallery() {
       <Lightbox
         open={index >= 0}
         close={() => {
-          setIndex(-1);
+          setIndex(-1)
         }}
         index={index}
         slides={gallery}
         plugins={[Counter]}
-        counter={{ container: { style: { top: "unset", bottom: 0 } } }}
+        counter={{ container: { style: { top: 'unset', bottom: 0 } } }}
       />
     </div>
-  );
+  )
 }
 
-export default Gallery;
+export default Gallery

@@ -1,0 +1,14 @@
+@import 'src/styles/variables.scss';
+@import 'src/styles/mixins.scss';
+
+.legals-page {
+  min-height: 90vh;
+  width: 100%;
+  @include vertical-stack($justify: space-between);
+
+  .legals-content {
+    width: 100%;
+    @include vertical-stack($align: flex-start, $gap: $space);
+    padding: $space 0;
+  }
+}

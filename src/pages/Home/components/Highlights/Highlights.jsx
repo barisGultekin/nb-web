@@ -4,6 +4,8 @@ import './Highlights.scss'
 import { useTranslation } from 'react-i18next'
 import { T } from '../../../../hooks/useTranslationMap'
 
+import getImageUrl from '../../../../utils/getImgUrl'
+
 const Highlights = () => {
   const { t } = useTranslation()
 
@@ -15,7 +17,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_1)}</p>
         </div>
         <div className="image-lg">
-          <img src="/assets/mock/highlightpics/students.png" alt="Students" />
+          <img src={getImageUrl("site/students.png")} alt="Students" />
         </div>
       </div>
 
@@ -25,7 +27,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_2)}</p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/practice.png" alt="Practice" />
+          <img src={getImageUrl("site/practice.png")} alt="Practice" />
         </div>
       </div>
 
@@ -35,7 +37,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_3)}</p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/tracking.png" alt="Tracking" />
+          <img src={getImageUrl("site/tracking.png")} alt="Tracking" />
         </div>
       </div>
 
@@ -45,7 +47,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_4)}</p>
         </div>
         <div className="image">
-          <img src="/assets/mock/highlightpics/graduate.png" alt="Graduation" />
+          <img src={getImageUrl("site/graduate.png")} alt="Graduation" />
         </div>
       </div>
 
@@ -53,7 +55,7 @@ const Highlights = () => {
         <p>{t(T.HOME.HIGHLIGHTS.TITLE_5)}</p>
         <h3>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_5)}</h3>
         <img
-          src="/assets/mock/highlightpics/silhouette.svg"
+          src={getImageUrl("site/silhouette.svg")}
           alt="Nachhilfe Bosphorus"
         />
       </div>

@@ -2,13 +2,16 @@ import React, { useState, useEffect, useRef } from "react";
 import "./Navbar.scss";
 
 import { NavLink } from "react-router-dom";
+import { scrollToTop } from "src/hooks/useScroll.js";
+
 import { useTranslation } from "react-i18next";
+import { T } from "../../hooks/useTranslationMap";
 
 import Button from "../ui/Button/Button";
 import { useIcon, ICONS } from "../../hooks/useIcon";
 import { BUTTON_PROPS } from "../../hooks/useNameMap";
-import { scrollToTop } from "src/hooks/useScroll.js";
-import { T } from "../../hooks/useTranslationMap";
+
+import getImageUrl from "../../utils/getImgUrl";
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
@@ -108,7 +111,7 @@ const Navbar = () => {
   return (
     <div className={`navbar ${isScrolled ? "scrolled" : ""}`}>
       <NavLink to="/" className="logo" onClick={scrollToTop}>
-        <img src="/assets/logo.svg" alt={t(T.UI.LOGO_ALT)} />
+        <img src={getImageUrl("logo/main.svg")} alt={t(T.UI.LOGO_ALT)} />
       </NavLink>
 
       <div className="contact-banner">

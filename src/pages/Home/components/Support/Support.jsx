@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../../../../components/ui/Button/Button'
 import { BUTTON_PROPS } from '../../../../hooks/useNameMap'
 
+import getImageUrl from '../../../../utils/getImgUrl'
+
 function Support() {
   const navigate = useNavigate()
 
@@ -38,7 +40,7 @@ function Support() {
             <p>{t(T.HOME.SUPPORT.SECTION_DESCRIPTION_1)}</p>
           </div>
           <div className="image-wrapper">
-            <img src="/assets/mock/supportPics/bundes.svg" alt="BuT" />
+            <img src={getImageUrl("site/bundes.svg")} alt="BuT" />
           </div>
         </div>
 
@@ -48,7 +50,7 @@ function Support() {
             <p>{t(T.HOME.SUPPORT.SECTION_DESCRIPTION_2)}</p>
           </div>
           <div className="image-wrapper">
-            <img src="/assets/mock/supportPics/bremen.svg" alt="Bremen Pass" />
+            <img src={getImageUrl("site/bremen.svg")} alt="Bremen Pass" />
           </div>
         </div>
       </div>

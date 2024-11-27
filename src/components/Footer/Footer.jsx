@@ -1,9 +1,13 @@
 import React from "react";
+
 import { useTranslation } from "react-i18next";
 import { T } from "../../hooks/useTranslationMap";
+
 import { NavLink } from "react-router-dom";
 
 import "./Footer.scss";
+
+import getImageUrl from "../../utils/getImgUrl";
 
 const Footer = () => {
     const { t } = useTranslation();
@@ -12,7 +16,7 @@ const Footer = () => {
         <footer className="footer">
             <div className="wrapper">
                 <div className="footnote">
-                    <img src="/assets/logo.svg" alt="Logo" />
+                    <img src={getImageUrl("logo/mono_dark.svg")} alt="Logo" />
                     <p>{t(T.FOOTER.DESCRIPTION)}</p>
                 </div>
                 <div className="company">

@@ -11,6 +11,8 @@ import ImageSlider from "./ImageSlider/ImageSlider";
 import { useTranslation } from "react-i18next";
 import { T } from "../../../../hooks/useTranslationMap";
 
+import getImageUrl from "../../../../utils/getImgUrl";
+
 const Header = ({ scrollToMeetingForm }) => {
   const navigate = useNavigate();
 
@@ -30,7 +32,7 @@ const Header = ({ scrollToMeetingForm }) => {
           />
         </div>
         <div className="illustration">
-          <img src="assets/mock/introPics/thumbs.png" alt="illustration" />
+          <img src={getImageUrl("site/thumbs.png")} alt="illustration" />
         </div>
       </div>
       <div className="header-gallery">

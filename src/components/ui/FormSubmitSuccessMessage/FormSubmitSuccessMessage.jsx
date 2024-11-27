@@ -33,7 +33,7 @@ const FormSubmitSuccessMessage = ({ isNotifyMe, buttonOnClick }) => {
       <div className="button-bar">
         <Button
           onClick={buttonOnClick}
-          text="Start a New Request"
+          text={t(T.MEETING_FORM.BUTTONS.START_NEW)}
           variant={BUTTON_PROPS.VARIANT.PRIMARY}
         />
       </div>
