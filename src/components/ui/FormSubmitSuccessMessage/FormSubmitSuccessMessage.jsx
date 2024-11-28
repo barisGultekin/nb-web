@@ -9,6 +9,8 @@ import { BUTTON_PROPS } from 'src/hooks/useNameMap.jsx'
 import { useTranslation } from 'react-i18next'
 import { T } from '../../../hooks/useTranslationMap'
 
+import getImageUrl from '../../../utils/getImgUrl'
+
 // TODO: Refactor into a proper component with dynamic context or design?
 
 const FormSubmitSuccessMessage = ({ isNotifyMe, buttonOnClick }) => {
@@ -28,7 +30,7 @@ const FormSubmitSuccessMessage = ({ isNotifyMe, buttonOnClick }) => {
         </p>
       </div>
       <div className="success-img-wrapper">
-        <img src="assets/mock/uiPics/approval.png" alt="Approved" />
+        <img src={getImageUrl("ui/approval.png")} alt="Approved" />
       </div>
       <div className="button-bar">
         <Button
