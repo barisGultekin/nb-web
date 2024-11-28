@@ -1,6 +1,9 @@
 import React, { useEffect } from "react";
 import "./DateTimePicker.scss";
 
+import { useTranslation } from "react-i18next";
+import { T } from "../../hooks/useTranslationMap";
+
 const DateTimePicker = ({
   selectedDate,
   setSelectedDate,
@@ -8,24 +11,24 @@ const DateTimePicker = ({
   setSelectedTime,
   availableHours,
   availabilityData,
-  dateLabel = "Select a Date",
-  timeLabel = "Select a Time",
 }) => {
+  const { t } = useTranslation();
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const monthAcronyms = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      t(T.UI.MONTHS.JAN),
+      t(T.UI.MONTHS.FEB),
+      t(T.UI.MONTHS.MAR),
+      t(T.UI.MONTHS.APR),
+      t(T.UI.MONTHS.MAY),
+      t(T.UI.MONTHS.JUN),
+      t(T.UI.MONTHS.JUL),
+      t(T.UI.MONTHS.AUG),
+      t(T.UI.MONTHS.SEP),
+      t(T.UI.MONTHS.OCT),
+      t(T.UI.MONTHS.NOV),
+      t(T.UI.MONTHS.DEC),
     ];
     const day = date.getDate();
     const month = monthAcronyms[date.getMonth()];
@@ -43,7 +46,7 @@ const DateTimePicker = ({
   return (
     <div className="time-date">
       <div className="pick-row">
-        <p>{dateLabel}</p>
+        <p>{t(T.MEETING_FORM.SELECT_DATE)}</p>
         <div className="pick-list">
           {availabilityData.map((entry) => {
             const { month, day } = formatDate(entry.date);
@@ -68,7 +71,7 @@ const DateTimePicker = ({
       </div>
 
       <div className="pick-row">
-        <p>{timeLabel}</p>
+        <p>{t(T.MEETING_FORM.SELECT_TIME)}</p>
         <div className="pick-list">
           {availableHours.map((hour) => (
             <div

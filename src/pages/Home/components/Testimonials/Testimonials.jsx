@@ -1,30 +1,50 @@
 import React, { useEffect, useState } from "react";
 import "./Testimonials.scss";
 
-import { useIcon, ICONS } from "../../../../hooks/useIcon";
-
-import { testimonialData } from "./testimonialData";
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
 
 import Testimonial from "./Testimonial/Testimonial";
 
+import getImageUrl from "../../../../utils/getImgUrl";
+
 const Testimonials = () => {
-  const [personIndex, setPersonIndex] = useState(1);
+  const { t } = useTranslation();
+  const [personIndex, setPersonIndex] = useState(0);
+
+  const testimonialData = [
+    {
+      id: 1,
+      name: t(T.HOME.TESTIMONIALS.NAME_1),
+      job: t(T.HOME.TESTIMONIALS.JOB_1),
+      comment: t(T.HOME.TESTIMONIALS.COMMENT_1),
+      url: getImageUrl("ui/pp-placeholder.png"),
+    },
+    {
+      id: 2,
+      name: t(T.HOME.TESTIMONIALS.NAME_2),
+      job: t(T.HOME.TESTIMONIALS.JOB_2),
+      comment: t(T.HOME.TESTIMONIALS.COMMENT_2),
+      url: getImageUrl("ui/pp-placeholder.png"),
+    },
+    {
+      id: 3,
+      name: t(T.HOME.TESTIMONIALS.NAME_3),
+      job: t(T.HOME.TESTIMONIALS.JOB_3),
+      comment: t(T.HOME.TESTIMONIALS.COMMENT_3),
+      url: getImageUrl("ui/pp-placeholder.png"),
+    },
+  ];
 
   // BUTTON HANDLERS
   const handleNextPerson = () => {
-    if (personIndex === testimonialData.length - 1) {
-      setPersonIndex(0);
-    } else {
-      setPersonIndex(personIndex + 1);
-    }
+    setPersonIndex((prevIndex) => (prevIndex + 1) % testimonialData.length);
   };
 
   const handlePrevPerson = () => {
-    if (personIndex === 0) {
-      setPersonIndex(testimonialData.length - 1);
-    } else {
-      setPersonIndex(personIndex - 1);
-    }
+    setPersonIndex(
+      (prevIndex) => (prevIndex - 1 + testimonialData.length) % testimonialData.length
+    );
   };
 
   useEffect(() => {
@@ -33,13 +53,13 @@ const Testimonials = () => {
     }, 3000);
 
     return () => clearInterval(intervalId);
-  }, [personIndex]);
+  }, []);
 
   return (
     <div className="testimonials">
       <div className="rating-img">
         <img
-          src="/assets/mock/testimonialPics/rating.png"
+          src={getImageUrl("site/rating.png")}
           alt="Google Rating: 4.9"
         />
       </div>

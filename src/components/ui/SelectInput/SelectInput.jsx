@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './SelectInput.scss';
 
+import { useIcon, ICONS } from '../../../hooks/useIcon';
+
 const SelectInput = ({
   icon,
   value,
@@ -28,20 +30,20 @@ const SelectInput = ({
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         {...props}
       >
-        {value ? (
-          <span className="selected-value">{value}</span>
+        {value >= 0 ? (
+          <span className="selected-value">{options[value].label}</span>
         ) : (
           <span className="placeholder">{placeholder}</span>
         )}
-        <span className="dropdown-icon">▼</span>
+        <span className="dropdown-icon">{useIcon(ICONS.CHEVRON_DOWN)}</span>
       </div>
       {isDropdownOpen && (
         <ul className="dropdown">
-          {options.map((option) => (
+          {options.map((option, index) => (
             <li
-              key={option.value}
-              className={`dropdown-option ${value === option.value ? 'selected' : ''}`}
-              onClick={() => handleSelectOption(option.value)}
+              key={option.value.id}
+              className={`dropdown-option ${value === index ? 'selected' : ''}`}
+              onClick={() => handleSelectOption(index)}
             >
               {option.label}
             </li>

@@ -8,27 +8,31 @@ import { BUTTON_PROPS } from "../../../../hooks/useNameMap";
 
 import ImageSlider from "./ImageSlider/ImageSlider";
 
-// TODO: Add language support and content
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
+
+import getImageUrl from "../../../../utils/getImgUrl";
 
 const Header = ({ scrollToMeetingForm }) => {
   const navigate = useNavigate();
+
+  const { t } = useTranslation();
 
   return (
     <div className="header">
       <div className="header-intro">
         <div className="content">
-          <h1>Path to Success Starts Here</h1>
+          <h1>{t(T.HOME.INTRO.TITLE)}</h1>
           <p>
-            Unlock your potential with our engaging after-school programs. From
-            academic support to creative exploration.
+          {t(T.HOME.INTRO.DESCRIPTION)}
           </p>
           <Button
-            text="Book a Meeting"
+            text={t(T.HOME.INTRO.CTA_BUTTON)}
             onClick={scrollToMeetingForm}
           />
         </div>
         <div className="illustration">
-          <img src="assets/mock/introPics/thumbs.png" alt="illustration" />
+          <img src={getImageUrl("site/thumbs.png")} alt="illustration" />
         </div>
       </div>
       <div className="header-gallery">
@@ -36,9 +40,9 @@ const Header = ({ scrollToMeetingForm }) => {
           <ImageSlider />
         </div>
         <div className="content">
-          <h2>Explore our space</h2>
+          <h2>{t(T.HOME.INTRO.GALLERY_TITLE)}</h2>
           <Button
-            text="View Gallery"
+            text={t(T.HOME.INTRO.GALLERY_BUTTON)}
             variant={BUTTON_PROPS.VARIANT.SECONDARY}
             onClick={() => {
               navigate("/gallery");

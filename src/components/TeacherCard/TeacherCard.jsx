@@ -1,17 +1,18 @@
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { T } from '../../hooks/useTranslationMap'
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import './TeacherCard.scss'
+import { useTranslation } from 'react-i18next';
+import { T } from '../../hooks/useTranslationMap';
+
+import './TeacherCard.scss';
 
 const TeacherCard = ({ teacher }) => {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const handleCardClick = () => {
-    navigate(`/teacher/${teacher._id}`)
-  }
+    navigate(`/teacher/${teacher._id}`);
+  };
 
   return (
     <div className="teacher-card" onClick={handleCardClick}>
@@ -20,16 +21,26 @@ const TeacherCard = ({ teacher }) => {
       </div>
 
       <div className="teacher-info">
+        {/* Teacher status */}
         <div className={`teacher-status ${teacher.status.toLowerCase()}`}>
           <span className="status-indicator"></span>
-          {t(T.TEACHERS[teacher.status.toUpperCase()])}
+          {t(T.TEACHER[teacher.status.toUpperCase()] || `teacher.${teacher.status.toLowerCase()}`)}
         </div>
+
+        {/* Teacher name */}
         <h3>{teacher.fullName}</h3>
-        <p>{t(T.COURSES[teacher.fields[0].toUpperCase()])}</p>{' '}
-        {/* TODO: Fix card display for multiple fields. */}
+
+        {/* Teacher fields */}
+        <p>
+          {teacher.fields && teacher.fields.length > 0
+            ? teacher.fields
+                .map((field) => t(T.COURSE_CATEGORIES[field.toUpperCase()] || `courseCategories.${field.toLowerCase()}`))
+                .join(', ')
+            : "Not specified."}
+        </p>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default TeacherCard
+export default TeacherCard;

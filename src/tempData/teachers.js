@@ -1,12 +1,11 @@
+import getImageUrl from "../utils/getImgUrl"
+
 export const teachers = [
   {
     _id: 'ahmet-yilmaz',
     fullName: 'Ahmet Yılmaz',
-    image: '/assets/mock/teacherPics/ahmet_yilmaz.jpg',
+    image: getImageUrl("/teachers/ahmet_yilmaz.jpg"),
     fields: ['Math'],
-    degree: 'Universität Bremen, Mathematics',
-    about: 'A passionate math teacher with over 10 years of experience.',
-    languages: ['tr', 'en'],
     status: 'Available',
     availableHours: [
       {
@@ -32,11 +31,8 @@ export const teachers = [
   {
     _id: 'sarah-schmidt',
     fullName: 'Sarah Schmidt',
-    image: '/assets/mock/teacherPics/sarah_schmidt.jpg',
+    image: getImageUrl("/teachers/sarah_schmidt.jpg"),
     fields: ['Biology'],
-    degree: 'TU Berlin, Chemistry',
-    about: 'A research-oriented teacher specialized in science education.',
-    languages: ['de', 'en'],
     status: 'Available',
     availableHours: [
       {
@@ -62,11 +58,8 @@ export const teachers = [
   {
     _id: 'john-perkinson',
     fullName: 'John Perkinson',
-    image: '/assets/mock/teacherPics/john_perkinson.jpg',
+    image: getImageUrl("/teachers/john_perkinson.jpg"),
     fields: ['Physics'],
-    degree: 'Humboldt University, German Language',
-    about: 'A teacher focused on German language and literature.',
-    languages: ['en', 'de'],
     status: 'Busy',
     availableHours: [
       {
@@ -92,12 +85,8 @@ export const teachers = [
   {
     _id: 'merve-kaya',
     fullName: 'Merve Kaya',
-    image: '/assets/mock/teacherPics/merve_kaya.jpg',
+    image: getImageUrl("/teachers/merve_kaya.jpg"),
     fields: ['Chemistry'],
-    degree: 'İstanbul University, History',
-    about:
-      'Experienced in teaching world history with an interdisciplinary approach.',
-    languages: ['tr', 'en'],
     status: 'Available',
     availableHours: [
       {
@@ -123,11 +112,8 @@ export const teachers = [
   {
     _id: 'heinrich-wong',
     fullName: 'Heinrich Wong',
-    image: '/assets/mock/teacherPics/heinrich_wong.jpg',
+    image: getImageUrl("/teachers/heinrich_wong.jpg"),
     fields: ['Math', 'Physics'],
-    degree: 'Shangai University, Mathematics',
-    about: 'Chinaman.',
-    languages: ['de', 'en', 'cn'],
     status: 'Available',
     availableHours: [
       {
@@ -153,11 +139,8 @@ export const teachers = [
   {
     _id: 'gizem-beril',
     fullName: 'Gizem Beril',
-    image: '/assets/mock/teacherPics/gizem_beril.jpg',
+    image: getImageUrl("/teachers/gizem_beril.jpg"),
     fields: ['Biology'],
-    degree: 'Dokuz Eylul University Medial Faculty',
-    about: 'Medical doctor.',
-    languages: ['de', 'en', 'tr'],
     status: 'Available',
     availableHours: [
       {
@@ -183,11 +166,8 @@ export const teachers = [
   {
     _id: 'lena-antonov',
     fullName: 'Lena Antonov',
-    image: '/assets/mock/teacherPics/lena_antonov.jpg',
+    image: getImageUrl("/teachers/lena_antonov.jpg"),
     fields: ['Biology'],
-    degree: 'Kiev State University',
-    about: 'Accomplished biolog.',
-    languages: ['de', 'ua'],
     status: 'Available',
     availableHours: [
       {

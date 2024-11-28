@@ -53,15 +53,15 @@
   }
   .highlight-2 {
     grid-area: 1 / 2 / 2 / 3;
-    @include horizontal-stack($gap: 0);
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-3 {
     grid-area: 2 / 2 / 3 / 3;
-    @include horizontal-stack($gap: 0);
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-4 {
     grid-area: 3 / 1 / 4 / 2;
-    @include horizontal-stack($gap: 0);
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-5 {
     grid-area: 3 / 2 / 4 / 3;

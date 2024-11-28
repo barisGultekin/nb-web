@@ -1,8 +1,13 @@
 import React from "react";
 import './StepIndicator.scss';
 
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
+
 const StepIndicator = ({ currentStep }) => {
-  const steps = ["Location", "Date & Time", "Contact Info", "Confirm Booking"];
+  const { t } = useTranslation();
+
+  const steps = [t(T.MEETING_FORM.STEPS.LOCATION), t(T.MEETING_FORM.STEPS.DATE_TIME), t(T.MEETING_FORM.STEPS.CONTACT_INFO), t(T.MEETING_FORM.STEPS.CONFIRM)];
 
   return (
     <div className="step-indicator">

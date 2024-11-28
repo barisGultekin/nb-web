@@ -9,17 +9,20 @@ import FormSubmitSuccessMessage from "src/components/ui/FormSubmitSuccessMessage
 
 import { BUTTON_PROPS } from "src/hooks/useNameMap.jsx";
 
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../../hooks/useTranslationMap";
+
 const UpcomingBranch = ({ branch }) => {
+    const { t } = useTranslation();
+
     const DEFAULT_CONTACT_INFO = {
         firstName: "",
         lastName: "",
         phoneNumber: "",
         email: "",
     };
-    const INFOBOX_TITLE = "Coming Soon!";
-    const INFOBOX_TEXT =
-        `Our ${branch.name} branch is not open yet.` +
-        ` Please leave your contact information to be notified when it opens!`;
+    const INFOBOX_TITLE = t(T.CONTACT_FORM.TITLE);
+    const INFOBOX_TEXT = t(T.CONTACT_FORM.DESCRIPTION);
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[0-9]+$/;
 
@@ -82,7 +85,7 @@ const UpcomingBranch = ({ branch }) => {
                         />
                     </div>
                     <Button
-                        text="Notify Me"
+                        text={t(T.CONTACT_FORM.NOTIFY_BUTTON)}
                         variant={BUTTON_PROPS.VARIANT.PRIMARY}
                         onClick={handleOnSubmit}
                     />

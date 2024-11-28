@@ -11,9 +11,14 @@ import { BUTTON_PROPS } from '../../hooks/useNameMap.jsx'
 
 import { useIcon, ICONS } from '../../hooks/useIcon.jsx'
 
-import { teachers } from '../../mockData'
+import { teachers } from 'src/tempData/teachers.js'
+
+import { useTranslation } from 'react-i18next'
+import { T } from '../../hooks/useTranslationMap.js'
 
 function Teacher() {
+  const { t } = useTranslation()
+
   const { teacherID } = useParams()
   const teacher = teachers.find((t) => t._id === teacherID)
 
@@ -60,7 +65,8 @@ function Teacher() {
           navigate(-1)
         }}
       >
-        {useIcon(ICONS.CHEVRON_LEFT)}Back
+        {useIcon(ICONS.CHEVRON_LEFT)}
+        {t(T.UI.BACK)}
       </div>
 
       <div className="teacher">
@@ -75,22 +81,28 @@ function Teacher() {
             </div>
             <div className="title">
               <h1>{teacher.fullName}</h1>
-              <h3>{teacher.branch}</h3>
+              <h3>
+                {teacher.fields && teacher.fields.length > 0
+                  ? teacher.fields
+                      .map((field) =>
+                        t(
+                          T.COURSE_CATEGORIES[field.toUpperCase()] ||
+                            `courseCategories.${field.toLowerCase()}`
+                        )
+                      )
+                      .join(', ')
+                  : 'Not specified.'}
+              </h3>
             </div>
           </div>
 
           <div className="info">
-            <h4>About Lesson Booking</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
-              massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien
-              fringilla, mattis ligula consectetur, ultrices mauris. Maecenas
-              vitae mattis tellus.
-            </p>
+            <h4>{t(T.TEACHER.LESSON_PICKER.TITLE)}</h4>
+            <p>{t(T.TEACHER.LESSON_PICKER.DESCRIPTION)}</p>
           </div>
 
           <div className="lesson-picker-wrapper">
-            <h4>Slots</h4>
+            <h4>{t(T.TEACHER.LESSON_PICKER.SLOTS)}</h4>
             <DateTimePicker
               selectedDate={selectedDate}
               setSelectedDate={setSelectedDate}
@@ -104,19 +116,19 @@ function Teacher() {
             <div className="button-bar">
               {/* TODO: Adjust when authentication is implemented */}
               <Button
-                onClick={() => {console.log("Not logged in.")}}
-                text="Book Lesson"
+                onClick={() => {
+                  console.log('Not logged in.')
+                }}
+                text={t(T.TEACHER.LESSON_PICKER.BOOK_BUTTON)}
                 variant={BUTTON_PROPS.VARIANT.PRIMARY}
                 state={BUTTON_PROPS.STATE.INACTIVE}
               />
               <div className="meeting-warning">
-                <h2>You need a Bosphorus account to make appointments.</h2>
-                <p>
-                  Contact us to become a part of the Nachhilfe Bosphorus club.
-                </p>
+                <h2>{t(T.WARNINGS.YOU_NEED_ACCOUNT_TITLE)}</h2>
+                <p>{t(T.WARNINGS.YOU_NEED_ACCOUNT_DESCRIPTION)}</p>
                 <NavLink to="/contact" className="button-wrapper">
                   <Button
-                    text="Contact Us"
+                    text={t(T.WARNINGS.YOU_NEED_ACCOUNT_BUTTON)}
                     variant={BUTTON_PROPS.VARIANT.PRIMARY}
                   />
                 </NavLink>
@@ -124,12 +136,14 @@ function Teacher() {
             </div>
           </div>
 
-          <div className="related-teachers">
-            <h2>Related Teachers</h2>
-            <div className="related-teachers-list">
-              {relatedTeachers.map((relatedTeacher) => (
-                <TeacherCard teacher={relatedTeacher} />
-              ))}
+          <div className="related-teachers-section">
+            <h2>{t(T.TEACHER.LESSON_PICKER.RELATED_TEACHERS)}</h2>
+            <div className="related-teachers">
+              <div className="related-teachers-list">
+                {relatedTeachers.map((relatedTeacher) => (
+                  <TeacherCard teacher={relatedTeacher} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

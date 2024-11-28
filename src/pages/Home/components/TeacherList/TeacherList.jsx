@@ -6,26 +6,28 @@ import { useNavigate } from "react-router-dom";
 import Button from "src/components/ui/Button/Button.jsx";
 import TeacherCard from "src/components/TeacherCard/TeacherCard.jsx";
 
-import { teachers } from "src/mockData.js";
+import { teachers } from "src/tempData/teachers.js";
 
-// TODO: Add i18n language support
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
 
 const TeacherList = () => {
   const navigate = useNavigate();
+
+  const { t } = useTranslation();
 
   return (
     <div className="teacher-list">
       <div className="header">
         <div className="wrapper">
-          <h1>Our Team</h1>
+          <h1>{t(T.HOME.TEACHERS_LIST.TITLE)}</h1>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hendrerit urna
+          {t(T.HOME.TEACHERS_LIST.DESCRIPTION)}
           </p>
         </div>
         <div className="button-top">
           <Button
-            text={"Make An Appointment"}
+            text={t(T.HOME.TEACHERS_LIST.TEACHER_BUTTON)}
             onClick={() => {
               navigate("/teachers");
             }}
