@@ -36,7 +36,7 @@ const TeacherCard = ({ teacher }) => {
             ? teacher.fields
                 .map((field) => t(T.COURSE_CATEGORIES[field.toUpperCase()] || `courseCategories.${field.toLowerCase()}`))
                 .join(', ')
-            : t('courseCategories.unknown')}
+            : "Not specified."}
         </p>
       </div>
     </div>

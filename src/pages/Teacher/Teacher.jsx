@@ -81,7 +81,18 @@ function Teacher() {
             </div>
             <div className="title">
               <h1>{teacher.fullName}</h1>
-              <h3>{teacher.branch}</h3>
+              <h3>
+                {teacher.fields && teacher.fields.length > 0
+                  ? teacher.fields
+                      .map((field) =>
+                        t(
+                          T.COURSE_CATEGORIES[field.toUpperCase()] ||
+                            `courseCategories.${field.toLowerCase()}`
+                        )
+                      )
+                      .join(', ')
+                  : 'Not specified.'}
+              </h3>
             </div>
           </div>
 
@@ -125,12 +136,14 @@ function Teacher() {
             </div>
           </div>
 
-          <div className="related-teachers">
+          <div className="related-teachers-section">
             <h2>{t(T.TEACHER.LESSON_PICKER.RELATED_TEACHERS)}</h2>
-            <div className="related-teachers-list">
-              {relatedTeachers.map((relatedTeacher) => (
-                <TeacherCard teacher={relatedTeacher} />
-              ))}
+            <div className="related-teachers">
+              <div className="related-teachers-list">
+                {relatedTeachers.map((relatedTeacher) => (
+                  <TeacherCard teacher={relatedTeacher} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

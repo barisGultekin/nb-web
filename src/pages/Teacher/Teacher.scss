@@ -1,11 +1,11 @@
-@import "src/styles/variables.scss";
-@import "src/styles/mixins.scss";
+@import 'src/styles/variables.scss';
+@import 'src/styles/mixins.scss';
 
 .teacher-page {
   @include vertical-stack($align: flex-start, $gap: $space-2);
 
   .top-bar {
-    @include horizontal-stack($gap: .2em);
+    @include horizontal-stack($gap: 0.2em);
     color: $primary;
 
     transition: transform 0.3s ease-in-out;
@@ -18,6 +18,7 @@
 
 .teacher {
   @include horizontal-stack($align: flex-start, $gap: $space-2);
+  max-width: 100%;
 
   margin-bottom: $space-3;
 
@@ -65,6 +66,12 @@
       width: 100%;
     }
 
+    @media (max-width: $breakpoint-sm) {
+      .title {
+        @include vertical-stack($align: flex-start, $gap: 0);
+      }
+    }
+
     .lesson-picker-wrapper {
       max-width: 100%;
     }
@@ -94,17 +101,47 @@
       }
     }
 
-    .related-teachers {
+    .related-teachers-section {
+      max-width: 100%;
       @include vertical-stack($align: flex-start);
-      width: 100%;
 
-      .related-teachers-list {
+      .related-teachers {
+        @include vertical-stack($align: flex-start);
         width: 100%;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: 1fr;
-        gap: $space;
+        overflow-x: scroll;
+  
+        .related-teachers-list {
+          min-width: 100%;
+          @include horizontal-stack($justify: flex-start);
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-template-rows: 1fr;
+          gap: $space;
+        }
       }
+
+      @media (max-width: $breakpoint-sm) {
+        .related-teachers {
+          @include vertical-stack($align: flex-start);
+          max-width: 100%;
+          overflow-x: auto;
+          padding-bottom: $space-half;
+  
+          .related-teachers-list {
+            @include horizontal-stack($justify: flex-start, $gap: $space);
+            min-width: 100%;
+            max-width: 100%;
+            scroll-snap-type: x mandatory;
+  
+            .teacher-card {
+              min-width: 200px;
+              flex-shrink: 0;
+            }
+          }
+        }
+      }
+
+      
     }
   }
 }
