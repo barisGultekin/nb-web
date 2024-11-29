@@ -42,7 +42,7 @@ const TeacherList = () => {
       </div>
       <div className="button-bottom">
         <Button
-          text={"Make An Appointment"}
+          text={t(T.HOME.TEACHERS_LIST.TEACHER_BUTTON)}
           onClick={() => {
             navigate("/teachers");
           }}

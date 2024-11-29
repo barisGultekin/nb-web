@@ -1,12 +1,13 @@
-@import "src/styles/variables.scss";
-@import "src/styles/mixins.scss";
+@import 'src/styles/variables.scss';
+@import 'src/styles/mixins.scss';
 
 .gallery {
-  width: 100%;
+  min-width: 100%;
   @include vertical-stack($align: flex-start, $gap: $space-2);
 
   .images-list {
     width: 100%;
+
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 1rem;

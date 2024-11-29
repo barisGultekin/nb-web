@@ -3,6 +3,7 @@
 
 .teacher-page {
   @include vertical-stack($align: flex-start, $gap: $space-2);
+  max-width: 90vw;
 
   .top-bar {
     @include horizontal-stack($gap: 0.2em);

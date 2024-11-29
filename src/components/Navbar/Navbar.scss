@@ -3,6 +3,13 @@
 
 .navbar {
   padding: $space-2 $screen-pd;
+  width: 100%;
+
+  @media (min-width: $breakpoint-xxl) {
+    min-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
 
   @media (max-width: $breakpoint-xl) {
     padding-left: $screen-pd-xl;
@@ -72,6 +79,7 @@
     right: 0;
     top: 110px;
 
+
     &.scrolled {
       top: 90px;
     }
@@ -137,6 +145,10 @@
 
       margin-right: $screen-pd;
       min-width: 320px;
+
+      @media (min-width: $breakpoint-xxl) {
+        margin-right: 0;
+      }
 
       @media (max-width: $breakpoint-xl) {
         margin-right: $screen-pd-xl;

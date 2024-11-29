@@ -3,6 +3,7 @@
 @import "src/styles/variables.scss";
 @import "src/styles/typography.scss";
 @import "src/styles/colorCatalogue.scss";
+@import "src/styles/mixins.scss";
 
 * {
   box-sizing: border-box;
@@ -16,11 +17,24 @@
 
 body {
   background-color: $background;
+  @include flex-center;
+  justify-self: center;
+  max-width: 1500px;
 }
 
 .app {
+  @include flex-center;
+  max-width: 1500px;
+  min-width: 100vw;
+  
   padding-left: $screen-pd;
   padding-right: $screen-pd;
+
+  @media (min-width: $breakpoint-xxl) {
+    min-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
 
   @media (max-width: $breakpoint-xl) {
     padding-left: $screen-pd-xl;
