@@ -18,8 +18,7 @@
 body {
   background-color: $background;
   @include flex-center;
-  justify-self: center;
-  max-width: 1500px;
+  width: 100%;
 }
 
 .app {
