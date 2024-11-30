@@ -2,7 +2,7 @@ export const teachers = [
     {
       _id: 'ahmet-yilmaz',
       fullName: 'Ahmet Yılmaz',
-      image: '/assets/mock/teacherPics/ahmet_yilmaz.jpg',
+      image: 'teachers/ahmet_yilmaz.jpg',
       fields: ['Math'],
       degree: 'Universität Bremen, Mathematics',
       about: 'A passionate math teacher with over 10 years of experience.',
@@ -32,7 +32,7 @@ export const teachers = [
     {
       _id: 'sarah-schmidt',
       fullName: 'Sarah Schmidt',
-      image: '/assets/mock/teacherPics/sarah_schmidt.jpg',
+      image: 'teachers/sarah_schmidt.jpg',
       fields: ['Biology'],
       degree: 'TU Berlin, Chemistry',
       about: 'A research-oriented teacher specialized in science education.',
@@ -62,7 +62,7 @@ export const teachers = [
     {
       _id: 'john-perkinson',
       fullName: 'John Perkinson',
-      image: '/assets/mock/teacherPics/john_perkinson.jpg',
+      image: 'teachers/john_perkinson.jpg',
       fields: ['Physics'],
       degree: 'Humboldt University, German Language',
       about: 'A teacher focused on German language and literature.',
@@ -92,7 +92,7 @@ export const teachers = [
     {
       _id: 'merve-kaya',
       fullName: 'Merve Kaya',
-      image: '/assets/mock/teacherPics/merve_kaya.jpg',
+      image: 'teachers/merve_kaya.jpg',
       fields: ['Chemistry'],
       degree: 'İstanbul University, History',
       about: 'Experienced in teaching world history with an interdisciplinary approach.',
@@ -122,7 +122,7 @@ export const teachers = [
     {
       _id: 'heinrich-wong',
       fullName: 'Heinrich Wong',
-      image: '/assets/mock/teacherPics/heinrich_wong.jpg',
+      image: 'teachers/heinrich_wong.jpg',
       fields: ['Math'],
       degree: 'Shangai University, Mathematics',
       about: 'Chinaman.',
@@ -152,7 +152,7 @@ export const teachers = [
     {
       _id: 'gizem-beril',
       fullName: 'Gizem Beril',
-      image: '/assets/mock/teacherPics/gizem_beril.jpg',
+      image: 'teachers/gizem_beril.jpg',
       fields: ['Biology'],
       degree: 'Dokuz Eylul University Medial Faculty',
       about: 'Medical doctor.',
@@ -182,7 +182,7 @@ export const teachers = [
     {
       _id: 'lena-antonov',
       fullName: 'Lena Antonov',
-      image: '/assets/mock/teacherPics/lena_antonov.jpg',
+      image: 'teachers/lena_antonov.jpg',
       fields: ['Biology'],
       degree: 'Kiev State University',
       about: 'Accomplished biolog.',
