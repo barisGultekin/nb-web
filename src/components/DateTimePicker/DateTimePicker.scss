@@ -3,7 +3,7 @@
 
 .time-date {
   @include vertical-stack($align: flex-start, $gap: $space);
-  max-width: 100%;
+  max-width: 80vw;
 
   .pick-row {
     @include vertical-stack($align: flex-start);
@@ -14,7 +14,7 @@
 
   .pick-list {
     @include horizontal-stack($justify: flex-start);
-    width: 100%;
+    max-width: 100%;
   }
 
   .time-button {
