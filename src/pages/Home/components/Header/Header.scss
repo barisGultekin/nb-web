@@ -1,5 +1,30 @@
 @import "src/styles/variables.scss";
 @import "src/styles/mixins.scss";
+@import "src/styles/animations.scss";
+
+.header .header-intro {
+   h1, p, button, img {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+   }
+
+   h1 {
+    animation-delay: 0.2s;
+   }
+
+   p {
+    animation-delay: 0.4s;
+   }
+
+   button {
+    animation-delay: 0.6s;
+   }
+
+   img {
+    animation-delay: 1s;
+   }
+}
+
 
 .header {
   display: grid;
@@ -21,13 +46,14 @@
 .header-intro {
   grid-area: 1 / 1 / 2 / 2;
   min-width: 360px;
+  height: 70vh;
 
   background-color: $white;
   box-shadow: $shadow;
   @include border-radius;
   overflow: hidden;
 
-  @include vertical-stack($gap: 0);
+  @include vertical-stack($justify: space-between);
 
   .content {
     padding: $space-2;

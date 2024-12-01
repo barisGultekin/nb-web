@@ -18,6 +18,8 @@ const Header = ({ scrollToMeetingForm }) => {
 
   const { t } = useTranslation();
 
+  console.log("imgURL: ",getImageUrl("test.png"));
+
   return (
     <div className="header">
       <div className="header-intro">
@@ -32,7 +34,7 @@ const Header = ({ scrollToMeetingForm }) => {
           />
         </div>
         <div className="illustration">
-          <img src={getImageUrl("site/thumbs.png")} alt="illustration" />
+          <img src={getImageUrl("site/thumbs.webp")} alt="illustration" />
         </div>
       </div>
       <div className="header-gallery">

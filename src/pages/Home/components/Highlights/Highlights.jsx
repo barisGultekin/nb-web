@@ -17,7 +17,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_1)}</p>
         </div>
         <div className="image-lg">
-          <img src={getImageUrl("site/students.png")} alt="Students" />
+          <img src={getImageUrl("site/students.webp")} alt="Students" />
         </div>
       </div>
 
@@ -27,7 +27,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_2)}</p>
         </div>
         <div className="image">
-          <img src={getImageUrl("site/practice.png")} alt="Practice" />
+          <img src={getImageUrl("site/practice.webp")} alt="Practice" />
         </div>
       </div>
 
@@ -37,7 +37,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_3)}</p>
         </div>
         <div className="image">
-          <img src={getImageUrl("site/tracking.png")} alt="Tracking" />
+          <img src={getImageUrl("site/tracking.webp")} alt="Tracking" />
         </div>
       </div>
 
@@ -47,7 +47,7 @@ const Highlights = () => {
           <p>{t(T.HOME.HIGHLIGHTS.DESCRIPTION_4)}</p>
         </div>
         <div className="image">
-          <img src={getImageUrl("site/graduate.png")} alt="Graduation" />
+          <img src={getImageUrl("site/graduate.webp")} alt="Graduation" />
         </div>
       </div>
 

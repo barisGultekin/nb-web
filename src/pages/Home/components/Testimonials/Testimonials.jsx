@@ -18,21 +18,21 @@ const Testimonials = () => {
       name: t(T.HOME.TESTIMONIALS.NAME_1),
       job: t(T.HOME.TESTIMONIALS.JOB_1),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_1),
-      url: getImageUrl("ui/pp-placeholder.png"),
+      url: getImageUrl("ui/pp-placeholder.webp"),
     },
     {
       id: 2,
       name: t(T.HOME.TESTIMONIALS.NAME_2),
       job: t(T.HOME.TESTIMONIALS.JOB_2),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_2),
-      url: getImageUrl("ui/pp-placeholder.png"),
+      url: getImageUrl("ui/pp-placeholder.webp"),
     },
     {
       id: 3,
       name: t(T.HOME.TESTIMONIALS.NAME_3),
       job: t(T.HOME.TESTIMONIALS.JOB_3),
       comment: t(T.HOME.TESTIMONIALS.COMMENT_3),
-      url: getImageUrl("ui/pp-placeholder.png"),
+      url: getImageUrl("ui/pp-placeholder.webp"),
     },
   ];
 
@@ -59,7 +59,7 @@ const Testimonials = () => {
     <div className="testimonials">
       <div className="rating-img">
         <img
-          src={getImageUrl("site/rating.png")}
+          src={getImageUrl("site/rating.webp")}
           alt="Google Rating: 4.9"
         />
       </div>
