@@ -13,6 +13,12 @@
 
   @media (max-width: $breakpoint-md) {
     padding: $space-2;
+    width: calc(100vw - $space-2);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $space;
+    width: calc(100vw - $space-2);
   }
 
   .form-content {
