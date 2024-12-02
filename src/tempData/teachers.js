@@ -4,7 +4,7 @@ export const teachers = [
   {
     _id: 'ahmet-yilmaz',
     fullName: 'Ahmet Yılmaz',
-    image: getImageUrl("teachers/ahmet_yilmaz.jpg"),
+    image: getImageUrl("teachers/ahmet_yilmaz.webp"),
     fields: ['Math'],
     status: 'Available',
     availableHours: [
@@ -31,7 +31,7 @@ export const teachers = [
   {
     _id: 'sarah-schmidt',
     fullName: 'Sarah Schmidt',
-    image: getImageUrl("teachers/sarah_schmidt.jpg"),
+    image: getImageUrl("teachers/sarah_schmidt.webp"),
     fields: ['Biology'],
     status: 'Available',
     availableHours: [
@@ -58,7 +58,7 @@ export const teachers = [
   {
     _id: 'john-perkinson',
     fullName: 'John Perkinson',
-    image: getImageUrl("teachers/john_perkinson.jpg"),
+    image: getImageUrl("teachers/john_perkinson.webp"),
     fields: ['Physics'],
     status: 'Busy',
     availableHours: [
@@ -85,7 +85,7 @@ export const teachers = [
   {
     _id: 'merve-kaya',
     fullName: 'Merve Kaya',
-    image: getImageUrl("teachers/merve_kaya.jpg"),
+    image: getImageUrl("teachers/merve_kaya.webp"),
     fields: ['Chemistry'],
     status: 'Available',
     availableHours: [
@@ -112,7 +112,7 @@ export const teachers = [
   {
     _id: 'heinrich-wong',
     fullName: 'Heinrich Wong',
-    image: getImageUrl("teachers/heinrich_wong.jpg"),
+    image: getImageUrl("teachers/heinrich_wong.webp"),
     fields: ['Math', 'Physics'],
     status: 'Available',
     availableHours: [
@@ -139,7 +139,7 @@ export const teachers = [
   {
     _id: 'gizem-beril',
     fullName: 'Gizem Beril',
-    image: getImageUrl("teachers/gizem_beril.jpg"),
+    image: getImageUrl("teachers/gizem_beril.webp"),
     fields: ['Biology'],
     status: 'Available',
     availableHours: [
@@ -166,7 +166,7 @@ export const teachers = [
   {
     _id: 'lena-antonov',
     fullName: 'Lena Antonov',
-    image: getImageUrl("teachers/lena_antonov.jpg"),
+    image: getImageUrl("teachers/lena_antonov.webp"),
     fields: ['Biology'],
     status: 'Available',
     availableHours: [

@@ -3,6 +3,8 @@
 
 .home {
     @include vertical-stack($gap: 8em);
+    max-width: 100%;
+    
     @media (max-width: $breakpoint-md) {
         @include vertical-stack($gap: 6em);
     }

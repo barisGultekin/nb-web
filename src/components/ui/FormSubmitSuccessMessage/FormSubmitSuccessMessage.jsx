@@ -30,7 +30,7 @@ const FormSubmitSuccessMessage = ({ isNotifyMe, buttonOnClick }) => {
         </p>
       </div>
       <div className="success-img-wrapper">
-        <img src={getImageUrl("ui/approval.png")} alt="Approved" />
+        <img src={getImageUrl("ui/approval.webp")} alt="Approved" />
       </div>
       <div className="button-bar">
         <Button

@@ -1,4 +1,4 @@
-const BASE_URL = process.env.ASSET_URL + "assets";
+const BASE_URL = process.env.ASSET_URL;
 
 const getImageUrl = (path) => `${BASE_URL}/${path}`;
 

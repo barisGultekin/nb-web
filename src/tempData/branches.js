@@ -8,7 +8,7 @@ export const branches = [{
     phoneNumber: "+49 1514 5968383",
     contactPerson: {
         name: "Betül Kılıç",
-        url: getImageUrl("ui/pp-placeholder.png"),
+        url: getImageUrl("ui/pp-placeholder.webp"),
     },
     dates: [
         {

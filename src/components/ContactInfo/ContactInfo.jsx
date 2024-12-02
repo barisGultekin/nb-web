@@ -16,7 +16,7 @@ const ContactInfo = ({ scrollToMeetingForm }) => {
     <div className="contactInfo">
       <div className="contactUs">
         <div className="img-wrapper">
-          <img src={getImageUrl("site/contactUs.png")} alt="contactUs" />
+          <img src={getImageUrl("site/contactUs.webp")} alt="contactUs" />
         </div>
 
         <div className="contactInfo-wrapper">
