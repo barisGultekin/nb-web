@@ -3,7 +3,7 @@ import getImageUrl from "../utils/getImgUrl";
 export const branches = [{
     id: 1,
     open: true,
-    name: "Bremen Waller Heerstraße",
+    name: "Waller Heerstraße",
     address: "Waller Heerstraße 1-3, 28217 Bremen, Germany",
     phoneNumber: "+49 1514 5968383",
     contactPerson: {
