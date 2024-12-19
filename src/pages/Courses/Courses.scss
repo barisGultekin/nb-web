@@ -4,6 +4,7 @@
 .courses-page {
   display: flex;
   gap: $space-3;
+  min-width: 100%;
 
   .filter-section {
     min-width: 200px;
