@@ -3,7 +3,7 @@
 
 .teachers-page {
   display: flex;
-  width: 100%;
+  min-width: 100%;
   gap: $space-3;
 
   .filter-toggle {
