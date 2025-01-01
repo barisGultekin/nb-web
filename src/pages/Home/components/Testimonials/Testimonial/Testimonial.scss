@@ -1,0 +1,51 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.testimonial {
+  @include vertical-stack($align: flex-start);
+
+  @include border-radius;
+  padding: $space-2;
+  background-color: $white;
+  box-shadow: $shadow;
+
+  .comment-mobile {
+    display: none;
+  }
+
+  .testimonial-header {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: $space;
+    align-items: center;
+
+    img {
+      @include border-radius($radius: $radius-small);
+      width: 100%;
+    }
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    overflow: hidden;
+
+    .comment {
+      display: none;
+    }
+
+    .comment-mobile {
+        margin-top: $space;
+      display: block;
+    }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    @include vertical-stack;
+
+    .testimonial-header {
+        @include vertical-stack;
+        
+    }
+  }
+}

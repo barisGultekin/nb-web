@@ -1,35 +1,55 @@
 import React from "react";
 import "./Header.scss";
 
+import { useNavigate } from "react-router-dom";
+
 import Button from "src/components/ui/Button/Button.jsx";
+import { BUTTON_PROPS } from "../../../../hooks/useNameMap";
 
-// TODO: Add language support and content
+import ImageSlider from "./ImageSlider/ImageSlider";
 
-const Header = () => {
+import { useTranslation } from "react-i18next";
+import { T } from "../../../../hooks/useTranslationMap";
+
+import getImageUrl from "../../../../utils/getImgUrl";
+
+const Header = ({ scrollToMeetingForm }) => {
+  const navigate = useNavigate();
+
+  const { t } = useTranslation();
+
+  console.log("imgURL: ",getImageUrl("test.png"));
+
   return (
     <div className="header">
       <div className="header-intro">
         <div className="content">
-          <h1>Lorem ipsum</h1>
+          <h1>{t(T.HOME.INTRO.TITLE)}</h1>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa
-            mi. Aliquam in hen drerit urna. Pellen tesque om amet sapien
-            fringilla, mattis ligula consectetur, ultrices mauris. Maecenas
-            vitae mattis tellus.
+          {t(T.HOME.INTRO.DESCRIPTION)}
           </p>
-          <Button text="Book a Meeting"/>
+          <Button
+            text={t(T.HOME.INTRO.CTA_BUTTON)}
+            onClick={scrollToMeetingForm}
+          />
         </div>
         <div className="illustration">
-            <img src="assets/mock/introPics/thumbs.png" alt="illustration" />
+          <img src={getImageUrl("site/thumbs.webp")} alt="illustration" />
         </div>
       </div>
       <div className="header-gallery">
         <div className="carousel">
-        <img src="assets/mock/introPics/clasroom.jpg" alt="illustration" />
+          <ImageSlider />
         </div>
         <div className="content">
-            <h1>Explore our space</h1>
-            <Button text="View Gallery"/>
+          <h2>{t(T.HOME.INTRO.GALLERY_TITLE)}</h2>
+          <Button
+            text={t(T.HOME.INTRO.GALLERY_BUTTON)}
+            variant={BUTTON_PROPS.VARIANT.SECONDARY}
+            onClick={() => {
+              navigate("/gallery");
+            }}
+          />
         </div>
       </div>
     </div>

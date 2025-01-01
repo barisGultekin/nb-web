@@ -2,49 +2,267 @@
     "ui": {
         "login": "Anmelden",
         "signup": "Registrieren",
-        "viewAll": "Alle Kurse"
+        "viewAll": "Alle anzeigen",
+        "back": "Zurück",
+        "logoAlt": "Logo",
+        "bookMeetingCTA": "Termin buchen",
+        "months": {
+            "jan": "Jan",
+            "feb": "Feb",
+            "mar": "Mär",
+            "apr": "Apr",
+            "may": "Mai",
+            "jun": "Jun",
+            "jul": "Jul",
+            "aug": "Aug",
+            "sep": "Sep",
+            "oct": "Okt",
+            "nov": "Nov",
+            "dec": "Dez"
+        },
+        "languages": {
+            "en": "English",
+            "tr": "Türkçe",
+            "de": "Deutsch"
+        },
+        "form": {
+            "selectPlaceholder": "Wählen"
+        }
     },
-    "courses": {
+    "warnings": {
+        "youNeedAccount": {
+            "title": "Sie benötigen ein Bosphorus-Konto, um Termine zu vereinbaren.",
+            "description": "Kontaktieren Sie uns, um Mitglied im Nachhilfe Bosphorus Club zu werden.",
+            "button": "Kontaktieren Sie uns"
+        }
+    },
+    "loginForm": {
+        "title": "Anmelden",
+        "description": "Melden Sie sich bei Ihrem Bosphorus-Konto an.",
+        "email": "E-Mail",
+        "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein.",
+        "password": "Passwort",
+        "passwordPlaceholder": "Geben Sie Ihr Passwort ein.",
+        "button": "Anmelden",
+        "forgotText": "Passwort vergessen? ",
+        "forgotLink": "Hier klicken.",
+        "user": {
+            "student": "Schüler",
+            "teacher": "Lehrer",
+            "admin": "Admin"
+        }
+    },
+    "navbar": {
+        "callText": "Kostenlos anrufen (09:00 - 19:00):",
+        "home": "Startseite",
+        "gallery": "Galerie",
+        "support": "Lernförderung",
+        "courses": "Kurse",
+        "teachers": "Lehrer",
+        "contact": "Kontakt",
+        "about": "Über uns"
+    },
+    "about": {
+        "title": "Über uns",
+        "description": "Wir sind eine großartige Institution."
+    },
+    "privacy": {
+        "title": "Datenschutzrichtlinien",
+        "description": "Lorem."
+    },
+    "terms": {
+        "title": "Nutzungsbedingungen",
+        "description": "Lorem."
+    },
+    "footer": {
+        "description": "Dies ist eine kürzere Version des Abschnitts 'Über uns' Ihres Unternehmens.",
+        "company": {
+            "title": "Unternehmen",
+            "home": "Startseite",
+            "aboutUs": "Über uns",
+            "terms": "Nutzungsbedingungen",
+            "privacy": "Datenschutzrichtlinien"
+        },
+        "getInTouch": {
+            "title": "Kontaktinformation",
+            "address": "Waller Heerstraße 1-3, 28217 Bremen, Deutschland",
+            "phone": "+49 1514 5968383",
+            "email": "info@nachhilfebosphorus.com"
+        },
+        "copyright": "© 2024 Nachhilfe Bosphorus Bremen. Alle Rechte vorbehalten."
+    },
+    "home": {
+        "intro": {
+            "title": "Willkommen bei Nachhilfe Bosphorus",
+            "description": "Dies ist der Einführungstext für unsere Website. Benutzer lesen dies direkt nach dem obigen Titel.",
+            "ctaButton": "Termin buchen",
+            "galleryTitle": "Entdecken Sie unseren Ort",
+            "galleryButton": "Galerie anzeigen"
+        },
+        "teachersList": {
+            "title": "Unser Team",
+            "description": "Lernen Sie die Lehrer von Nachhilfe Bosphorus kennen. Unser erfahrenes Team besteht aus hochqualifizierten Fachkräften.",
+            "teacherButton": "Eine Sitzung buchen"
+        },
+        "highlights": {
+            "title1": "Individuelle Lernmethoden",
+            "description1": "Unsere Lehrmethoden sind individuell auf den Lernstil jedes Schülers abgestimmt, um ein effektives und erfolgreiches Lernen zu gewährleisten.",
+            "title2": "Kostenlose Übungseinheiten",
+            "description2": "Wir bieten kostenlose Übungseinheiten an, um das Gelernte zu festigen und Schüler optimal auf Prüfungen vorzubereiten.",
+            "title3": "Personalisierte Fortschrittsverfolgung",
+            "description3": "Verfolgen Sie Ihren akademischen Fortschritt mit detailliertem Feedback und individuellen Empfehlungen.",
+            "title4": "Lebenslange Beratung",
+            "description4": "Unsere Lehrer bieten lebenslange Beratung, um Schülern zu helfen, fundierte Bildungs- und Karriereentscheidungen zu treffen.",
+            "title5": "500+",
+            "description5": "Erfolgreich unterstützte Schüler."
+        },
+        "support": {
+            "title": "Erfolg ist für jeden da!",
+            "description": "Sie können sich mit nationalen und städtischen finanziellen Unterstützungen für Nachhilfe anmelden.",
+            "checkButton": "Berechtigung prüfen",
+            "sectionTitle1": "Bildung und Teilhabe (BuT)",
+            "sectionDescription1": "Die verschiedenen Leistungen zur Bildung und Teilhabe (BuT), auch Bildungspaket genannt, unterstützen Kinder, Jugendliche und junge Erwachsene aus einkommensschwachen Familien.",
+            "sectionTitle2": "Bremen Pass",
+            "sectionDescription2": "Der Bremen Pass soll es einkommensschwachen Bremerinnen und Bremern ermöglichen, am sozialen und kulturellen Leben teilzunehmen. Holen Sie sich den Bremen-Pass."
+        },
+        "testimonials": {
+            "name1": "Hevi Adi",
+            "job1": "Berufsbezeichnung 1",
+            "comment1": "Wenn Sie professionelle, herzliche und effektive Unterstützung im Schulalltag suchen, sind Sie hier genau richtig. Absolut empfehlenswert!",
+            "name2": "Irem Bozkurt",
+            "job2": "Berufsbezeichnung 2",
+            "comment2": "Ich bin begeistert von der Nachhilfe! Die Lehrer sind motiviert und helfen mir, alles besser zu verstehen. Meine Noten haben sich deutlich verbessert. Sehr zu empfehlen!",
+            "name3": "Farah Youssef",
+            "job3": "Berufsbezeichnung 3",
+            "comment3": "Der Intensivkurs für die 10. Klasse bei Nachhilfe Bosphorus ist gut organisiert. Ich nehme gerade daran teil und bin sehr zufrieden. Kompetente Lehrer und tolle Unterstützung!"
+        }
+    },
+    "contactUs": {
+        "title": "Kontaktieren Sie uns",
+        "description": "Kontaktieren Sie uns gerne auf jede erdenkliche Weise. Wir würden uns freuen, mit Ihnen zu sprechen."
+    },
+    "meetingForm": {
+        "title": "Termin buchen",
+        "description": "Buchen Sie jetzt einen Termin, um uns zu treffen.",
+        "steps": {
+            "location": "Ort",
+            "dateTime": "Datum & Uhrzeit",
+            "contactInfo": "Kontaktinformationen",
+            "confirm": "Buchung bestätigen"
+        },
+        "buttons": {
+            "nextDate": "Weiter: Datum & Uhrzeit",
+            "backLocation": "Zurück: Ort",
+            "nextContact": "Weiter: Kontaktinformationen",
+            "backDate": "Zurück: Datum & Uhrzeit",
+            "nextReview": "Weiter: Überprüfen",
+            "approve": "Termin bestätigen",
+            "startNew": "Neue Anfrage starten",
+            "notify": "Benachrichtige mich"
+        },
+        "selectLocation": "Wählen Sie einen Ort aus",
+        "bookingPersonInfo": "Bei der Buchung treffen Sie:",
+        "selectDate": "Wählen Sie das Datum",
+        "selectTime": "Wählen Sie die Uhrzeit",
+        "yourBooking": "Ihre Buchung",
+        "successTitle": "Ihre Buchungsanfrage wurde gesendet.",
+        "successDescription": "Wir werden uns sehr bald bei Ihnen melden, um Ihre Buchungsanfrage zu bestätigen."
+    },
+    "contactForm": {
+        "title": "Bald Verfügbar!",
+        "description": "Diese Filiale ist noch nicht geöffnet. Bitte hinterlassen Sie Ihre Kontaktdaten, um benachrichtigt zu werden, wenn sie eröffnet wird!",
+        "notifyButton": "Benachrichtige mich",
+        "labelFirstName": "Vorname",
+        "placeholderFirstName": "Ihr Vorname.",
+        "errorFirstName": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "labelLastName": "Nachname",
+        "placeholderLastName": "Ihr Nachname.",
+        "errorLastName": "Bitte geben Sie eine gültige Telefonnummer ein.",
+        "labelPhone": "Telefonnummer",
+        "placeholderPhone": "+49 XXX XXXXXX",
+        "errorPhone": "Vorname ist erforderlich.",
+        "labelEmail": "E-Mail",
+        "placeholderEmail": "ihreadresse@example.com",
+        "errorEmail": "Nachname ist erforderlich.",
+        "notifySuccessTitle": "Ihre Anfrage wurde gesendet.",
+        "notifySuccessDescription": "Sobald diese Filiale eröffnet wird, werden Sie vorab benachrichtigt und können von Aktionen profitieren."
+    },
+    "support": {
+        "title": "Lernförderung",
+        "description": "Mit staatlicher oder kommunaler Unterstützung können Sie die Nachmittagskursgebühren Ihres Kindes übernehmen und so Chancengleichheit für Bildung und Wachstum sicherstellen.",
+        "but": {
+            "title": "BuT (Bildung und Teilhabe)",
+            "description": "Das Programm 'Bildung und Teilhabe' (BuT) hilft Familien mit begrenzten finanziellen Ressourcen, ihren Kindern Bildungs- und Freizeitmöglichkeiten zu bieten. Mit dieser Unterstützung können die Nachmittagskursgebühren Ihres Kindes teilweise oder vollständig übernommen werden. BuT stellt sicher, dass jedes Kind akademisch und sozial aufblühen kann."
+        },
+        "bremenPass": {
+            "title": "Bremen Pass",
+            "description": "Der Bremen Pass bietet finanzielle Unterstützung für Familien in der Region Bremen und ermöglicht Ermäßigungen oder Kostenübernahmen für Bildungsprogramme, Sport und kulturelle Aktivitäten. Wenn Sie berechtigt sind, kann dieser Pass die Nachmittagslernhilfe für Ihr Kind zugänglicher und erschwinglicher machen."
+        }
+    },
+    "courseCategories": {
+        "viewAll": "Alle anzeigen",
         "math": "Mathematik",
         "biology": "Biologie",
         "physics": "Physik",
         "chemistry": "Chemie"
     },
-    "navbar": {
-        "home": "Startseite",
-        "courses": "Kurse",
-        "teachers": "Lehrer",
-        "contact": "Kontakt",
-        "about": "Über"
+    "levels": {
+        "elementary": "Grundschule",
+        "highschool": "Gymnasium",
+        "university": "Universität"
     },
-    "home": {
-        "intro": {
-            "title": "Willkommen bei NB",
-            "description": "Dies ist der Einführungsabschnitt der Startseite."
+    "teacher": {
+        "branch": "Filiale",
+        "busy": "Belegt",
+        "available": "Verfügbar",
+        "lessonPicker": {
+            "title": "Über die Stundenbuchung",
+            "description": "Sie müssen pünktlich an der gebuchten Sitzung teilnehmen.",
+            "slots": "Zeitfenster",
+            "bookButton": "Unterricht buchen",
+            "relatedTeachers": "Verwandte Lehrer"
         }
     },
-    "teachers": {
-        "branch": "Fachbereich",
-        "degree": "Abschluss",
-        "about": "Über",
-        "busy": "Beschäftigt",
-        "available": "Verfügbar"
-    },
-    "footer": {
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque at sapien fringilla.",
-        "company": {
-            "title": "UNTERNEHMEN",
-            "home": "Startseite",
-            "aboutUs": "Über uns",
-            "delivery": "Lieferung",
-            "privacy": "Datenschutzrichtlinie"
+    "courses": {
+        "1": {
+            "title": "Algebra Grundlagen",
+            "description": "Eine Einführung in die Grundlagen algebraischer Ausdrücke und Gleichungen."
         },
-        "getInTouch": {
-            "title": "KONTAKT",
-            "address": "Waller Heerstraße 1-3, 28217 Bremen, Deutschland",
-            "phone": "+49 1514 5968383",
-            "email": "nachhilfeboshporus@gmail.com"
+        "2": {
+            "title": "Biologie 101",
+            "description": "Erkunden Sie die Grundlagen der Biologie, einschließlich Zellstruktur und Genetik."
         },
-        "copyright": "Copyright 2024 @ Nachhilfe Bosphorus Edu. Co. - Alle Rechte vorbehalten."
+        "3": {
+            "title": "Organische Chemie",
+            "description": "Verstehen Sie die Struktur, Eigenschaften und Reaktionen organischer Verbindungen."
+        },
+        "4": {
+            "title": "Physik für Anfänger",
+            "description": "Lernen Sie die grundlegenden Konzepte von Bewegung, Kräften und Energie."
+        },
+        "5": {
+            "title": "Analysis",
+            "description": "Tauchen Sie ein in Grenzwerte, Ableitungen und Integrale der Analysis."
+        },
+        "6": {
+            "title": "Menschliche Anatomie",
+            "description": "Studieren Sie den Aufbau und die Systeme des menschlichen Körpers."
+        },
+        "7": {
+            "title": "Chemische Reaktionen",
+            "description": "Lernen Sie verschiedene Arten chemischer Reaktionen und deren Anwendungen kennen."
+        },
+        "8": {
+            "title": "Fortgeschrittene Physik",
+            "description": "Erforschen Sie komplexe Themen der Physik wie Elektromagnetismus und Quantenmechanik."
+        },
+        "9": {
+            "title": "Geometrie Grundlagen",
+            "description": "Lernen Sie Formen, Größen, relative Positionen und Eigenschaften des Raums kennen."
+        },
+        "10": {
+            "title": "Molekularbiologie",
+            "description": "Studieren Sie die molekularen Grundlagen biologischer Aktivitäten in Zellen."
+        }
     }
 }

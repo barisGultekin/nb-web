@@ -8,8 +8,18 @@
   padding: $space-3;
   box-shadow: $shadow;
 
-  min-height: 70vh;
+  min-height: 640px;
   @include vertical-stack($align: flex-start, $justify: space-between);
+
+  @media (max-width: $breakpoint-md) {
+    padding: $space-2;
+    width: calc(100vw - $space-2);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $space;
+    width: calc(100vw - $space-2);
+  }
 
   .form-content {
     width: 100%;
@@ -25,6 +35,10 @@
     .navigation-buttons {
       width: 100%;
       @include horizontal-stack($justify: space-between);
+
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack;
+      }
     }
   }
 
@@ -33,13 +47,14 @@
     @include vertical-stack($align: flex-start);
     width: 100%;
 
-    .form-error {
-      color: $error;
-    }
 
     .form-row {
       @include horizontal-stack($align: flex-start);
       width: 100%;
+
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($align: flex-start);
+      }
     }
 
     .field {
@@ -54,11 +69,3 @@
   }
 }
 
-.success-message {
-  @include vertical-stack($align: flex-start, $justify: space-between);
-
-  .success-img-wrapper {
-    min-width: 100%;
-    @include flex-center;
-  }
-}

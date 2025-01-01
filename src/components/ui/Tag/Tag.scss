@@ -4,15 +4,15 @@
 
 .tag {
   display: inline-block;
-  padding: .6em 1.2em;
-  border-radius: 100px;
+  padding: .4em .8em;
+  @include border-radius($radius-small);
   font-weight: 500;
   white-space: nowrap;
 
   @include prevent-select;
   cursor: default;
 
-  // Define the course tag styles
+  // COURSE STYLES
   &.math {
     background-color: get-color-bg($course-colors, "math");
     color: get-color-text($course-colors, "math");
@@ -31,6 +31,25 @@
   &.chemistry {
     background-color: get-color-bg($course-colors, "chemistry");
     color: get-color-text($course-colors, "chemistry");
+  }
+
+  // LEVEL STYLES
+  &.elementary {
+    border: 1px solid get-color-bg($level-colors, "elementary");
+    background-color: get-color-bg-light($level-colors, "elementary");
+    color: get-color-text($level-colors, "elementary");
+  }
+
+  &.highschool {
+    border: 1px solid get-color-bg($level-colors, "highschool");
+    background-color: get-color-bg-light($level-colors, "highschool");
+    color: get-color-text($level-colors, "highschool");
+  }
+
+  &.university {
+    border: 1px solid get-color-bg($level-colors, "university");
+    background-color: get-color-bg-light($level-colors, "university");
+    color: get-color-text($level-colors, "university");
   }
 
 }

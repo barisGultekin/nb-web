@@ -1,11 +1,15 @@
-import React from "react";
-import './LocationSelector.scss';
+import React from 'react'
+import './LocationSelector.scss'
 
-import SelectInput from "../../../ui/SelectInput/SelectInput";
-import TextInput from "../../../ui/TextInput/TextInput";
+import SelectInput from '../../../ui/SelectInput/SelectInput'
+import ContactInfoFormBasic from 'src/components/ContactInfoFormBasic/ContactInfoFormBasic.jsx'
+import InfoBox from 'src/components/ui/InfoBox/InfoBox.jsx'
+
+import { useTranslation } from 'react-i18next'
+import { T } from '../../../../hooks/useTranslationMap'
 
 const LocationSelector = ({
-  mockData,
+  branches,
   location,
   setLocation,
   branchData,
@@ -13,100 +17,57 @@ const LocationSelector = ({
   handleContactInfoChange,
   formErrors,
 }) => {
+  const { t } = useTranslation()
+
   return (
     <div className="location step">
       <div className="location-selector">
-        <p>Select a location</p>
+        <p>{t(T.MEETING_FORM.SELECT_LOCATION)}</p>
         <SelectInput
           value={location}
           onChange={(selectedValue) => {
-            setLocation(selectedValue);
+            setLocation(selectedValue)
           }}
-          options={Object.keys(mockData.branches).map((branch) => ({
+          options={branches.map((branch) => ({
             value: branch,
-            label: branch,
+            label: branch.name,
           }))}
-          placeholder="Choose a location"
+          placeholder={t(T.UI.FORM.SELECT_PLACEHOLDER)}
         />
         {branchData && !branchData.open && (
-          <div className="info-box">
-            <h2>Coming Soon!</h2>
-            <p>
-              {location} branch is not open yet. Please leave your information
-              to be notified when it opens!
-            </p>
-          </div>
+          <InfoBox
+            title={t(T.CONTACT_FORM.TITLE)}
+            text={t(T.CONTACT_FORM.DESCRIPTION)}
+          />
         )}
       </div>
 
       <div className="location-content">
         {branchData && !branchData.open && (
-          <div className="step info-form">
-            <div className="form-row">
-              <div className="field">
-                <p>First Name</p>
-                <TextInput
-                  type="text"
-                  name="firstName"
-                  autoComplete="given-name"
-                  placeholder="First Name"
-                  value={contactInfo.firstName}
-                  onChange={handleContactInfoChange}
-                />
-                {formErrors.firstName && <p className="form-error">{formErrors.firstName}</p>}
-              </div>
-
-              <div className="field">
-                <p>Last Name</p>
-                <TextInput
-                  type="text"
-                  name="lastName"
-                  autoComplete="family-name"
-                  placeholder="Last Name"
-                  value={contactInfo.lastName}
-                  onChange={handleContactInfoChange}
-                />
-                {formErrors.lastName && <p className="form-error">{formErrors.lastName}</p>}
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="field">
-                <p>Phone Number</p>
-                <TextInput
-                  type="tel"
-                  name="phoneNumber"
-                  autoComplete="tel"
-                  placeholder="Phone Number"
-                  value={contactInfo.phoneNumber}
-                  onChange={handleContactInfoChange}
-                />
-                {formErrors.phoneNumber && <p className="form-error">{formErrors.phoneNumber}</p>}
-              </div>
-              <div className="field">
-                <p>Email</p>
-                <TextInput
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="Email"
-                  value={contactInfo.email}
-                  onChange={handleContactInfoChange}
-                />
-                {formErrors.email && <p className="form-error">{formErrors.email}</p>}
-              </div>
-            </div>
-          </div>
+          <ContactInfoFormBasic
+            formData={contactInfo}
+            handleFormDataChange={handleContactInfoChange}
+            formErrors={formErrors}
+          />
         )}
 
         {branchData && branchData.open && (
-          <div>
-            <h2>{location}</h2>
+          <div className="branch-preview">
+            <div className="preview-content">
+              <h2>{branchData.name}</h2>
+              <p>{branchData.address}</p>
+            </div>
+            <div className="preview-contact">
+              <div className="pp">
+                <img src={branchData.contactPerson.url} alt="rep" />
+              </div>
+              <h3>{branchData.contactPerson.name}</h3>
+            </div>
           </div>
         )}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default LocationSelector;
+export default LocationSelector

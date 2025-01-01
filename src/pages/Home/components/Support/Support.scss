@@ -36,6 +36,10 @@
         transform: scale(1.02);
         cursor: pointer;
       }
+
+      .content {
+        @include vertical-stack($align: flex-start, $gap: $space-half);
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
 // mockData.js
 export const mockData = {
     branches: {
-      Berlin: {
+      Bremen: {
         open: true,
         dates: [
           {
@@ -28,8 +28,8 @@ export const mockData = {
           },
         ],
       },
-      Bremen: {
-        open: true,
+      Berlin: {
+        open: false,
         dates: [
           {
             date: '2024-10-10',

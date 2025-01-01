@@ -1,62 +1,61 @@
-import React from "react";
-import "./Support.scss";
+import React from 'react'
+import './Support.scss'
 
-// TODO: Add language support and content
-import { useTranslation } from "react-i18next";
-import { T } from "../../../../hooks/useTranslationMap";
+import { useTranslation } from 'react-i18next'
+import { T } from '../../../../hooks/useTranslationMap'
 
-import Button from "../../../../components/ui/Button/Button";
-import { BUTTON_PROPS } from "../../../../hooks/useNameMap";
+import { useNavigate } from 'react-router-dom'
+
+import Button from '../../../../components/ui/Button/Button'
+import { BUTTON_PROPS } from '../../../../hooks/useNameMap'
+
+import getImageUrl from '../../../../utils/getImgUrl'
 
 function Support() {
+  const navigate = useNavigate()
+
+  const { t } = useTranslation()
+
   return (
     <div className="support">
       <div className="support-header">
         <div className="header-text">
-          <h1>Success is for everyone</h1>
-          <p>
-            We offer free tutoring and classes for Bremen Pass and BuT holders.
-            Every child deserves a quality education, and we’re here to make
-            that possible! Click below to learn how your child can benefit from
-            costless tutoring support.
-          </p>
+          <h1>{t(T.HOME.SUPPORT.TITLE)}</h1>
+          <p>{t(T.HOME.SUPPORT.DESCRIPTION)}</p>
         </div>
         <Button
           variant={BUTTON_PROPS.VARIANT.SECONDARY}
           type={BUTTON_PROPS.TYPE.TEXT}
-          text="Check Eligibility"
+          text={t(T.HOME.SUPPORT.CHECK_BUTTON)}
+          onClick={() => {
+            navigate('/support')
+          }}
         />
       </div>
 
       <div className="cards">
         <div className="card">
           <div className="content">
-            <h2>Bildung and Teilhaben (BuT)</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
-              massa mi. Aliquam in hen drerit urna
-            </p>
+            <h2>{t(T.HOME.SUPPORT.SECTION_TITLE_1)}</h2>
+            <p>{t(T.HOME.SUPPORT.SECTION_DESCRIPTION_1)}</p>
           </div>
           <div className="image-wrapper">
-            <img src="/assets/mock/supportPics/bundes.svg" alt="BuT" />
+            <img src={getImageUrl("site/bundes.svg")} alt="BuT" />
           </div>
         </div>
 
         <div className="card">
           <div className="content">
-            <h2>Bildung and Teilhaben (BuT)</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et
-              massa mi. Aliquam in hen drerit urna
-            </p>
+            <h2>{t(T.HOME.SUPPORT.SECTION_TITLE_2)}</h2>
+            <p>{t(T.HOME.SUPPORT.SECTION_DESCRIPTION_2)}</p>
           </div>
           <div className="image-wrapper">
-            <img src="/assets/mock/supportPics/bremen.svg" alt="Bremen Pass" />
+            <img src={getImageUrl("site/bremen.svg")} alt="Bremen Pass" />
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default Support;
+export default Support

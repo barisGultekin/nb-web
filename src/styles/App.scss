@@ -1,8 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
-@import 'src/styles/variables.scss';
-@import 'src/styles/typography.scss';
-@import 'src/styles/colorCatalogue.scss';
+@import "src/styles/variables.scss";
+@import "src/styles/typography.scss";
+@import "src/styles/colorCatalogue.scss";
+@import "src/styles/mixins.scss";
 
 * {
   box-sizing: border-box;
@@ -10,11 +11,29 @@
   padding: 0;
 
   font-family: Outfit, Arial, Helvetica, sans-serif;
+
+  scroll-behavior: smooth;
 }
 
 body {
+  background-color: $background;
+  @include flex-center;
+  width: 100%;
+}
+
+.app {
+  @include flex-center;
+  max-width: 1500px;
+  min-width: 100vw;
+  
   padding-left: $screen-pd;
   padding-right: $screen-pd;
+
+  @media (min-width: $breakpoint-xxl) {
+    min-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
 
   @media (max-width: $breakpoint-xl) {
     padding-left: $screen-pd-xl;

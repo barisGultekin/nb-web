@@ -1,0 +1,36 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.support-page {
+    width: 100%;
+    @include vertical-stack($align: flex-start);
+
+    .header {
+        width: 100%;
+        @include vertical-stack($align: flex-start);
+    }
+
+    .content {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: $space-2;
+
+        .content-box {
+            padding: $space-2;
+
+            @include vertical-stack($align: flex-start);
+
+            h2 {
+                margin-top: $space;
+            }
+
+            color: $white;
+            @include border-radius;
+            box-shadow: $shadow;
+        }
+
+        margin-bottom: $space-2;
+    }
+}

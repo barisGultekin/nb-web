@@ -1,0 +1,148 @@
+@import 'src/styles/variables.scss';
+@import 'src/styles/mixins.scss';
+
+.teacher-page {
+  @include vertical-stack($align: flex-start, $gap: $space-2);
+  max-width: 90vw;
+
+  .top-bar {
+    @include horizontal-stack($gap: 0.2em);
+    color: $primary;
+
+    transition: transform 0.3s ease-in-out;
+    &:hover {
+      transform: translateX(-2px);
+      cursor: pointer;
+    }
+  }
+}
+
+.teacher {
+  @include horizontal-stack($align: flex-start, $gap: $space-2);
+  max-width: 100%;
+
+  margin-bottom: $space-3;
+
+  .pp {
+    width: 25%;
+    img {
+      width: 100%;
+      @include border-radius;
+    }
+  }
+
+  .mobile-pic {
+    display: none;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    @include vertical-stack($align: flex-start, $gap: $space-2);
+
+    .desktop-pic {
+      display: none;
+    }
+
+    .teacher-header {
+      @include horizontal-stack($align: center);
+
+      .mobile-pic {
+        display: block;
+        @include flex-center;
+        img {
+          width: 4.8em;
+          height: 4.8em;
+        }
+      }
+    }
+  }
+
+  .teacher-content {
+    max-width: 100%;
+    @include vertical-stack($align: flex-start);
+
+    .title,
+    .info,
+    .lesson-picker-wrapper {
+      @include vertical-stack($align: flex-start, $gap: $space-half);
+      width: 100%;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      .title {
+        @include vertical-stack($align: flex-start, $gap: 0);
+      }
+    }
+
+    .lesson-picker-wrapper {
+      max-width: 100%;
+    }
+
+    .button-bar {
+      padding-top: $space;
+      width: 100%;
+
+      @include horizontal-stack($align: flex-start, $justify: flex-start);
+
+      @media (max-width: $breakpoint-sm) {
+        @include vertical-stack($align: flex-start, $justify: flex-start);
+      }
+
+      .meeting-warning {
+        @include info-box;
+        max-width: 320px;
+
+        @media (max-width: $breakpoint-sm) {
+          max-width: 100%;
+        }
+
+        .button-wrapper {
+          width: 100%;
+          padding-top: $space-half;
+        }
+      }
+    }
+
+    .related-teachers-section {
+      max-width: 100%;
+      @include vertical-stack($align: flex-start);
+
+      .related-teachers {
+        @include vertical-stack($align: flex-start);
+        width: 100%;
+        overflow-x: scroll;
+  
+        .related-teachers-list {
+          min-width: 100%;
+          @include horizontal-stack($justify: flex-start);
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-template-rows: 1fr;
+          gap: $space;
+        }
+      }
+
+      @media (max-width: $breakpoint-sm) {
+        .related-teachers {
+          @include vertical-stack($align: flex-start);
+          max-width: 100%;
+          overflow-x: auto;
+          padding-bottom: $space-half;
+  
+          .related-teachers-list {
+            @include horizontal-stack($justify: flex-start, $gap: $space);
+            min-width: 100%;
+            max-width: 100%;
+            scroll-snap-type: x mandatory;
+  
+            .teacher-card {
+              min-width: 200px;
+              flex-shrink: 0;
+            }
+          }
+        }
+      }
+
+      
+    }
+  }
+}

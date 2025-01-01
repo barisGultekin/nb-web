@@ -1,0 +1,25 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.branches {
+  @include border-radius();
+  @include horizontal-stack($align: stretch, $justify: flex-start);
+
+  padding: $space-2 $space;
+  gap: $space-2;
+  background-color: $white;
+  width: 100%;
+  box-shadow: $shadow;
+
+  @media (max-width: $breakpoint-md) {
+    @include vertical-stack();
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    @include vertical-stack();
+
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+}

@@ -1,0 +1,54 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/colorCatalogue.scss";
+
+.course-card {
+  width: 100%;
+  @include horizontal-stack($justify: space-between);
+
+  @include border-radius;
+  padding: $space-2;
+  background-color: $white;
+  box-shadow: $shadow;
+
+  min-height: 100%;
+
+  .course-info {
+    @include horizontal-stack($align: flex-start, $justify: flex-start, $gap: $space);
+    min-height: 100%;
+    align-items: stretch;
+    flex-grow: 1;
+
+    .field-bar {
+      width: 8px;
+      @include border-radius;
+      min-height: 100%;
+
+      &.math {
+        background-color: get-color-text($course-colors, "math");
+      }
+
+      &.physics {
+        background-color: get-color-text($course-colors, "physics");
+      }
+
+      &.biology {
+        background-color: get-color-text($course-colors, "biology");
+      }
+
+      &.chemistry {
+        background-color: get-color-text($course-colors, "chemistry");
+      }
+    }
+
+    .content {
+      @include vertical-stack($align: flex-start, $gap: $space-half);
+    }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    p {
+      display: none;
+    }
+  }
+}

@@ -11,8 +11,8 @@
 
   @media (max-width: $breakpoint-md) {
     grid-template-columns: 1fr;
-    grid-template-rows: none;
-}
+    grid-template-rows: 1.6fr 1fr 1fr 1fr 1fr;
+  }
 
   .highlight-box {
     background-color: $white;
@@ -26,15 +26,24 @@
     @include vertical-stack($align: flex-start);
   }
 
-  .image {
-    min-width: 40%;
-
-    @media (max-width: $breakpoint-sm) {
-        min-width: 20%;
+  .highlight-2, .highlight-3, .highlight-4 {
+    .content {
+      padding-right: $space;
     }
+  }
+
+  .image {
+    min-width: 20%;
+    max-width: 35%;
 
     img {
-        width: 100%;
+      width: 100%;
+    }
+  }
+
+  .image-lg {
+    img {
+      width: 100%;
     }
   }
 
@@ -44,14 +53,15 @@
   }
   .highlight-2 {
     grid-area: 1 / 2 / 2 / 3;
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-3 {
     grid-area: 2 / 2 / 3 / 3;
-    @include horizontal-stack($gap: 0);
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-4 {
     grid-area: 3 / 1 / 4 / 2;
-    @include horizontal-stack($gap: 0);
+    @include horizontal-stack($justify: space-between);
   }
   .highlight-5 {
     grid-area: 3 / 2 / 4 / 3;
@@ -62,31 +72,42 @@
     position: relative;
 
     background-color: $primary;
-    p, h3 {
-        color: $white;
-        margin: 0;
-        z-index: 20;
+    p,
+    h3 {
+      color: $white;
+      margin: 0;
+      z-index: 20;
     }
 
     p {
-        font-size: 8em;
-        font-weight: 600;
+      font-size: 8em;
+      font-weight: 600;
+
+      @media (max-width: $breakpoint-md) {
+        font-size: 6em;
+      }
     }
 
     img {
-        position: absolute;
-        right: 0;
-        
+      position: absolute;
+      right: 0;
+      min-height: 100%;
     }
   }
 
   @media (max-width: $breakpoint-md) {
     .highlight-box {
-        grid-area: auto;
+      grid-area: auto;
     }
 
     h1 {
-        font-size: 1.2em;
+      font-size: 1.2em;
+    }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    h1 {
+      font-size: 1em;
     }
   }
 }
